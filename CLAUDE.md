@@ -12,6 +12,8 @@ published to npm as the single package `valgen` and released with rman.
 - `benchmark/`: `pnpm run bench` measures the rules; `BENCHMARKS.md` holds the last results.
 - `docs/api.md`, `docs/api/`: the API reference, written by hand.
 
+A handoff note between sessions goes to `.claude/local/handoff.md` (git-ignored); a new session reads it first.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
