@@ -63,9 +63,11 @@ jobs:
         env:
           NODE_OPTIONS: "--max_old_space_size=4096 --no-experimental-strip-types"
 
-      - name: Send coverage to Coveralls
-        uses: coverallsapp/github-action@v2
-        # Run only once
+      # Kept as an artifact; release.yml sends it to Coveralls (coverage-publish.yaml). Once per run,
+      # since every matrix leg would upload under the same name.
+      - name: Keep coverage report
+        uses: actions/upload-artifact@v7
         if: ${{ matrix.node == '22' }}
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: coverage
+          path: coverage/lcov.info
