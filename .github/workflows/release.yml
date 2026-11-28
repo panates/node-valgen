@@ -46,6 +46,23 @@ jobs:
       contents: read
     uses: ./.github/workflows/test.yml
 
+  # Sends the coverage report to Coveralls: the one this run's tests kept, or for a pull request
+  # merged from dev, the one its tests kept there.
+  coverage:
+    needs: [source, test]
+    if: >
+      always() && !cancelled() &&
+      needs.source.result == 'success' &&
+      (needs.test.result == 'success' ||
+       (needs.test.result == 'skipped' && needs.source.outputs.head-ref == 'dev'))
+    uses: panates/github-actions/.github/workflows/coverage-publish.yaml@v3
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    with:
+      pr-number: ${{ needs.source.outputs.head-ref == 'dev' && needs.source.outputs.pr-number || '' }}
+
   release:
     needs: [source, test]
     # `always()` because `needs` alone would block this whenever `test` is *skipped*, the normal
