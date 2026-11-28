@@ -1,6 +1,19 @@
 # Changelog
 
-<!-- rman:documented-up-to b3959546688bbec20fdc80a07f12d6243588b047 -->
+<!-- rman:documented-up-to 742a6f95ea26af3ad133ce2588c8a56b4fc32ddd -->
+
+## v7.0.14 (2026-11-28)
+
+### 🤖 Continuous Integration
+
+- send coverage to Coveralls from the release, not the test run (b7cd334)
+
+### 🧹 Chores
+
+- name .claude/local/handoff.md as the handoff note between sessions (7894300)
+- upgrade dependencies (04871c7)
+
+---
 
 ## v7.0.13 (2026-11-20)
 
