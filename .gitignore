@@ -5,6 +5,7 @@ build/
 graphify-out
 .claude/settings.local.json
 .claude/worktrees/
+.claude/local/
 
 # environment variables
 .env
