@@ -63,7 +63,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/panates/valgen.git"
+    "url": "git+https://github.com/panates/node-valgen.git"
   },
   "keywords": [
     "validate",
