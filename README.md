@@ -119,7 +119,7 @@ at the end of the run.
 [npm-url]: https://npmjs.org/package/valgen
 [downloads-image]: https://img.shields.io/npm/dm/valgen.svg
 [downloads-url]: https://npmjs.org/package/valgen
-[ci-test-image]: https://github.com/panates/valgen/actions/workflows/test.yml/badge.svg
-[ci-test-url]: https://github.com/panates/valgen/actions/workflows/test.yml
-[coveralls-image]: https://img.shields.io/coveralls/panates/valgen/dev.svg
-[coveralls-url]: https://coveralls.io/r/panates/valgen
+[ci-test-image]: https://github.com/panates/node-valgen/actions/workflows/test.yml/badge.svg
+[ci-test-url]: https://github.com/panates/node-valgen/actions/workflows/test.yml
+[coveralls-image]: https://img.shields.io/coveralls/panates/node-valgen/dev.svg
+[coveralls-url]: https://coveralls.io/r/panates/node-valgen
