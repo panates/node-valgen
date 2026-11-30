@@ -1,6 +1,15 @@
 # Changelog
 
-<!-- rman:documented-up-to 742a6f95ea26af3ad133ce2588c8a56b4fc32ddd -->
+<!-- rman:documented-up-to d1f6724e4641c143885a1b442c60c26ad4314157 -->
+
+## v7.0.15 (2026-11-30)
+
+### 🧹 Chores
+
+- point repository links at panates/node-valgen (4a0f63c)
+- upgrade dependencies (f381fd2)
+
+---
 
 ## v7.0.14 (2026-11-28)
 
