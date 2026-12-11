@@ -80,4 +80,14 @@ describe('oneOf', () => {
       "Value didn't match one of required rules",
     );
   });
+
+  it('should fail when the last entry is a tuple skipped for non-object input', () => {
+    const c = vg.oneOf([isNumber, [isObject, { kind: vg.isEqual('a') }]]);
+    expect(() => c('x' as any)).toThrow('Value must be a number');
+    const only = vg.oneOf([[isObject, { kind: vg.isEqual('a') }]]);
+    expect(() => only('x' as any)).toThrow(
+      "Value didn't match one of required rules",
+    );
+    expect(only({ kind: 'a' })).toStrictEqual({ kind: 'a' });
+  });
 });
