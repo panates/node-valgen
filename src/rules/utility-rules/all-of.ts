@@ -47,10 +47,15 @@ export function allOf<T = any>(
       let i: number;
       let c: Validator;
       const l = rules.length;
+      // A rule given a root context as its 3rd argument (and no options)
+      // acts as the root call and throws on its first failure, which would
+      // skip the remaining rules. A child context makes every rule record
+      // its failures; the root call then throws them all together.
+      const ctx = context.isRoot ? context.extend() : context;
       for (i = 0; i < l; i++) {
         c = rules[i];
         // See pipe.ts for why context goes in the 3rd slot, not the 2nd.
-        c(input, undefined, context);
+        c(input, undefined, ctx);
       }
       return input;
     },
