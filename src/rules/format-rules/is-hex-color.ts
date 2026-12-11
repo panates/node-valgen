@@ -9,6 +9,8 @@ import {
 /**
  * Validates that a string is a valid hexadecimal color (e.g. `#fff`,
  * `#ffffff`). Delegates to `validatorJS.isHexColor(input)`.
+ *
+ * A pre-built instance with default options is exported as `isHexColor` from `valgen`.
  * @validator isHexColor
  * @param options - Validation options.
  * @returns The validated hex color string, unchanged.

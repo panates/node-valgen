@@ -10,6 +10,9 @@ import {
  * non-`string`, non-nullish value into a `string` - an object with a
  * `toJSON` method is stringified via `toJSON()`, other objects via
  * `JSON.stringify`, and everything else via `String()`.
+ *
+ * A pre-built instance with default options is exported as `isString` from
+ * `valgen`.
  * @validator isString
  * @param options - Validation options.
  * @returns The validated (and possibly coerced) `string`.
@@ -22,6 +25,7 @@ import {
  * isString('1'); // => '1'
  * isString(1, { coerce: true }); // => '1'
  * isString({ toJSON: () => 'test' }, { coerce: true }); // => 'test'
+ * isString({ x: 1 }, { coerce: true }); // => '{"x":1}'
  * ```
  */
 export function isString(options?: isString.Options) {

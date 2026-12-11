@@ -65,18 +65,13 @@ if (result.errors) {
 
 ## Documentation
 
-The full API reference lives under [`docs/`](docs/api.md):
-
-- **[API overview](docs/api.md)** - the `Validator` shape, `.silent()`, pre-built instances vs.
-  factories, `ExecutionOptions`, error shape, composition patterns, and how to write a custom rule.
-- **[Type Rules](docs/api/type-rules.md)** - `isString`, `isNumber`, `isObject`, `isArray`,
-  `isTuple`, `isEnum`, `isDate`, `isRecord`, `isInstanceOf`, ...
-- **[Logical Rules](docs/api/logical-rules.md)** - `isEqual`, `isGt`/`isGte`/`isLt`/`isLte`,
-  `range`, `lengthMin`/`lengthMax`, `isEmpty`/`isNotEmpty`, `isDefined`.
-- **[Utility Rules](docs/api/utility-rules.md)** - `allOf`, `oneOf`, `pipe`, `optional`,
-  `nullable`, `required`, `fixed`, `getLength`, `forwardRef`, `iif`, string helpers.
-- **[Format Rules](docs/api/format-rules.md)** - `isEmail`, `isURL`, `isUUID`, `isIBAN`,
-  `isMACAddress`, `isCreditCard`, and every other string-format check.
+- **[Guide](https://github.com/panates/node-valgen/blob/main/docs/guide.md)** - the `Validator`
+  shape, `.silent()`, pre-built instances vs. factories, `ExecutionOptions`, the error shape,
+  composition patterns, and how to write a custom rule.
+- **[API reference](https://github.com/panates/node-valgen/blob/main/docs/api/README.md)** -
+  every rule and type, generated from the source with TypeDoc: the factories in the
+  [`vg` namespace](https://github.com/panates/node-valgen/blob/main/docs/api/valgen/namespaces/vg/README.md)
+  and the pre-built instances exported from the package root.
 
 ## Scripts
 
@@ -84,7 +79,8 @@ The full API reference lives under [`docs/`](docs/api.md):
 |---|---|
 | `pnpm test` | Run the test suite (mocha). |
 | `pnpm run citest` | Run the test suite with coverage (c8). |
-| `pnpm run compile` | Type-check `src` and `test` without emitting. |
+| `pnpm run compile` | Type-check `src` without emitting. |
+| `pnpm run docs` | Regenerate the API reference in `docs/api/` with TypeDoc. |
 | `pnpm run bench` | Run the benchmark suite (see below). |
 | `rman lint` / `rman check` | Lint the repository / check the manifest and circular dependencies. |
 | `rman build` | Check, lint, clean, then compile to `build/`. |

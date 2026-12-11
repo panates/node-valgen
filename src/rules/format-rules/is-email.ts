@@ -14,12 +14,16 @@ import {
  * base, then layers additional checks (display name requirement/
  * prohibition, host black/white list, blacklisted characters) as separate
  * re-validation passes, each producing a specific error message.
+ *
+ * A pre-built instance with default options is exported as `isEmail` from `valgen`.
  * @validator isEmail
  * @param options - Validation options.
  * @returns The input string, unchanged, if valid.
  * @throws if `input` is not a well-formed email address: `Value must match required e-mail format`
  * @example
  * ```ts
+ * import { isEmail } from 'valgen';
+ *
  * isEmail('me@domain.com'); // => 'me@domain.com'
  * isEmail('invalid'); // throws ValidationError: "Value must match required e-mail format"
  * ```
@@ -155,20 +159,27 @@ export namespace isEmail {
     /**
      *  If set to an array of strings and the part of the email after
      *  the `@` symbol matches one of the strings defined in it,
-     *  the validation fails.
+     *  the validation fails. When unset, no host is rejected.
+     *
+     * @defaultValue undefined
      */
     hostBlacklist?: string[];
 
     /**
      * If set to an array of strings and the part of the email after
      * the `@` symbol matches none of the strings defined in it,
-     * the validation fails.
+     * the validation fails. When unset, any host is accepted.
+     *
+     * @defaultValue undefined
      */
     hostWhitelist?: string[];
 
     /**
      *  If set to a string, then the validator will reject emails that include
-     *  any of the characters in the string, in the name part.
+     *  any of the characters in the string, in the name part. When unset, no
+     *  character is blocked.
+     *
+     * @defaultValue undefined
      */
     blacklistedChars?: string;
   }

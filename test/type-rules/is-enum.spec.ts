@@ -38,4 +38,17 @@ describe('isEnum', () => {
     expect(fn('b')).toStrictEqual('b');
     expect(() => fn('c')).toThrow('must be one of');
   });
+
+  it('should match values strictly, not by their string form', () => {
+    expect(() => vg.isEnum([1, 2])('1')).toThrow('must be one of');
+    expect(() => vg.isEnum(['true'])(true)).toThrow('must be one of');
+    expect(vg.isEnum([1, 2])(2)).toStrictEqual(2);
+  });
+
+  it('should not accept Object.prototype member names', () => {
+    const fn = vg.isEnum(['a']);
+    expect(() => fn('toString')).toThrow('must be one of');
+    expect(() => fn('constructor')).toThrow('must be one of');
+    expect(() => fn('__proto__')).toThrow('must be one of');
+  });
 });

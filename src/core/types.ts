@@ -26,6 +26,10 @@ export interface ErrorIssue {
   /** A human-readable label for the failing value, used to resolve `{{label}}` in message templates. */
   label?: string;
 
+  /**
+   * Any other key is set on the {@link Context} and carried to the context
+   * of every nested rule, so a custom rule can read it as `context.<key>`.
+   */
   [key: string]: any;
 }
 
@@ -49,11 +53,20 @@ export type OnFailFunction = (
  * Options accepted by the {@link validator} factory - as opposed to per-call
  * {@link ExecutionOptions}, these configure a rule's default behavior for
  * every call unless overridden.
+ *
+ * Of the options a rule is built with (e.g. `vg.isObject(schema, { coerce: true })`),
+ * only `coerce`, `onFail`, `label` and `maxErrors` reach the {@link Context}
+ * that the rule and its nested rules see. Every other key is the rule's own
+ * setting.
  */
 export interface ValidationOptions {
   /** Intercepts every failure this rule records. */
   onFail?: OnFailFunction;
-  /** Enables coercion by default, for rules that support it. */
+  /**
+   * Enables coercion by default, for rules that support it. When not set,
+   * the `coerce` of the call (or of an outer rule) applies, which is off
+   * unless set there.
+   */
   coerce?: boolean;
 }
 
@@ -69,5 +82,9 @@ export interface ExecutionOptions extends ValidationOptions {
   /** A human-readable name for the value being validated, used to resolve `{{label}}` in message templates instead of the raw property name. */
   label?: string;
 
+  /**
+   * Any other key is set on the {@link Context} and carried to the context
+   * of every nested rule, so a custom rule can read it as `context.<key>`.
+   */
   [key: string]: any;
 }

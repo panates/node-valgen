@@ -13,6 +13,9 @@ allowBuilds:
 # Dev tools pin glob 13 and minimatch 10 or 3, which have Dependabot alerts (glob up to 14.0.5,
 # minimatch below 11.0.1). mocha, c8 (test-exclude), dpdm and @netlify/parse-npm-script use
 # only APIs the patched majors keep. Drop these once the tools take the patched versions.
+# TypeDoc is the exception: it calls Minimatch.matchOne, which minimatch 11 removed, so it keeps
+# 10.2.6. It only matches the globs in our own typedoc.json, never outside input.
 overrides:
   'glob@>=13.0.5 <14.0.6': ^14.0.6
+  'typedoc>minimatch': 10.2.6
   'minimatch@<11.0.1': ^11.0.10

@@ -7,6 +7,8 @@ import { validator } from '../../core/index.js';
  * into an object schema, or as the "otherwise" branch of another combinator
  * (e.g. `iif`).
  *
+ * There is no pre-built instance; call `vg.fixed(...)`.
+ *
  * @typeParam T - The type of the constant `value` returned on every call.
  * @typeParam I - The (ignored) input type.
  * @param value - The constant value to return, regardless of what is passed

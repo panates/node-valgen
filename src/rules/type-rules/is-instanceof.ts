@@ -13,6 +13,11 @@ import {
  * is mutated in place - via `Object.setPrototypeOf` - to become an instance
  * of `clazz`; an object that is already an instance of some other class is
  * not coerced.
+ *
+ * There is no pre-built instance of this factory. The package root exports
+ * a different helper under the same name,
+ * `isInstanceOf(clazz, input, options?)`: it validates `input` directly
+ * (it is not a validator factory) and caches one validator per class.
  * @validator isInstanceOf
  * @param clazz - The class the value must be an instance of.
  * @param options - Validation options.
@@ -22,13 +27,14 @@ import {
  *   `null`, `undefined`, a primitive, or an instance of a different class.
  * @example
  * ```ts
- * import { isInstanceOf, vg } from 'valgen';
+ * import { vg } from 'valgen';
  *
  * class Class1 {}
  * const c1 = new Class1();
  *
- * isInstanceOf(Class1, c1); // => c1
- * isInstanceOf(Class1, {}, { coerce: true }); // => instance of Class1
+ * vg.isInstanceOf(Class1)(c1); // => c1
+ * vg.isInstanceOf(Class1)({}); // throws: 'Value must be an instance of "Class1"'
+ * vg.isInstanceOf(Class1)({}, { coerce: true }); // => the same object, now an instance of Class1
  * ```
  */
 export function isInstanceOf<T extends object>(

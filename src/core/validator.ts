@@ -81,6 +81,15 @@ export interface Validator<
    *   and are not returned here.
    * @returns `{ value }` on success, or `{ errors }` (the recorded
    *   {@link ErrorIssue}s) on failure.
+   *
+   * @example
+   * ```ts
+   * import { isString } from 'valgen';
+   *
+   * isString.silent('a'); // => { value: 'a' }
+   * isString.silent(5);
+   * // => { errors: [{ message: 'Value must be a string', rule: 'isString', value: 5 }] }
+   * ```
    */
   silent(
     input: I,

@@ -9,12 +9,16 @@ import {
 /**
  * Validates that a string contains only letters and numbers. Delegates to
  * `validatorJS.isAlphanumeric`.
+ *
+ * A pre-built instance with default options is exported as `isAlphanumeric` from `valgen`.
  * @validator isAlphanumeric
  * @param options - Validation options.
  * @returns The input string, unchanged, if valid.
  * @throws if `input` is not a string of letters/numbers only: `Value must be an alphanumeric string`
  * @example
  * ```ts
+ * import { isAlphanumeric } from 'valgen';
+ *
  * isAlphanumeric('abc123'); // => 'abc123'
  * isAlphanumeric('abc-123'); // throws ValidationError: "Value must be an alphanumeric string"
  * ```

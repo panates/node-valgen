@@ -11,6 +11,8 @@ import {
 /**
  * Validates that a string is a valid MAC address. Delegates to
  * `validatorJS.isMACAddress(input, { no_separators, eui })`.
+ *
+ * A pre-built instance with default options is exported as `isMACAddress` from `valgen`.
  * @validator isMACAddress
  * @param options - Validation options.
  * @returns The validated MAC address string, unchanged.

@@ -14,6 +14,12 @@ import {
  * Without a version, any UUID version passes; with a version, only a UUID of
  * that version passes.
  *
+ * A pre-built instance with default options is exported as `isUUID` from
+ * `valgen`; it accepts any version. `valgen` also exports pre-built
+ * instances for each version: `isUUID1`, `isUUID2`, ... `isUUID8` (the same
+ * as `vg.isUUID(1)` ... `vg.isUUID(8)`). For other versions (`'nil'`,
+ * `'max'`, ...), call `vg.isUUID(version)`.
+ *
  * @param version - The UUID version to restrict to (e.g. `1`-`8`, `'nil'`,
  *   `'max'`, `'loose'`, `'all'`); omit to accept any version.
  * @param options - Validation options.
@@ -31,6 +37,8 @@ import {
  *
  * const isUUIDv1 = vg.isUUID(1);
  * isUUIDv1(uuidV4); // throws ValidationError: "Value must be a valid UUID v1"
+ *
+ * isUUID(123); // throws ValidationError: "Value must be a valid UUID" (not a string)
  * ```
  * @validator isUUID
  */

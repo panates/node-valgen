@@ -12,6 +12,8 @@ import {
  * Unlike most format rules, this is not a wrapper around
  * `@browsery/validator`'s own `isObjectId` - it implements its own check,
  * using `validatorJS.isHexadecimal` only for the string case.
+ *
+ * A pre-built instance with default options is exported as `isObjectId` from `valgen`.
  * @validator isObjectId
  * @param options - Validation options.
  * @returns The validated value, unchanged (its original type - string,

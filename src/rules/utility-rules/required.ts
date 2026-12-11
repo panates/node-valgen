@@ -10,6 +10,8 @@ import {
  * Wraps a rule so that `null`/`undefined` input fails (or falls back to a
  * default) before being handed to the nested rule.
  *
+ * There is no pre-built instance; call `vg.required(...)`.
+ *
  * If `input == null` (i.e. `null` or `undefined`) and `options.default` is
  * set, `input` is replaced with `options.default`. If, after that
  * substitution, `input` is still `null`/`undefined` (no default was

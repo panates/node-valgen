@@ -10,6 +10,8 @@ import {
  * Validates that a string contains only uppercase characters, by delegating
  * to `validatorJS.isUppercase(input)`.
  *
+ * A pre-built instance with default options is exported as `isUppercase` from `valgen`.
+ *
  * @param options - Validation options.
  * @returns The validated string, unchanged.
  * @throws `Value must be an uppercase string` when the input contains any

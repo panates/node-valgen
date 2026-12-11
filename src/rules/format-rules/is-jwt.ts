@@ -10,6 +10,8 @@ import {
  * Validates that a string is structurally a valid JWT (JSON Web Token).
  * Delegates to `validatorJS.isJWT(input)`, which checks for three base64url
  * segments separated by `.` (it does not verify a signature).
+ *
+ * A pre-built instance with default options is exported as `isJWT` from `valgen`.
  * @validator isJWT
  * @param options - Validation options.
  * @returns The validated JWT string, unchanged.

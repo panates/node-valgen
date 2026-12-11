@@ -10,12 +10,16 @@ import {
  * Validates that a string is a valid EAN (European Article Number).
  * Delegates to `validatorJS.isEAN(input)` (checksum-validated EAN-8/EAN-13
  * style codes).
+ *
+ * A pre-built instance with default options is exported as `isEAN` from `valgen`.
  * @validator isEAN
  * @param options - Validation options.
  * @returns The input string, unchanged, if valid.
  * @throws if `input` is not a valid EAN: `Value must be a valid EAN (European Article Number)`
  * @example
  * ```ts
+ * import { isEAN } from 'valgen';
+ *
  * isEAN('4006381333931'); // => '4006381333931'
  * isEAN('1234567890123'); // throws ValidationError: "Value must be a valid EAN (European Article Number)"
  * ```

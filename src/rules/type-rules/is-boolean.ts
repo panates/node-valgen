@@ -12,13 +12,20 @@ const FALSE_PATTERN = /^(?:false|f|0|no|n)$/i;
  * Validates that the value is a `boolean`. With `coerce: true`, converts
  * `1`/`0` and common boolean-like strings (`'true'`, `'yes'`, `'false'`,
  * `'no'`, etc., case-insensitive) into `true`/`false`.
+ *
+ * The accepted strings are exactly `true`, `t`, `1`, `yes`, `y` (for `true`)
+ * and `false`, `f`, `0`, `no`, `n` (for `false`), in any letter case. Other
+ * numbers than `1` and `0` are not converted.
+ *
+ * A pre-built instance with default options is exported as `isBoolean` from
+ * `valgen`.
  * @validator isBoolean
  * @param options - Validation options.
  * @returns The validated (and possibly coerced) `boolean` value.
  * @throws `Value must be a boolean` if the input is not an actual `boolean`
  *   and cannot be coerced.
  * @throws `Invalid boolean string` if `coerce: true` and a string input
- *   matches neither the true nor the false pattern.
+ *   is not one of the accepted strings (for example `'maybe'` or `''`).
  * @example
  * ```ts
  * import { isBoolean } from 'valgen';
@@ -26,6 +33,10 @@ const FALSE_PATTERN = /^(?:false|f|0|no|n)$/i;
  * isBoolean(true); // => true
  * isBoolean(1, { coerce: true }); // => true
  * isBoolean('yes', { coerce: true }); // => true
+ * isBoolean('N', { coerce: true }); // => false
+ * isBoolean(1); // throws: 'Value must be a boolean' (a number needs coerce)
+ * isBoolean('maybe', { coerce: true }); // throws: 'Invalid boolean string'
+ * isBoolean(2, { coerce: true }); // throws: 'Value must be a boolean'
  * ```
  */
 export function isBoolean(options?: isBoolean.Options) {

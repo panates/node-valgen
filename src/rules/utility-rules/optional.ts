@@ -11,6 +11,8 @@ import {
  * Wraps a rule so that `undefined` passes through untouched, and anything
  * else (including `null`) is delegated to the nested rule.
  *
+ * There is no pre-built instance; call `vg.optional(...)`.
+ *
  * If `input === undefined`, it is returned as-is without calling the nested
  * rule. Unlike {@link nullable}, `null` is **not** special-cased - it is
  * passed straight through to the nested rule, so `optional(x)(null)` fails

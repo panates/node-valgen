@@ -10,6 +10,15 @@ import {
  * distinct validator to each positional item. With `coerce: true`, a
  * non-array, non-null input is wrapped into a single-item array before
  * validating (only useful when `items.length === 1`).
+ *
+ * Each item is validated with `index` set to its position, `location` set
+ * to `<parent location>[i]` (or `[i]` when there is no parent location) and
+ * `label` set to the parent's label, else the property name, else
+ * `Value at `, followed by `[i]` (for example `Value at [1]`, `p[1]`).
+ *
+ * There is no pre-built instance; call `vg.isTuple(...)`. The six overloads
+ * only differ in the number of items they type (one to five, or six and
+ * more).
  * @validator isTuple
  * @param items - The per-position validators; the input array must have
  *   exactly this many elements.
@@ -22,25 +31,44 @@ import {
  *   doesn't exactly match `items.length`.
  * @example
  * ```ts
- * import { isBoolean, isNumber, isString, vg } from 'valgen';
+ * import { isBoolean, isNotNull, isNumber, isString, vg } from 'valgen';
  *
  * vg.isTuple([isBoolean])([true]); // => [true]
  * vg.isTuple([isString, isNumber, isBoolean])([1, '2', 0], { coerce: true });
  * // => ['1', 2, false]
+ * vg.isTuple([isString, isNumber])(['a']);
+ * // throws: 'Value must be a tuple of length 2'
+ * vg.isTuple([isString, isNotNull])(['a', null]);
+ * // throws: 'Value at [1] is null' (issue location: '[1]')
  * ```
  */
 export function isTuple<T1, I1>(
   items: [Validator<T1, I1>],
   options?: isTuple.Options,
 ): Validator<[T1], [I1]>;
+/**
+ * Validates a tuple of two items, one rule per position. See the first overload for details.
+ * @param items - The per-position validators.
+ * @param options - Validation options.
+ */
 export function isTuple<T1, I1, T2, I2>(
   items: [Validator<T1, I1>, Validator<T2, I2>],
   options?: isTuple.Options,
 ): Validator<[T1, T2], [I1, I2]>;
+/**
+ * Validates a tuple of three items, one rule per position. See the first overload for details.
+ * @param items - The per-position validators.
+ * @param options - Validation options.
+ */
 export function isTuple<T1, I1, T2, I2, T3, I3>(
   items: [Validator<T1, I1>, Validator<T2, I2>, Validator<T3, I3>],
   options?: isTuple.Options,
 ): Validator<[T1, T2, T3], [I1, I2, I3]>;
+/**
+ * Validates a tuple of four items, one rule per position. See the first overload for details.
+ * @param items - The per-position validators.
+ * @param options - Validation options.
+ */
 export function isTuple<T1, I1, T2, I2, T3, I3, T4, I4>(
   items: [
     Validator<T1, I1>,
@@ -50,6 +78,11 @@ export function isTuple<T1, I1, T2, I2, T3, I3, T4, I4>(
   ],
   options?: isTuple.Options,
 ): Validator<[T1, T2, T3, T4], [I1, I2, I3, I4]>;
+/**
+ * Validates a tuple of five items, one rule per position. See the first overload for details.
+ * @param items - The per-position validators.
+ * @param options - Validation options.
+ */
 export function isTuple<T1, I1, T2, I2, T3, I3, T4, I4, T5, I5>(
   items: [
     Validator<T1, I1>,
@@ -60,6 +93,11 @@ export function isTuple<T1, I1, T2, I2, T3, I3, T4, I4, T5, I5>(
   ],
   options?: isTuple.Options,
 ): Validator<[T1, T2, T3, T4, T5], [I1, I2, I3, I4, I5]>;
+/**
+ * Validates a tuple of six or more items, one rule per position. See the first overload for details.
+ * @param items - The per-position validators.
+ * @param options - Validation options.
+ */
 export function isTuple<T1, I1, T2, I2, T3, I3, T4, I4, T5, I5, T6, I6>(
   items: [
     Validator<T1, I1>,

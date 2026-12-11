@@ -10,6 +10,10 @@ import {
  * Validates that a string is a valid IP address (v4 or v6). Delegates to
  * `validatorJS.isIP(input, version)`. Without a version, either IPv4 or IPv6
  * is accepted; with a version, only that version passes.
+ *
+ * A pre-built instance with default options is exported as `isIP` from
+ * `valgen`; it accepts either version. For one version, call
+ * `vg.isIP(4)` or `vg.isIP(6)`; there is no pre-built versioned instance.
  * @validator isIP
  * @param version - Restricts validation to `'4'`/`4` or `'6'`/`6`; omit to
  *   accept either version.
@@ -55,6 +59,11 @@ export function isIP(version?: isIP.IPVersion, options?: ValidationOptions) {
  * Validates that a string is a valid IP address range in CIDR notation (v4
  * or v6). Delegates to `validatorJS.isIPRange(input, version)`, requiring a
  * `/`-delimited subnet mask.
+ *
+ * A pre-built instance with default options is exported as `isIPRange` from
+ * `valgen`; it accepts either version. For one version, call
+ * `vg.isIPRange(4)` or `vg.isIPRange(6)`; there is no pre-built versioned
+ * instance.
  * @validator isIPRange
  * @param version - Restricts validation to `'4'`/`4` or `'6'`/`6`; omit to
  *   accept either version.

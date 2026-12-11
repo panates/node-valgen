@@ -13,14 +13,21 @@ import {
  * `domain.com`). Delegates to `validatorJS.isFQDN(input, { allow_wildcard })`.
  * Only `allowWildcard` is forwarded; other underlying options
  * (`require_tld`, `allow_underscores`, etc.) are not currently exposed.
+ *
+ * A pre-built instance with default options is exported as `isFQDN` from `valgen`.
  * @validator isFQDN
  * @param options - Validation options.
  * @returns The input string, unchanged, if valid.
  * @throws if `input` is not a valid FQDN: `Value must be valid FQDN`
  * @example
  * ```ts
+ * import { isFQDN, vg } from 'valgen';
+ *
  * isFQDN('example.com'); // => 'example.com'
  * isFQDN('*.example.com'); // throws ValidationError: "Value must be valid FQDN" (wildcard rejected by default)
+ *
+ * const withWildcard = vg.isFQDN({ allowWildcard: true });
+ * withWildcard('*.example.com'); // => '*.example.com'
  * ```
  */
 export function isFQDN(options?: isFQDN.Options) {

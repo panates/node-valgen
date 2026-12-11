@@ -9,12 +9,16 @@ import {
 /**
  * Validates that a string contains only ASCII characters. Delegates to
  * `validatorJS.isAscii`.
+ *
+ * A pre-built instance with default options is exported as `isAscii` from `valgen`.
  * @validator isAscii
  * @param options - Validation options.
  * @returns The input string, unchanged, if valid.
  * @throws if `input` contains non-ASCII characters: `Value must be an ascii string`
  * @example
  * ```ts
+ * import { isAscii } from 'valgen';
+ *
  * isAscii('abc123!@#'); // => 'abc123!@#'
  * isAscii('şiir'); // throws ValidationError: "Value must be an ascii string"
  * ```

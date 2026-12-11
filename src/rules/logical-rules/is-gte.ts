@@ -9,11 +9,14 @@ import type { range } from './range.js';
 
 /**
  * Checks that the value is greater than or equal to `minValue`. Supports
- * `number`, `bigint`, `Date`, and `string` comparisons. Despite the
- * `Nullish<T>` return type, there is **no** null/undefined passthrough here
- * - nullish input falls through every branch and fails. This validator is
+ * `number`, `bigint`, `Date`, and `string` comparisons (numbers and bigints
+ * can be compared against each other). Despite the `Nullish<T>` return
+ * type, there is **no** null/undefined passthrough here - nullish input
+ * falls through every branch and fails. This validator is
  * also reused internally by `lengthMin` via
  * `pipe([getLength(), isGte(minValue, { onFail: ... })])`.
+ *
+ * There is no pre-built instance; call `vg.isGte(...)`.
  *
  * @typeParam T - The type of `minValue` (`range.Input`: `number | bigint | Date | string`).
  * @param minValue - The value the input must be greater than or equal to.
@@ -25,8 +28,14 @@ import type { range } from './range.js';
  * not a matching comparable type.
  * @example
  * ```ts
+ * import { vg } from 'valgen';
+ *
  * vg.isGte(5)(5); // => 5
  * vg.isGte(5)(4); // throws ValidationError: "...must be greater than or equal to 5"
+ * vg.isGte(5n)(5); // => 5
+ *
+ * vg.isGte('b')('B'); // throws ValidationError: '...must be greater than or equal to "b"'
+ * vg.isGte('b', { caseInsensitive: true })('B'); // => 'B'
  * ```
  * @validator isGte
  */
@@ -72,7 +81,7 @@ export function isGte<T extends range.Input>(
 
 /** Types that belong to {@link isGte}. */
 export namespace isGte {
-  /** Options for {@link isGte}. */
+  /** Options for {@link isGte}. `coerce` has no effect for this rule. */
   export interface Options extends ValidationOptions {
     /**
      * For string comparisons, also passes if the lower-cased input is `>=`

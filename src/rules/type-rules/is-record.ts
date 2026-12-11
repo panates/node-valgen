@@ -12,6 +12,12 @@ import { validator } from '../../core/index.js';
  * key must satisfy
  * `keyRule` and every value must satisfy `valueRule`. With `coerce: true`,
  * both keys and values may be coerced by their respective rules.
+ *
+ * A value failure is recorded with `property` set to the key and `location`
+ * set to `<parent location>.<key>`, or to `<key>` when there is no parent
+ * location.
+ *
+ * There is no pre-built instance; call `vg.isRecord(...)`.
  * @validator isRecord
  * @param keyRule - Rule every own key of the input is validated against.
  * @param valueRule - Rule every value of the input is validated against.
@@ -23,13 +29,18 @@ import { validator } from '../../core/index.js';
  *   `keyRule`.
  * @example
  * ```ts
- * import { isAny, isString, vg } from 'valgen';
+ * import { isAny, isNumber, isString, vg } from 'valgen';
  *
  * const validate = vg.isRecord(isString, isAny);
  * validate(null as any); // throws ValidationError: 'Value must be an object'
  *
  * vg.isRecord(isString, isString)({ a: 1 as any, b: true as any }, { coerce: true });
  * // => { a: '1', b: 'true' }
+ *
+ * vg.isRecord(vg.isEnum(['a', 'b']), isAny)({ a: 1, c: 2 });
+ * // throws: 'c is not a valid key. Value must be one of enumeration member'
+ * vg.isObject({ m: vg.isRecord(isString, isNumber) })({ m: { a: 1, b: 'x' } });
+ * // throws: 'Value must be a number' (issue location: 'm.b', property: 'b')
  * ```
  */
 export function isRecord<TKeys extends string | number | symbol, TValues>(

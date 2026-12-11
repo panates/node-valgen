@@ -293,6 +293,15 @@ describe('lengthMin', () => {
       'Value length must be at least 3',
     );
   });
+
+  it('should put the label in the message', () => {
+    expect(() => vg.lengthMin(3)('ab', { label: 'Name' })).toThrow(
+      'Name length must be at least 3',
+    );
+    expect(() => vg.lengthMax(1)('ab', { label: 'Name' })).toThrow(
+      'The length of Name must be at most 1',
+    );
+  });
 });
 
 describe('lengthMax', () => {

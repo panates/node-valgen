@@ -13,6 +13,8 @@ import {
  * Validates that a string is a valid IBAN (International Bank Account
  * Number). Delegates to `validatorJS.isIBAN(input, options)`, which checks
  * structure and the mod-97 checksum for the country.
+ *
+ * A pre-built instance with default options is exported as `isIBAN` from `valgen`.
  * @validator isIBAN
  * @param options - Validation options, including `whitelist`/`blacklist`
  *   country restrictions.

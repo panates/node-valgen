@@ -10,6 +10,8 @@ import {
  * Returns `undefined` for nullish input instead of failing. A string pattern
  * is compiled via `new RegExp(format)`.
  *
+ * There is no pre-built instance; call `vg.matches(...)`.
+ *
  * @param format - The pattern to match against - a `RegExp`, or a string
  *   compiled into one.
  * @param options - Validation options.
@@ -60,7 +62,8 @@ export namespace matches {
   export interface Options extends ValidationOptions {
     /**
      * Name used in the error message (`Value must match <formatName> format`).
-     * @defaultValue `'requested'`
+     * When it is not set, the option stays `undefined` and the message uses
+     * `requested` instead (`Value must match requested format`).
      */
     formatName?: string;
   }

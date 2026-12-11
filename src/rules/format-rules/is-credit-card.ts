@@ -12,14 +12,22 @@ import {
  * Validates that a string is a valid credit card number (Luhn checksum plus
  * an optional provider-specific pattern). Delegates to
  * `validatorJS.isCreditCard(input, options)`.
+ *
+ * A pre-built instance with default options is exported as `isCreditCard` from `valgen`.
  * @validator isCreditCard
  * @param options - Validation options.
  * @returns The input string, unchanged, if valid.
  * @throws if `input` is not a valid credit card number: `Value must be a valid Credit Card number`
  * @example
  * ```ts
+ * import { isCreditCard, vg } from 'valgen';
+ *
  * isCreditCard('4111111111111111'); // => '4111111111111111'
  * isCreditCard('4111111111111112'); // throws ValidationError: "Value must be a valid Credit Card number"
+ *
+ * const isVisa = vg.isCreditCard({ provider: 'visa' });
+ * isVisa('4111111111111111'); // => '4111111111111111'
+ * isVisa('5500000000000004'); // throws ValidationError: "Value must be a valid Credit Card number" (a Mastercard number)
  * ```
  */
 export function isCreditCard(options?: isCreditCard.Options) {
@@ -49,6 +57,9 @@ export namespace isCreditCard {
     provider?: Provider;
   }
 
-  /** A card network `validator.js` can check for (e.g. `'visa'`, `'mastercard'`, `'amex'`). */
+  /**
+   * A card network `validator.js` can check for: `'amex'`, `'dinersclub'`,
+   * `'discover'`, `'jcb'`, `'mastercard'`, `'unionpay'`, `'visa'` or `''`.
+   */
   export type Provider = _IsCreditCardOptions['provider'];
 }

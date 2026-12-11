@@ -30,6 +30,15 @@ describe('isDate', () => {
     );
   });
 
+  it('should read a compact date string with Z as UTC', () => {
+    expect(isDate('20200110083015Z', { coerce: true })).toEqual(
+      new Date('2020-01-10T08:30:15Z'),
+    );
+    expect(() => isDate('20200110993015', { coerce: true })).toThrow(
+      'Value is not valid date',
+    );
+  });
+
   it('should coerce strings with UTC+13 and UTC+14 offsets', () => {
     expect(isDate('2024-01-15T13:00:00+13:00', { coerce: true })).toEqual(
       new Date('2024-01-15T00:00:00Z'),

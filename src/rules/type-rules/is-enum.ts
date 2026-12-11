@@ -10,6 +10,11 @@ import {
  * `values` may be a single value, an array of allowed values, or a plain
  * object/TypeScript enum (its non-numeric-key values are used, so both
  * string enums and numeric enums with reverse mappings work correctly).
+ * For a numeric enum, the member values match, not the member names.
+ * Values match strictly: `1` does not match `'1'`, and names such as
+ * `'toString'` match only when they are listed.
+ *
+ * There is no pre-built instance; call `vg.isEnum(...)`.
  * @validator isEnum
  * @param values - The allowed value(s): a single value, an array, or an
  *   object/enum whose values are used.
@@ -18,7 +23,8 @@ import {
  *   under `caseInSensitive`).
  * @throws `Value must be one of enumeration member` (suffixed
  *   ` (<enumName>)` when `enumName` is set) if the value doesn't match any
- *   allowed member, or is `null`/`undefined`.
+ *   allowed member. `null` and `undefined` always fail, even when they are
+ *   listed in `values`.
  * @example
  * ```ts
  * import { vg } from 'valgen';
@@ -27,6 +33,14 @@ import {
  * vg.isEnum(['a', 'b'], { enumName: 'Suit' })('c');
  * // throws: 'Value must be one of enumeration member (Suit)'
  * vg.isEnum(['A', 'B'], { caseInSensitive: true })('a'); // => 'a'
+ *
+ * enum Color {
+ *   Red = 'red',
+ *   Green = 'green',
+ * }
+ * vg.isEnum(Color)('red'); // => 'red'
+ * vg.isEnum(Color)('blue'); // throws: 'Value must be one of enumeration member'
+ * vg.isEnum([null, 'a'])(null); // throws: 'Value must be one of enumeration member'
  * ```
  */
 export function isEnum<T1>(
@@ -43,25 +57,24 @@ export function isEnum<T1>(
       return a;
     }, [] as any[]);
   }
-  const valObj = (Array.isArray(values) ? values : [values]).reduce<any>(
-    (a, v) => {
-      if (typeof v === 'string' && caseInSensitive) a[v.toUpperCase()] = true;
-      else a[v] = true;
-      return a;
-    },
-    {},
-  );
+  // A Set, not a plain object: object keys are strings, so a plain object
+  // would match '1' for the value 1 and names like 'toString' from
+  // Object.prototype.
+  const valSet = new Set<any>();
+  for (const v of Array.isArray(values) ? values : [values]) {
+    valSet.add(typeof v === 'string' && caseInSensitive ? v.toUpperCase() : v);
+  }
 
   return validator<any>(
     isEnum.name,
     (input: any, context: Context, _this) => {
       if (
         input != null &&
-        valObj[
+        valSet.has(
           typeof input === 'string' && caseInSensitive
             ? input.toUpperCase()
-            : input
-        ]
+            : input,
+        )
       ) {
         return input;
       }
@@ -80,7 +93,7 @@ export function isEnum<T1>(
 
 /** Types that belong to {@link isEnum}. */
 export namespace isEnum {
-  /** Options for {@link isEnum}. */
+  /** Options for {@link isEnum}. `coerce` has no effect for this rule. */
   export interface Options extends ValidationOptions {
     /** Compares `string` values case-insensitively (matching is done on `.toUpperCase()`), but the original input casing is returned. @defaultValue false */
     caseInSensitive?: boolean;

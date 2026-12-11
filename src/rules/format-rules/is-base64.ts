@@ -11,12 +11,16 @@ import {
 /**
  * Validates that a string is Base64-encoded. Delegates to
  * `validatorJS.isBase64(input, options)`.
+ *
+ * A pre-built instance with default options is exported as `isBase64` from `valgen`.
  * @validator isBase64
  * @param options - Validation options.
  * @returns The input string, unchanged, if valid.
  * @throws if `input` is not a valid Base64 string: `Value must be a Base64 string`
  * @example
  * ```ts
+ * import { isBase64 } from 'valgen';
+ *
  * isBase64('SGVsbG8gV29ybGQ='); // => 'SGVsbG8gV29ybGQ='
  * isBase64('not-base64!!'); // throws ValidationError: "Value must be a Base64 string"
  * ```

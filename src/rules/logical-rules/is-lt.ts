@@ -9,9 +9,12 @@ import type { range } from './range.js';
 
 /**
  * Checks that the value is lower than `maxValue`. Supports `number`,
- * `bigint`, `Date`, and `string` comparisons. Despite the `Nullish<T>`
- * return type, there is **no** null/undefined passthrough here - nullish
- * input falls through every branch and fails.
+ * `bigint`, `Date`, and `string` comparisons (numbers and bigints can be
+ * compared against each other). Despite the `Nullish<T>` return type, there
+ * is **no** null/undefined passthrough here - nullish input falls through
+ * every branch and fails.
+ *
+ * There is no pre-built instance; call `vg.isLt(...)`.
  *
  * @typeParam T - The type of `maxValue` (`range.Input`: `number | bigint | Date | string`).
  * @param maxValue - The value the input must be strictly lower than.
@@ -23,9 +26,15 @@ import type { range } from './range.js';
  * comparable type.
  * @example
  * ```ts
+ * import { vg } from 'valgen';
+ *
  * vg.isLt(5)(4);     // => 4
  * vg.isLt(5)(5);     // throws ValidationError: "...must be lower than 5"
  * vg.isLt('B')('A'); // => 'A'
+ * vg.isLt(5n)(4);    // => 4
+ *
+ * vg.isLt('C')('b'); // throws ValidationError: 'Value must be lower than "C"'
+ * vg.isLt('C', { caseInsensitive: true })('b'); // => 'b'
  * ```
  * @validator isLt
  */
@@ -71,7 +80,7 @@ export function isLt<T extends range.Input>(
 
 /** Types that belong to {@link isLt}. */
 export namespace isLt {
-  /** Options for {@link isLt}. */
+  /** Options for {@link isLt}. `coerce` has no effect for this rule. */
   export interface Options extends ValidationOptions {
     /**
      * For string comparisons, also passes if the lower-cased input is lower

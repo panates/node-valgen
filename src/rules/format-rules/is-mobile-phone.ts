@@ -12,6 +12,8 @@ import {
 /**
  * Validates that a string is a valid mobile phone number. Delegates to
  * `validatorJS.isMobilePhone(input, options.locale, { strictMode })`.
+ *
+ * A pre-built instance with default options is exported as `isMobilePhone` from `valgen`.
  * @validator isMobilePhone
  * @param options - Validation options.
  * @returns The validated mobile phone number string, unchanged.
@@ -27,6 +29,7 @@ import {
  *
  * const trStrict = vg.isMobilePhone({ locale: 'tr-TR', strictMode: true });
  * trStrict('+905321234567'); // => '+905321234567'
+ * trStrict('05321234567'); // throws ValidationError: "Value must be a valid Mobile Phone Number" (no country code)
  * ```
  */
 export function isMobilePhone(options?: isMobilePhone.Options) {
