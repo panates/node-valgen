@@ -1,6 +1,19 @@
 # Changelog
 
-<!-- rman:documented-up-to 305dc0f5418617331d20f0ad417963fa33dc15ae -->
+<!-- rman:documented-up-to f887e09bb0a7466fa44e2b190b3b9df7d33044d2 -->
+
+## v7.0.18 (2026-12-11)
+
+### 📚 Documentation
+
+- keep the package version out of the API reference (5e95565)
+
+### 🧹 Chores
+
+- move to @panates/typedoc-config 1.3.1 and drop the sidebar workaround (fe42b52)
+- update dependencies (4af0f4f)
+
+---
 
 ## v7.0.17 (2026-12-11)
 
