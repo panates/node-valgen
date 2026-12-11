@@ -191,17 +191,17 @@ importers:
         version: 2.9.1
     devDependencies:
       '@panates/eslint-config':
-        specifier: ^2.5.2
-        version: 2.5.2(@eslint/js@10.0.1(eslint@10.16.0(supports-color@8.1.1)))(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint-plugin-import-x@4.19.1(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2))(eslint-plugin-security@4.2.1)(eslint-plugin-simple-import-sort@14.0.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(globals@17.15.0)
+        specifier: ^2.5.4
+        version: 2.5.4(@eslint/js@10.0.1(eslint@10.16.0(supports-color@8.1.1)))(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint-plugin-import-x@4.19.1(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2))(eslint-plugin-security@4.2.1)(eslint-plugin-simple-import-sort@14.0.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(globals@17.15.0)
       '@panates/eslint-config-ts':
-        specifier: ^2.5.2
-        version: 2.5.2(@eslint/js@10.0.1(eslint@10.16.0(supports-color@8.1.1)))(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint-plugin-import-x@4.19.1(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2))(eslint-plugin-security@4.2.1)(eslint-plugin-simple-import-sort@14.0.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(globals@17.15.0)(typescript-eslint@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)
+        specifier: ^2.5.4
+        version: 2.5.4(@eslint/js@10.0.1(eslint@10.16.0(supports-color@8.1.1)))(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint-plugin-import-x@4.19.1(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2))(eslint-plugin-security@4.2.1)(eslint-plugin-simple-import-sort@14.0.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(globals@17.15.0)(typescript-eslint@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)
       '@panates/prettier-config':
-        specifier: ^1.1.1
-        version: 1.1.1(prettier@3.10.2)
+        specifier: ^1.1.2
+        version: 1.1.2(prettier@3.10.2)
       '@panates/rman-preset':
-        specifier: ^2.3.2
-        version: 2.3.2(dpdm@4.3.0)(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2)(rman@2.49.1)
+        specifier: ^2.3.4
+        version: 2.3.4(dpdm@4.3.0)(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2)(rman@2.49.1)
       '@panates/tsconfig':
         specifier: ^2.1.10
         version: 2.1.10
@@ -636,16 +636,16 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@panates/eslint-config-ts@2.5.2':
-    resolution: {integrity: sha512-ITo/MZckKijRDY/YYFiCxAsjgMKig02izbVFNfYIKQQ2mfxPRhXCCHiGqeR4xpMPrw7aRhGQGkCedUst+i+gsQ==}
+  '@panates/eslint-config-ts@2.5.4':
+    resolution: {integrity: sha512-QBkZpaVsfSOpETt1yR3DyS73RtfV2Q0K+llyMXSFlUidhPl1IdnKJW6bPgI50Bt+/3VxwrsbDuX61nPasuwEfg==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       eslint: '>=10'
       typescript: '>=6 <7'
       typescript-eslint: '>=8'
 
-  '@panates/eslint-config@2.5.2':
-    resolution: {integrity: sha512-NI7fIN3xI94kJ9hV8AV+IcsHtitKXyGBqQbFEcc31lY84PNr5LWwLk9w5uBtdE3kTzaxMronciWM+tBzoB32gA==}
+  '@panates/eslint-config@2.5.4':
+    resolution: {integrity: sha512-0WdgbYubrl7cam75Qah17Y5ICVlaazXQxHrieumZjpQ2xvTpSJptBqJCTkIRIYzx4xUwkfBuIbhzf0NWEN549Q==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       '@eslint/js': '>=10'
@@ -657,14 +657,14 @@ packages:
       eslint-plugin-simple-import-sort: ^14
       globals: '>=15'
 
-  '@panates/prettier-config@1.1.1':
-    resolution: {integrity: sha512-dK7gS44CuyMAklTWWZ4XBnYW6dQLms01/9tEPK0XXwx60xIDWcoy77ReJNA04FTU1x7LgAf5vD0jTYJOWhdTPQ==}
+  '@panates/prettier-config@1.1.2':
+    resolution: {integrity: sha512-iZqNy6/eVSxc2QDbYo3oKhw5BO8VK33vP3Av7enspfjY9Ehb9pUImzzzoraiFQrtkhrbLpjLs4BBZqSi5n2OnQ==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       prettier: '>=3'
 
-  '@panates/rman-preset@2.3.2':
-    resolution: {integrity: sha512-KyuUfUQ2/NXiZCvAgXL9M0RdCOHW6HHhWISKGzbbqPVXjOJP26jfHc9osCOF4rm686z0cuc10o7zHMPSuKtnmA==}
+  '@panates/rman-preset@2.3.4':
+    resolution: {integrity: sha512-T2i63fPkZDiTKqSdmCsITgAMK8l2KcKZoYPrTnZ2iLsPlvUZCdEw8VVhAYcOaNuJtRAgSGzkWQGPSm1geUkumw==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       dpdm: '>=4'
@@ -2384,11 +2384,11 @@ snapshots:
   '@oxc-resolver/binding-win32-x64-msvc@11.25.0':
     optional: true
 
-  '@panates/eslint-config-ts@2.5.2(@eslint/js@10.0.1(eslint@10.16.0(supports-color@8.1.1)))(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint-plugin-import-x@4.19.1(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2))(eslint-plugin-security@4.2.1)(eslint-plugin-simple-import-sort@14.0.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(globals@17.15.0)(typescript-eslint@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)':
+  '@panates/eslint-config-ts@2.5.4(@eslint/js@10.0.1(eslint@10.16.0(supports-color@8.1.1)))(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint-plugin-import-x@4.19.1(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2))(eslint-plugin-security@4.2.1)(eslint-plugin-simple-import-sort@14.0.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(globals@17.15.0)(typescript-eslint@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:
       '@microsoft/tsdoc': 0.17.1
       '@microsoft/tsdoc-config': 0.18.3
-      '@panates/eslint-config': 2.5.2(@eslint/js@10.0.1(eslint@10.16.0(supports-color@8.1.1)))(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint-plugin-import-x@4.19.1(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2))(eslint-plugin-security@4.2.1)(eslint-plugin-simple-import-sort@14.0.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(globals@17.15.0)
+      '@panates/eslint-config': 2.5.4(@eslint/js@10.0.1(eslint@10.16.0(supports-color@8.1.1)))(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint-plugin-import-x@4.19.1(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2))(eslint-plugin-security@4.2.1)(eslint-plugin-simple-import-sort@14.0.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(globals@17.15.0)
       eslint: 10.16.0(supports-color@8.1.1)
       typescript: 6.0.3
       typescript-eslint: 8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
@@ -2401,7 +2401,7 @@ snapshots:
       - eslint-plugin-simple-import-sort
       - globals
 
-  '@panates/eslint-config@2.5.2(@eslint/js@10.0.1(eslint@10.16.0(supports-color@8.1.1)))(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint-plugin-import-x@4.19.1(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2))(eslint-plugin-security@4.2.1)(eslint-plugin-simple-import-sort@14.0.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(globals@17.15.0)':
+  '@panates/eslint-config@2.5.4(@eslint/js@10.0.1(eslint@10.16.0(supports-color@8.1.1)))(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint-plugin-import-x@4.19.1(@typescript-eslint/parser@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1))(eslint-plugin-prettier@5.5.7(eslint-config-prettier@10.2.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2))(eslint-plugin-security@4.2.1)(eslint-plugin-simple-import-sort@14.0.0(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))(globals@17.15.0)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.16.0(supports-color@8.1.1))
       eslint: 10.16.0(supports-color@8.1.1)
@@ -2412,11 +2412,11 @@ snapshots:
       eslint-plugin-simple-import-sort: 14.0.0(eslint@10.16.0(supports-color@8.1.1))
       globals: 17.15.0
 
-  '@panates/prettier-config@1.1.1(prettier@3.10.2)':
+  '@panates/prettier-config@1.1.2(prettier@3.10.2)':
     dependencies:
       prettier: 3.10.2
 
-  '@panates/rman-preset@2.3.2(dpdm@4.3.0)(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2)(rman@2.49.1)':
+  '@panates/rman-preset@2.3.4(dpdm@4.3.0)(eslint@10.16.0(supports-color@8.1.1))(prettier@3.10.2)(rman@2.49.1)':
     dependencies:
       '@npmcli/package-json': 8.0.1
       dpdm: 4.3.0
