@@ -18,10 +18,12 @@ import {
  * - `YYYY`, `YYYY-MM`, `YYYY-MM-DD`, then optionally a `T` or a space and
  *   `HH:mm`, `HH:mm:ss` or `HH:mm:ss.SSSSSS` (up to 6 fraction digits). Missing
  *   parts default to the first month, the first day and `00` for the time.
- *   An hour without minutes (`'2020-01-10T08'`) is rejected.
+ *   An hour without minutes (`'2020-01-10T08'`) is rejected. `24:00` is
+ *   read as midnight at the end of that day, as ISO 8601 allows.
  * - The compact form `YYYYMMDDHHmmss` (4 to 14 digits), optionally followed
- *   by `.` and up to 6 fraction digits.
- * - A time zone of `Z` or `±HH:MM` (compact form: `±HHMM`), with an offset
+ *   by `.` and up to 6 fraction digits. Its parts must form a real date and
+ *   time (no month `13`, no hour `99`).
+ * - A time zone of `Z` or `±HH:MM` (compact form: `Z` or `±HHMM`), with an offset
  *   from `-14:00` to `+14:00`. An offset of only `±HH` is rejected.
  * - A string without a time zone, a date-only one included, is read as
  *   local time.
@@ -115,10 +117,12 @@ export namespace isDate {
  * Accepted strings:
  * - `YYYY`, `YYYY-MM`, `YYYY-MM-DD`, then optionally a `T` or a space and
  *   `HH:mm`, `HH:mm:ss` or `HH:mm:ss.SSSSSS` (up to 6 fraction digits). An
- *   hour without minutes (`'2020-01-10T08'`) is rejected.
+ *   hour without minutes (`'2020-01-10T08'`) is rejected. `24:00` (the end
+ *   of the day, as ISO 8601 allows) is accepted and returned as given.
  * - The compact form `YYYYMMDDHHmmss` (4 to 14 digits, e.g. `20201101`),
- *   optionally followed by `.` and up to 6 fraction digits.
- * - A time zone of `Z`, `±HH` or `±HH:MM` (compact form: `±HH` or `±HHMM`),
+ *   optionally followed by `.` and up to 6 fraction digits. Its parts must
+ *   form a real date and time (no month `13`, no hour `99`).
+ * - A time zone of `Z`, `±HH` or `±HH:MM` (compact form: `Z`, `±HH` or `±HHMM`),
  *   with an offset hour from `00` to `14`; `+15:00` is rejected.
  *
  * The default `precisionMin` is `'minutes'`, so a date-only string fails
@@ -279,7 +283,7 @@ function coerceDateString(
     } else {
       m = DATE_PATTERN2.exec(input);
       if (m) {
-        dateParts = [
+        const parts = [
           m[1].substring(0, 4),
           m[1].substring(4, 6),
           m[1].substring(6, 8),
@@ -287,8 +291,16 @@ function coerceDateString(
           m[1].substring(10, 12),
           m[1].substring(12, 14),
           m[2],
-          m[3] ? m[3] + m[4] + (m[5] ? ':' + m[5] : '') : '',
+          // The pattern does not capture `Z`, so read it from the input.
+          m[3]
+            ? m[3] + m[4] + (m[5] ? ':' + m[5] : '')
+            : input.endsWith('Z')
+              ? 'Z'
+              : '',
         ];
+        // The compact pattern only counts digits, so check the parts form a
+        // real date (no month 13, no hour 99) the same way as the long form.
+        if (isValid(parseISO(compactPartsToISO(parts)))) dateParts = parts;
       }
     }
   }
@@ -312,6 +324,16 @@ function coerceDateString(
     value,
     precision: Math.min(precisionIndex, detectedPrecision),
   };
+}
+
+/** Builds an ISO 8601 string from the parts of a compact date string. */
+function compactPartsToISO(parts: (string | undefined)[]): string {
+  let s = parts[0]!;
+  if (parts[1]) s += '-' + parts[1];
+  if (parts[2]) s += '-' + parts[2];
+  if (parts[3]) s += 'T' + parts[3] + ':' + (parts[4] || '00');
+  if (parts[5]) s += ':' + parts[5];
+  return s;
 }
 
 const PRECISION_INDEX: Record<isDate.Precision, number> = {

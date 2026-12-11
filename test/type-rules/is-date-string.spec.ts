@@ -190,6 +190,21 @@ describe('isDateString', () => {
     ).toStrictEqual('2020-11-01T10:23:45.123');
   });
 
+  it('should keep a trailing Z of a compact date string', () => {
+    expect(
+      vg.isDateString({ coerce: true, precisionMax: 'tz' })('20200110083015Z'),
+    ).toStrictEqual('2020-01-10T08:30:15Z');
+  });
+
+  it('should reject a compact date string that is not a real date', () => {
+    const fn = vg.isDateString({ coerce: true, precisionMin: 'yr' });
+    expect(() => fn('20200110993015')).toThrow('is not a valid date string');
+    expect(() => fn('20201310')).toThrow('is not a valid date string');
+    expect(() => vg.isDateString({ precisionMin: 'yr' })('20201310')).toThrow(
+      'is not a valid date string',
+    );
+  });
+
   it('should accept a compact timezone suffix with no minutes part', () => {
     expect(
       vg.isDateString({
