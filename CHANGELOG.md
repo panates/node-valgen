@@ -1,6 +1,26 @@
 # Changelog
 
-<!-- rman:documented-up-to d1f6724e4641c143885a1b442c60c26ad4314157 -->
+<!-- rman:documented-up-to 5b18b5500cacb110426bb7ea95f4e6b561ace80c -->
+
+## v7.0.16 (2026-12-11)
+
+### 🐛 Bug Fixes
+
+- **oneOf:** fail when the last entry is a tuple skipped for non-object input (cdc651d)
+- **isTuple:** type the sixth input item as I6 (8cc7559)
+
+### 📚 Documentation
+
+- fill in the missing TSDoc and fix the wrong claims (0ea4436)
+
+### 🧹 Chores
+
+- use @panates/prettier-config in .prettierrc (23c7469)
+- fix the TSDoc syntax warnings from @panates/eslint-config-ts 2.5 (4882609)
+- update dependencies (0ce1134)
+- override glob and minimatch with their patched versions (76728f4)
+
+---
 
 ## v7.0.15 (2026-11-30)
 
