@@ -39,6 +39,15 @@ describe('isDate', () => {
     );
   });
 
+  it('should accept an offset of hours only, as isDateString does', () => {
+    expect(isDate('2020-01-10T08:30:15+03', { coerce: true })).toEqual(
+      new Date('2020-01-10T05:30:15Z'),
+    );
+    expect(isDate('20200110083015-05', { coerce: true })).toEqual(
+      new Date('2020-01-10T13:30:15Z'),
+    );
+  });
+
   it('should coerce strings with UTC+13 and UTC+14 offsets', () => {
     expect(isDate('2024-01-15T13:00:00+13:00', { coerce: true })).toEqual(
       new Date('2024-01-15T00:00:00Z'),
