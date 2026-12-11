@@ -1,6 +1,26 @@
 # Changelog
 
-<!-- rman:documented-up-to 5b18b5500cacb110426bb7ea95f4e6b561ace80c -->
+<!-- rman:documented-up-to 305dc0f5418617331d20f0ad417963fa33dc15ae -->
+
+## v7.0.17 (2026-12-11)
+
+### 🐛 Bug Fixes
+
+- **isEnum:** match values strictly (6f6eb1e)
+- **isDate, isDateString:** keep the Z of a compact date and reject invalid ones (d7c1623)
+- **allOf:** report every failing rule at the root call (fbbea05)
+- **lengthMin:** fill {{label}} in the message, as lengthMax does (50796b7)
+
+### 📚 Documentation
+
+- move the API page facts into TSDoc (7def68b)
+- generate the API reference with TypeDoc (3a047c1)
+
+### 🧹 Chores
+
+- refresh the lockfile (acorn 8.19.2) (e285d86)
+
+---
 
 ## v7.0.16 (2026-12-11)
 
