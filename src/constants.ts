@@ -1,5 +1,5 @@
 /** The valgen package version. */
-export const version = '7.0.15';
+export const version = '7.0.16';
 /**
  * Name of a static hook on an `isObject` `ctor`:
  * `ctor[postValidation](output, context, rule)` runs after the properties
