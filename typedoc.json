@@ -4,7 +4,6 @@
   "plugin": [
     "typedoc-plugin-markdown",
     "@panates/typedoc-config/member-order",
-    "./.typedoc/declare-sidebar.mjs",
     "./.typedoc/hide-version-value.mjs"
   ],
   "entryPoints": ["./src/index.ts"],

@@ -206,8 +206,8 @@ importers:
         specifier: ^2.1.10
         version: 2.1.10
       '@panates/typedoc-config':
-        specifier: ^1.3.0
-        version: 1.3.0(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20(typescript@6.0.3)))(typedoc@0.28.20(typescript@6.0.3))
+        specifier: ^1.3.1
+        version: 1.3.1(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20(typescript@6.0.3)))(typedoc@0.28.20(typescript@6.0.3))
       '@swc-node/register':
         specifier: ^1.12.1
         version: 1.12.1(@swc/core@1.16.30(@swc/helpers@0.5.24))(@swc/types@0.1.28)(supports-color@8.1.1)(typescript@6.0.3)
@@ -676,8 +676,8 @@ packages:
     resolution: {integrity: sha512-gaPhdXTpSJ9Nr1c/49o3poKUVS2msXIS7fp0exVncVWIefXNtKrEdr7yHtOiMWuCGAEeocxSzO4udQ345UzEpA==}
     engines: {node: '>=18.0.0'}
 
-  '@panates/typedoc-config@1.3.0':
-    resolution: {integrity: sha512-q7j/OzOL0Evk2JHodex+5NRCwj8sGNrtLaGLNor9kvbohd1H+AyCERgPNH2tGhSPmlWcSwHrJKAuarOXst/YWQ==}
+  '@panates/typedoc-config@1.3.1':
+    resolution: {integrity: sha512-nWu1D7q/1nFFiKWzfwrl/26j7Ua0Yw7cMs3grrowc2JKUZbdAkQgRbK9v9RUX+6qp3NE+9G34z8zKhAveB7xzQ==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       docusaurus-plugin-typedoc: '>=1.4'
@@ -2427,7 +2427,7 @@ snapshots:
 
   '@panates/tsconfig@2.1.10': {}
 
-  '@panates/typedoc-config@1.3.0(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20(typescript@6.0.3)))(typedoc@0.28.20(typescript@6.0.3))':
+  '@panates/typedoc-config@1.3.1(typedoc-plugin-markdown@4.14.1(typedoc@0.28.20(typescript@6.0.3)))(typedoc@0.28.20(typescript@6.0.3))':
     dependencies:
       typedoc: 0.28.20(typescript@6.0.3)
       typedoc-plugin-markdown: 4.14.1(typedoc@0.28.20(typescript@6.0.3))
