@@ -10,6 +10,8 @@ import {
  * Validates that a string is a valid passport number for the given country,
  * by delegating to `validatorJS.isPassportNumber(input, countryCode)`.
  *
+ * There is no pre-built instance; call `vg.isPassportNumber(...)`.
+ *
  * @param countryCode - The ISO country code to validate the passport number against.
  * @param options - Validation options.
  * @returns The validated passport number string, unchanged.

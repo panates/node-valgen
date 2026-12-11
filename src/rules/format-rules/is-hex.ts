@@ -9,6 +9,8 @@ import {
 /**
  * Validates that a string is a hexadecimal number. Delegates to
  * `validatorJS.isHexadecimal(input)`.
+ *
+ * A pre-built instance with default options is exported as `isHex` from `valgen`.
  * @validator isHex
  * @param options - Validation options.
  * @returns The validated hexadecimal string, unchanged.

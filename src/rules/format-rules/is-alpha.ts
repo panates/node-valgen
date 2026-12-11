@@ -9,12 +9,16 @@ import {
 /**
  * Validates that a string contains only letters (`a-zA-Z`). Delegates to
  * `validatorJS.isAlpha`.
+ *
+ * A pre-built instance with default options is exported as `isAlpha` from `valgen`.
  * @validator isAlpha
  * @param options - Validation options.
  * @returns The input string, unchanged, if valid.
  * @throws if `input` is not a string of letters only: `Value must be an alpha string`
  * @example
  * ```ts
+ * import { isAlpha } from 'valgen';
+ *
  * isAlpha('abcDEF'); // => 'abcDEF'
  * isAlpha('abc123'); // throws ValidationError: "Value must be an alpha string"
  * ```

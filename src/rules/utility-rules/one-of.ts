@@ -5,11 +5,18 @@ import type {
 } from '../../core/index.js';
 import { validator } from '../../core/index.js';
 
-type DiscriminatorRecord = Record<string, Validator>;
+/**
+ * The discriminator of a `[validator, discriminator]` entry of {@link oneOf}:
+ * maps a property name of the input object to the rule that property must
+ * pass before the entry's main validator runs.
+ */
+export type DiscriminatorRecord = Record<string, Validator>;
 
 /**
  * Tries a list of rules against the input in order and returns the result of
  * the first one that passes.
+ *
+ * There is no pre-built instance; call `vg.oneOf(...)`.
  *
  * Each entry is either a plain {@link Validator}, or a
  * `[Validator, discriminatorRecord]` tuple. For a plain entry, `oneOf` calls
@@ -58,6 +65,13 @@ type DiscriminatorRecord = Record<string, Validator>;
  *   vg.isEqual(5),
  * ]);
  * pet({ kind: 'cat', name: 'Molly' }); // => { kind: 'cat', name: 'Molly' }
+ *
+ * // when no entry passes, the last candidate's message is reported
+ * const shape = vg.oneOf([
+ *   [isObject, { kind: vg.isEqual('dog') }],
+ *   [isObject, { kind: vg.isEqual('cat') }],
+ * ]);
+ * shape({ kind: 'bird' }); // throws: 'Value must be equal to "cat"'
  * ```
  * @validator oneOf
  */

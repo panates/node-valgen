@@ -9,12 +9,16 @@ import {
 /**
  * Validates that a string is a valid Bitcoin (BTC) address. Delegates to
  * `validatorJS.isBtcAddress`.
+ *
+ * A pre-built instance with default options is exported as `isBtcAddress` from `valgen`.
  * @validator isBtcAddress
  * @param options - Validation options.
  * @returns The input string, unchanged, if valid.
  * @throws if `input` is not a valid BTC address: `Value must be a valid BTC address`
  * @example
  * ```ts
+ * import { isBtcAddress } from 'valgen';
+ *
  * isBtcAddress('1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2'); // => '1BvBMSEYstWetqTFn5Au4m4GFg7xJaNVN2'
  * isBtcAddress('notabtcaddress'); // throws ValidationError: "Value must be a valid BTC address"
  * ```

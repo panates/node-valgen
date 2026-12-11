@@ -9,12 +9,16 @@ import {
 /**
  * Validates that a string is a valid Ethereum (ETH) address. Delegates to
  * `validatorJS.isEthereumAddress`.
+ *
+ * A pre-built instance with default options is exported as `isETHAddress` from `valgen`.
  * @validator isETHAddress
  * @param options - Validation options.
  * @returns The input string, unchanged, if valid.
  * @throws if `input` is not a valid ETH address: `Value must be valid ETH (Ethereum) address`
  * @example
  * ```ts
+ * import { isETHAddress } from 'valgen';
+ *
  * isETHAddress('0xb794f5ea0ba39494ce839613fffba74279579268'); // => '0xb794f5ea0ba39494ce839613fffba74279579268'
  * isETHAddress('0xnothex'); // throws ValidationError: "Value must be valid ETH (Ethereum) address"
  * ```

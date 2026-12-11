@@ -10,6 +10,9 @@ import {
  * never fails - every input, including `null` or `5`, resolves to
  * `undefined` ("coerce" here means "force to undefined", not "convert
  * values that merely look like undefined").
+ *
+ * A pre-built instance with default options is exported as `isUndefined` from
+ * `valgen`.
  * @validator isUndefined
  * @param options - Validation options.
  * @returns `undefined`.

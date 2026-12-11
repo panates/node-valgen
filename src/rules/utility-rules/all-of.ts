@@ -10,6 +10,8 @@ import { validator } from '../../core/index.js';
  * all of them to pass. Unlike {@link pipe}, one rule's output never feeds
  * into the next - every rule sees the original input.
  *
+ * There is no pre-built instance; call `vg.allOf(...)`.
+ *
  * Does not short-circuit: every rule is evaluated even after an earlier one
  * has already failed, so a failing input can surface issues from multiple
  * rules at once. The accumulated failures are thrown together as a single

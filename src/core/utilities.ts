@@ -7,6 +7,9 @@ import { isValidator, type Validator, validator } from './validator.js';
  * itself (directly, or through a cycle of other schemas) without a
  * "used before defined" error.
  *
+ * `forwardRef` is not part of `vg`; import it directly from the package root:
+ * `import { forwardRef } from 'valgen'`.
+ *
  * @typeParam T - The output type of the resolved validator.
  * @typeParam I - The input type of the resolved validator.
  * @param fn - Called on every validation to resolve the actual validator to
@@ -40,12 +43,21 @@ export function forwardRef<T, I>(fn: (context: Context) => Validator<T, I>) {
  * Picks between two validators (or plain values) based on whether `check`
  * passes against the input.
  *
- * @typeParam TOutput1 - The output type when `check` passes and `than_` is a validator.
+ * `iif` is not part of `vg`; import it directly from the package root:
+ * `import { iif } from 'valgen'`.
+ *
+ * `check` runs on its own, without the outer context or the call options, so
+ * `coerce` and other call options do not reach it. Options `check` was built
+ * with (e.g. `vg.isNumber({ coerce: true })`) still apply. Its output is
+ * discarded: the chosen branch gets the original input. The chosen branch,
+ * when it is a validator, runs with the outer context and call options.
+ *
+ * @typeParam TOutput1 - The output type when `check` passes and `then_` is a validator.
  * @typeParam TOutput2 - The output type when `check` fails and `else_` is a validator.
- * @typeParam TDefault1 - The type of `than_` when it is a plain (non-validator) value.
+ * @typeParam TDefault1 - The type of `then_` when it is a plain (non-validator) value.
  * @typeParam TDefault2 - The type of `else_` when it is a plain (non-validator) value.
- * @param check - Tried against the input; success (no throw) selects `than_`, failure selects `else_`.
- * @param than_ - Used when `check` passes: a validator to run against the
+ * @param check - Tried against the input; success (no throw) selects `then_`, failure selects `else_`.
+ * @param then_ - Used when `check` passes: a validator to run against the
  *   input, or a constant value to return as-is (ignoring the input).
  * @param else_ - Used when `check` fails: a validator to run against the
  *   input, or a constant value to return as-is. Defaults to `undefined` when omitted.
@@ -53,24 +65,33 @@ export function forwardRef<T, I>(fn: (context: Context) => Validator<T, I>) {
  *
  * @example
  * ```ts
- * import { iif, isDefined, isNumber, isString } from 'valgen';
+ * import { iif, isDefined, isEmpty, isNumber, isString, vg } from 'valgen';
  *
- * // coerce differently depending on whether the value is present
+ * // constant branches
+ * iif(isEmpty, 1, 2)(''); // => 1
+ * iif(isEmpty, 1, 2)('-'); // => 2
+ *
+ * // validator branches: call options such as coerce reach the chosen branch
  * iif(isDefined, isString, isNumber)(1, { coerce: true }); // => '1'
+ * iif(isString, isNumber, vg.isBoolean())('12', { coerce: true }); // => 12
+ *
+ * // call options do not reach `check`: '1' is not a number without coerce
+ * iif(isNumber, 'num', 'other')('1', { coerce: true }); // => 'other'
+ * iif(vg.isNumber({ coerce: true }), 'num', 'other')('1'); // => 'num'
  * ```
  * @validator iif
  */
 export function iif<TOutput1, TOutput2, TDefault1, TDefault2>(
   check: Validator<any>,
-  than_: TDefault1 | Validator<TOutput1, any>,
+  then_: TDefault1 | Validator<TOutput1, any>,
   else_?: TDefault2 | Validator<TOutput2, any>,
 );
-export function iif(check: Validator<any>, _then: any, _else?: any) {
+export function iif(check: Validator<any>, then_: any, else_?: any) {
   return validator<any, any>('iif', (input: unknown, context: Context): any => {
-    let c = _else;
+    let c = else_;
     try {
       check(input);
-      c = _then;
+      c = then_;
     } catch {
       // ignored
     }

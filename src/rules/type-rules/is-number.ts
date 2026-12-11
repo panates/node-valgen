@@ -9,6 +9,9 @@ import {
  * Validates that the value is a `number`. With `coerce: true`, allows
  * parsing a `string` (via `parseFloat`) or converting a lossless `bigint`
  * into a `number`.
+ *
+ * A pre-built instance with default options is exported as `isNumber` from
+ * `valgen`.
  * @validator isNumber
  * @param options - Validation options.
  * @returns The validated (and possibly coerced) `number`.

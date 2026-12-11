@@ -13,6 +13,21 @@ import {
  * (epoch milliseconds) or a date-like `string` and converts it to a `Date`.
  * Without `coerce`, a date *string* is rejected even if well-formed ISO
  * 8601 - only actual `Date` instances validate by default.
+ *
+ * Strings accepted with `coerce: true`:
+ * - `YYYY`, `YYYY-MM`, `YYYY-MM-DD`, then optionally a `T` or a space and
+ *   `HH:mm`, `HH:mm:ss` or `HH:mm:ss.SSSSSS` (up to 6 fraction digits). Missing
+ *   parts default to the first month, the first day and `00` for the time.
+ *   An hour without minutes (`'2020-01-10T08'`) is rejected.
+ * - The compact form `YYYYMMDDHHmmss` (4 to 14 digits), optionally followed
+ *   by `.` and up to 6 fraction digits.
+ * - A time zone of `Z` or `±HH:MM` (compact form: `±HHMM`), with an offset
+ *   from `-14:00` to `+14:00`. An offset of only `±HH` is rejected.
+ * - A string without a time zone, a date-only one included, is read as
+ *   local time.
+ *
+ * A pre-built instance with default options is exported as `isDate` from
+ * `valgen`.
  * @validator isDate
  * @param options - Validation options.
  * @returns The validated `Date` instance, with fields below `trim`'s
@@ -28,6 +43,12 @@ import {
  * // => new Date('2020-01-10T08:30:15Z')
  * vg.isDate({ trim: 'day', coerce: true })('2020-05-10T08:30:15.123');
  * // => new Date('2020-05-10T00:00:00')
+ * isDate('2020-01-10', { coerce: true }); // => new Date(2020, 0, 10) (local time)
+ * isDate('20200110083015+0300', { coerce: true });
+ * // => new Date('2020-01-10T08:30:15+03:00')
+ * isDate('2020-01-10'); // throws: 'Value is not valid date' (a string needs coerce)
+ * isDate('2020-01-10T08:30+15:00', { coerce: true });
+ * // throws: 'Value is not valid date' (offset out of range)
  * ```
  */
 export function isDate(options?: isDate.Options) {
@@ -90,6 +111,23 @@ export namespace isDate {
  * Validates that the value is (or, with `coerce: true`, can be normalized
  * into) a date-formatted string within a `[precisionMin, precisionMax]`
  * range. Accepts ISO-8601-like strings as well as `Date`/`number` values.
+ *
+ * Accepted strings:
+ * - `YYYY`, `YYYY-MM`, `YYYY-MM-DD`, then optionally a `T` or a space and
+ *   `HH:mm`, `HH:mm:ss` or `HH:mm:ss.SSSSSS` (up to 6 fraction digits). An
+ *   hour without minutes (`'2020-01-10T08'`) is rejected.
+ * - The compact form `YYYYMMDDHHmmss` (4 to 14 digits, e.g. `20201101`),
+ *   optionally followed by `.` and up to 6 fraction digits.
+ * - A time zone of `Z`, `±HH` or `±HH:MM` (compact form: `±HH` or `±HHMM`),
+ *   with an offset hour from `00` to `14`; `+15:00` is rejected.
+ *
+ * The default `precisionMin` is `'minutes'`, so a date-only string fails
+ * unless `precisionMin` is set lower. A `precisionMin` above `precisionMax`
+ * is lowered to `precisionMax` (the error message then names the lowered
+ * value).
+ *
+ * A pre-built instance with default options is exported as `isDateString`
+ * from `valgen`.
  * @validator isDateString
  * @param options - Validation options.
  * @returns The input unchanged when valid (a `Date` or `number` input stays
@@ -109,6 +147,14 @@ export namespace isDate {
  * vg.isDateString({ precisionMin: 'day' })('2020-11-01'); // => '2020-11-01'
  * vg.isDateString({ coerce: true, trim: true, precisionMax: 'day' })('2020-11-01T00:00:00+03:00');
  * // => '2020-11-01'
+ * vg.isDateString({ precisionMin: 'day' })('20201101'); // => '20201101'
+ * isDateString('2020-01-10 08:30', { coerce: true }); // => '2020-01-10T08:30:00'
+ * isDateString('2020-01-10');
+ * // throws: 'Minimum date precision should be minutes'
+ * isDateString('2020-01-10T08');
+ * // throws: 'Value "2020-01-10T08" is not a valid date string'
+ * vg.isDateString({ precisionMin: 'seconds', precisionMax: 'day' })('2020-01');
+ * // throws: 'Minimum date precision should be day'
  * ```
  */
 export function isDateString(options?: isDateString.Options) {

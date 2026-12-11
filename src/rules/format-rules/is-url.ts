@@ -13,6 +13,8 @@ import {
  * `validatorJS.isURL(input, options)`; all `IsURLOptions` fields pass through
  * unchanged.
  *
+ * A pre-built instance with default options is exported as `isURL` from `valgen`.
+ *
  * @param options - Validation options - see {@link isURL.Options} for the
  *   forwarded `IsURLOptions` fields.
  * @returns The validated URL string, unchanged.

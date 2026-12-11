@@ -10,6 +10,8 @@ import {
  * Wraps a rule so that `null` or `undefined` pass through untouched, and
  * anything else is delegated to the nested rule.
  *
+ * There is no pre-built instance; call `vg.nullable(...)`.
+ *
  * If `input == null` (i.e. `null` **or** `undefined`), it is returned as-is
  * without ever calling the nested rule - despite the name, `nullable`
  * tolerates both `null` and `undefined`, not just `null`. For any other

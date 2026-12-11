@@ -11,6 +11,8 @@ import {
 /**
  * Validates that a string is a valid ISSN (International Standard Serial
  * Number). Delegates to `validatorJS.isISSN(input, { case_sensitive })`.
+ *
+ * A pre-built instance with default options is exported as `isISSN` from `valgen`.
  * @validator isISSN
  * @param options - Validation options.
  * @returns The validated ISSN string, unchanged.

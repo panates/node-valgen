@@ -9,11 +9,14 @@ import type { range } from './range.js';
 
 /**
  * Checks that the value is lower than or equal to `maxValue`. Supports
- * `number`, `bigint`, `Date`, and `string` comparisons. Despite the
- * `Nullish<T>` return type, there is **no** null/undefined passthrough here
- * - nullish input falls through every branch and fails. This validator is
+ * `number`, `bigint`, `Date`, and `string` comparisons (numbers and bigints
+ * can be compared against each other). Despite the `Nullish<T>` return
+ * type, there is **no** null/undefined passthrough here - nullish input
+ * falls through every branch and fails. This validator is
  * also reused internally by `lengthMax` via
  * `pipe([getLength(), isLte(maxValue, { onFail: ... })])`.
+ *
+ * There is no pre-built instance; call `vg.isLte(...)`.
  *
  * @typeParam T - The type of `maxValue` (`range.Input`: `number | bigint | Date | string`).
  * @param maxValue - The value the input must be lower than or equal to.
@@ -25,8 +28,13 @@ import type { range } from './range.js';
  * not a matching comparable type.
  * @example
  * ```ts
+ * import { vg } from 'valgen';
+ *
  * vg.isLte(5)(5); // => 5
  * vg.isLte(5)(6); // throws ValidationError: "...must be lower than or equal to 5"
+ * vg.isLte(5)(5n); // => 5n
+ * vg.isLte('m')('apple'); // => 'apple'
+ * vg.isLte('m')('zoo');   // throws ValidationError: '...must be lower than or equal to "m"'
  * ```
  * @validator isLte
  */
@@ -72,7 +80,7 @@ export function isLte<T extends range.Input>(
 
 /** Types that belong to {@link isLte}. */
 export namespace isLte {
-  /** Options for {@link isLte}. */
+  /** Options for {@link isLte}. `coerce` has no effect for this rule. */
   export interface Options extends ValidationOptions {
     /**
      * For string comparisons, also passes if the lower-cased input is `<=`

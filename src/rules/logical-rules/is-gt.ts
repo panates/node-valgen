@@ -14,6 +14,8 @@ import type { range } from './range.js';
  * is **no** null/undefined passthrough here - nullish input falls through
  * every branch and fails.
  *
+ * There is no pre-built instance; call `vg.isGt(...)`.
+ *
  * @typeParam T - The type of `minValue` (`range.Input`: `number | bigint | Date | string`).
  * @param minValue - The value the input must be strictly greater than.
  * @param options - Validation options, including `caseInsensitive` for
@@ -24,9 +26,15 @@ import type { range } from './range.js';
  * matching comparable type.
  * @example
  * ```ts
+ * import { vg } from 'valgen';
+ *
  * vg.isGt(5)(6);     // => 6
  * vg.isGt(5)(5);     // throws ValidationError: "...must be greater than 5"
  * vg.isGt('B')('C'); // => 'C'
+ * vg.isGt(5)(6n);    // => 6n
+ *
+ * vg.isGt('b')('C'); // throws ValidationError: 'Value must be greater than "b"'
+ * vg.isGt('b', { caseInsensitive: true })('C'); // => 'C'
  * ```
  * @validator isGt
  */
@@ -72,7 +80,7 @@ export function isGt<T extends range.Input>(
 
 /** Types that belong to {@link isGt}. */
 export namespace isGt {
-  /** Options for {@link isGt}. */
+  /** Options for {@link isGt}. `coerce` has no effect for this rule. */
   export interface Options extends ValidationOptions {
     /**
      * For string comparisons, also passes if the lower-cased input is

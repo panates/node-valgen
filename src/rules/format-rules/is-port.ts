@@ -11,6 +11,8 @@ import {
  * `number`. Accepts a `string` or `number` input; numbers are stringified
  * before being checked with `validatorJS.isPort(input)`.
  *
+ * A pre-built instance with default options is exported as `isPort` from `valgen`.
+ *
  * @param options - Validation options.
  * @returns The port parsed as an integer `number` - not the original string.
  * @throws `Value must be a valid port number` when the input isn't a valid port.

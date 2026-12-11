@@ -9,6 +9,9 @@ import {
  * Validates that the value is a `bigint`. With `coerce: true`, allows
  * converting a `number` or a numeric `string` to `bigint` via
  * `BigInt(input)`.
+ *
+ * A pre-built instance with default options is exported as `isBigint` from
+ * `valgen`.
  * @validator isBigint
  * @param options - Validation options.
  * @returns The `bigint` value.
@@ -20,6 +23,8 @@ import {
  *
  * isBigint(1n); // => 1n
  * isBigint('4', { coerce: true }); // => 4n
+ * isBigint(1); // throws: 'Value must be a BigInt' (a number needs coerce)
+ * isBigint(1, { coerce: true }); // => 1n
  * ```
  */
 export function isBigint(options?: isBigint.Options) {

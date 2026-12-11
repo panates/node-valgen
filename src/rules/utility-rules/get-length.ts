@@ -1,6 +1,11 @@
 import { type Context, type Nullish, validator } from '../../core/index.js';
 
-type ExtractLengthInput =
+/**
+ * The input types {@link getLength} accepts: a string, an array, an
+ * `ArrayBuffer`, or any object with a numeric `length` or `size` property
+ * (such as `Set` and `Map`).
+ */
+export type ExtractLengthInput =
   string | any[] | ArrayBuffer | { length: number } | { size: number };
 
 /**
@@ -8,6 +13,8 @@ type ExtractLengthInput =
  * `Set`/`Map`, or any object exposing a `length`/`size` property. Takes no
  * options; it's typically piped into a comparison rule to enforce a min/max
  * length.
+ *
+ * There is no pre-built instance; call `vg.getLength(...)`.
  *
  * @returns A validator that returns `input.length` for strings and arrays,
  *   `input.byteLength` for an `ArrayBuffer`, `input.length` for any object
@@ -24,6 +31,9 @@ type ExtractLengthInput =
  * vg.getLength()('1234'); // => 4
  * vg.getLength()([1, 2, 3, 4]); // => 4
  * vg.getLength()(new Set([1, 2, 3, 4])); // => 4
+ * vg.getLength()(new ArrayBuffer(8)); // => 8
+ * vg.getLength()(new Map([['a', 1], ['b', 2]])); // => 2
+ * vg.getLength()({ length: 4 }); // => 4
  *
  * // combine with a comparison rule to enforce a minimum length
  * const minLength3 = vg.pipe([vg.getLength(), vg.isGte(3)]);

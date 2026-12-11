@@ -10,10 +10,13 @@ import {
 
 /**
  * Validates that a string is a valid VAT (Value Added Tax) number for the
- * given EU country code, by delegating to `validatorJS.isVAT(input, countryCode)`.
+ * given country code, by delegating to `validatorJS.isVAT(input, countryCode)`.
  *
- * @param countryCode - The EU VAT country code to validate the number against
- *   (e.g. `'AT'`, `'BE'`, `'BG'`, ...).
+ * There is no pre-built instance; call `vg.isVATNumber(...)`.
+ *
+ * @param countryCode - The VAT country code to validate the number against
+ *   (e.g. `'AT'`, `'DE'`, `'GB'`, `'TR'`, ...). It includes EU and non-EU
+ *   countries; see {@link isVATNumber.CountryCode}.
  * @param options - Validation options.
  * @returns The validated VAT number string, unchanged.
  * @throws `Value must be a valid VAT number` when the input isn't a valid VAT
@@ -47,7 +50,7 @@ export function isVATNumber(
 
 /** Types that belong to {@link isVATNumber}. */
 export namespace isVATNumber {
-  /** A country code `validator.js` knows VAT number formats for (e.g. `'GB'`, `'DE'`). */
+  /** A country code `validator.js` knows VAT number formats for, EU and non-EU (e.g. `'DE'`, `'GB'`, `'TR'`). */
   export type CountryCode = _VATCountryCode;
   /** Options for {@link isVATNumber}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}

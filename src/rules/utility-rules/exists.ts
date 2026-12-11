@@ -8,6 +8,8 @@ import {
  * Checks that a property is present on its parent object, independent of
  * whether its value is `undefined`.
  *
+ * There is no pre-built instance; call `vg.exists(...)`.
+ *
  * Passes when `input !== undefined` (any defined value, including `null` or
  * `0`, is fine). When `input === undefined`, it still passes if the
  * surrounding object explicitly *has* the property (checked via

@@ -9,6 +9,8 @@ import {
 /**
  * Validates that a string contains only lowercase characters. Delegates to
  * `validatorJS.isLowercase(input)`.
+ *
+ * A pre-built instance with default options is exported as `isLowercase` from `valgen`.
  * @validator isLowercase
  * @param options - Validation options.
  * @returns The validated lowercase string, unchanged.

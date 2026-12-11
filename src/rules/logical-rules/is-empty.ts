@@ -11,7 +11,11 @@ import {
  * `null`/`undefined` pass through unchanged (treated as empty), and `Date`
  * instances always pass since a date has no "empty" concept.
  *
- * @param options - Validation options (`onFail`, `coerce`, ...).
+ * A pre-built instance with default options is exported as `isEmpty` from
+ * `valgen`.
+ *
+ * @param options - Validation options (`onFail`, `label`, ...). `coerce` has
+ * no effect for this rule.
  * @returns The input value unchanged when it is considered empty.
  * @throws `Value must be an empty string` / `Value must be an empty array` /
  * `Value must be an empty Set` / `Value must be an empty Map` /
@@ -21,9 +25,14 @@ import {
  * bigints, functions...), since those have no empty form.
  * @example
  * ```ts
+ * import { isEmpty, vg } from 'valgen';
+ *
  * isEmpty('');   // => ''
  * isEmpty([]);   // => []
+ * isEmpty({});   // => {}
+ * isEmpty(null); // => null
  * isEmpty('dd'); // throws ValidationError: "Value must be an empty string"
+ * isEmpty(NaN);  // throws ValidationError: "Value must be empty"
  * ```
  * @validator isEmpty
  */
@@ -69,7 +78,10 @@ export function isEmpty(options?: isEmpty.Options) {
 
 /** Types that belong to {@link isEmpty}. */
 export namespace isEmpty {
-  /** Options for {@link isEmpty} - adds no properties beyond `ValidationOptions`. */
+  /**
+   * Options for {@link isEmpty} - adds no properties beyond
+   * `ValidationOptions`. `coerce` has no effect for this rule.
+   */
   export interface Options extends ValidationOptions {}
 }
 
@@ -78,9 +90,15 @@ export namespace isEmpty {
  * Set, Map, Buffer, ArrayBuffer, or plain object.
  *
  * Unlike `isEmpty`, nullish input is rejected here rather than treated as
- * passing, and `Date` instances always pass.
+ * passing, and `Date` instances always pass. Numbers pass unless they are
+ * `NaN` (so `0` passes). Booleans, bigints, functions and symbols always pass
+ * unchanged.
  *
- * @param options - Validation options (`onFail`, `coerce`, ...).
+ * A pre-built instance with default options is exported as `isNotEmpty` from
+ * `valgen`.
+ *
+ * @param options - Validation options (`onFail`, `label`, ...). `coerce` has
+ * no effect for this rule.
  * @returns The input value unchanged when it is considered non-empty.
  * @throws `Value must not be empty` for `null`/`undefined`/an empty string,
  * `Value must not be NaN` for `NaN`, `Array must not be empty`,
@@ -89,9 +107,14 @@ export namespace isEmpty {
  * on the input's type.
  * @example
  * ```ts
+ * import { isNotEmpty, vg } from 'valgen';
+ *
  * isNotEmpty('abc'); // => 'abc'
+ * isNotEmpty(0);     // => 0
+ * isNotEmpty(false); // => false
  * isNotEmpty('');    // throws ValidationError: "Value must not be empty"
  * isNotEmpty([]);    // throws ValidationError: "Array must not be empty"
+ * isNotEmpty(NaN);   // throws ValidationError: "Value must not be NaN"
  * ```
  * @validator isNotEmpty
  */
@@ -146,6 +169,9 @@ export function isNotEmpty(options?: isNotEmpty.Options) {
 
 /** Types that belong to {@link isNotEmpty}. */
 export namespace isNotEmpty {
-  /** Options for {@link isNotEmpty} - adds no properties beyond `ValidationOptions`. */
+  /**
+   * Options for {@link isNotEmpty} - adds no properties beyond
+   * `ValidationOptions`. `coerce` has no effect for this rule.
+   */
   export interface Options extends ValidationOptions {}
 }

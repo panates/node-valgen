@@ -12,6 +12,14 @@ import { validator } from '../../core/index.js';
  * coercing) each item against `itemValidator`. With `coerce: true`, a
  * non-null, non-array input is wrapped into a single-item array before
  * validating.
+ *
+ * A pre-built instance with default options is exported as `isArray` from
+ * `valgen`. It has no item rule: it only checks that the value is an array
+ * and returns it as is.
+ *
+ * An item failure is recorded with `index` set to the item's index and
+ * `location` set to `<parent location>[i]` (for example `tags[1]`), or to
+ * `<Array>[i]` when there is no parent location.
  * @validator isArray
  * @param itemValidator - Optional rule applied to each array element; when
  *   omitted, only array-ness is checked.
@@ -31,6 +39,10 @@ import { validator } from '../../core/index.js';
  * vg.isArray(isInteger)([1, 2]); // => [1, 2]
  * vg.isArray(isInteger)(['1', '2']);
  * // throws: 'Item at index [0] is not valid. Value must be a valid integer value'
+ * vg.isArray(isInteger)(['1', '2'], { coerce: true }); // => [1, 2]
+ * vg.isObject({ tags: vg.isArray(isInteger) })({ tags: [1, 'x'] });
+ * // throws: 'Item at index [1] is not valid. Value must be a valid integer value'
+ * //   (issue location: 'tags[1]')
  * ```
  */
 export function isArray<T, I>(

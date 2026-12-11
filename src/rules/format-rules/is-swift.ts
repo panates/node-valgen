@@ -10,6 +10,8 @@ import {
  * Validates that a string is a valid BIC (Bank Identification Code) or SWIFT
  * code, by delegating to `validatorJS.isBIC(input)`.
  *
+ * A pre-built instance with default options is exported as `isSWIFT` from `valgen`.
+ *
  * @param options - Validation options.
  * @returns The validated BIC/SWIFT code string, unchanged.
  * @throws `Value must be a valid BIC (Bank Identification Code) or SWIFT code`

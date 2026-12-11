@@ -10,6 +10,8 @@ import {
  * Chains a list of validators so that each one's output becomes the next
  * one's input: `rules[0]`'s output becomes `rules[1]`'s input, and so on.
  *
+ * There is no pre-built instance; call `vg.pipe(...)`.
+ *
  * Short-circuits on the first rule that records a failure: as soon as a step
  * adds to the shared context's error list, `pipe` stops immediately and does
  * not run the remaining rules. If every rule succeeds, returns the last
@@ -36,6 +38,13 @@ import {
  * vg.pipe([isString, isNumber, vg.isGte(5)], { returnIndex: 1 })('123', {
  *   coerce: true,
  * }); // => 123
+ *
+ * // returnIndex: 0 returns the trimmed string; later steps check its length
+ * vg.pipe([vg.trim(), vg.getLength(), vg.isGte(2)], { returnIndex: 0 })('  ab  '); // => 'ab'
+ *
+ * // stops at the first failure: matches() never runs here
+ * vg.pipe([isString, vg.lengthMin(3), vg.matches(/^[a-z]+$/)])('AB');
+ * // throws: "Value length must be at least 3"
  * ```
  * @validator pipe
  */

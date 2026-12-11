@@ -6,6 +6,9 @@ import {
 
 /**
  * Validates that the value is exactly `null`; even `undefined` fails.
+ *
+ * A pre-built instance with default options is exported as `isNull` from
+ * `valgen`.
  * @validator isNull
  * @param options - Validation options.
  * @returns `null`.
@@ -31,17 +34,22 @@ export function isNull(options?: isNull.Options) {
 
 /** Types that belong to {@link isNull}. */
 export namespace isNull {
-  /** Options for {@link isNull}. It adds none of its own to {@link ValidationOptions}. */
+  /** Options for {@link isNull}. It adds none of its own to {@link ValidationOptions}. `coerce` has no effect for this rule. */
   export interface Options extends ValidationOptions {}
 }
 
 /**
  * Validates that the value is anything other than `null` - notably,
  * `undefined`, `''`, `0`, and `NaN` all pass.
+ *
+ * A pre-built instance with default options is exported as `isNotNull` from
+ * `valgen`.
  * @validator isNotNull
  * @param options - Validation options.
  * @returns The input value, unchanged.
- * @throws `Value is null` if the input is `null`.
+ * @throws `{{label}} is null` if the input is `null`. The label is the
+ *   `label` option if set, else the property path in backticks when the
+ *   value is a property or item, else `Value` (so `Value is null`).
  * @example
  * ```ts
  * import { isNotNull } from 'valgen';
@@ -49,6 +57,7 @@ export namespace isNull {
  * isNotNull(undefined); // => undefined
  * isNotNull(0); // => 0
  * isNotNull(null); // throws ValidationError: 'Value is null'
+ * isNotNull(null, { label: 'Name' }); // throws ValidationError: 'Name is null'
  * ```
  */
 export function isNotNull(options?: isNotNull.Options) {
@@ -64,17 +73,22 @@ export function isNotNull(options?: isNotNull.Options) {
 
 /** Types that belong to {@link isNotNull}. */
 export namespace isNotNull {
-  /** Options for {@link isNotNull}. It adds none of its own to {@link ValidationOptions}. */
+  /** Options for {@link isNotNull}. It adds none of its own to {@link ValidationOptions}. `coerce` has no effect for this rule. */
   export interface Options extends ValidationOptions {}
 }
 
 /**
  * Validates that the value is `null` or `undefined`.
+ *
+ * A pre-built instance with default options is exported as `isNullish` from
+ * `valgen`.
  * @validator isNullish
  * @param options - Validation options.
  * @returns The input value (`null` or `undefined`), unchanged.
- * @throws `Value is not nullish` if the input is anything other than
- *   `null` or `undefined`.
+ * @throws `{{label}} is not nullish` if the input is anything other than
+ *   `null` or `undefined`. The label is the `label` option if set, else the
+ *   property path in backticks when the value is a property or item, else
+ *   `Value` (so `Value is not nullish`).
  * @example
  * ```ts
  * import { isNullish } from 'valgen';
@@ -97,18 +111,23 @@ export function isNullish(options?: isNullish.Options) {
 
 /** Types that belong to {@link isNullish}. */
 export namespace isNullish {
-  /** Options for {@link isNullish}. It adds none of its own to {@link ValidationOptions}. */
+  /** Options for {@link isNullish}. It adds none of its own to {@link ValidationOptions}. `coerce` has no effect for this rule. */
   export interface Options extends ValidationOptions {}
 }
 
 /**
  * Validates that the value is neither `null` nor `undefined` - `0`, `''`,
  * and `NaN` all pass.
+ *
+ * A pre-built instance with default options is exported as `isNotNullish`
+ * from `valgen`.
  * @validator isNotNullish
  * @param options - Validation options.
  * @returns The input value, unchanged.
- * @throws `Value is null` if the input is `null`.
- * @throws `Value is undefined` if the input is `undefined`.
+ * @throws `{{label}} is null` if the input is `null`, and
+ *   `{{label}} is undefined` if it is `undefined`. The label is the `label`
+ *   option if set, else the property path in backticks when the value is a
+ *   property or item, else `Value` (so `Value is null`).
  * @example
  * ```ts
  * import { isNotNullish } from 'valgen';
@@ -132,6 +151,6 @@ export function isNotNullish(options?: isNotNullish.Options) {
 
 /** Types that belong to {@link isNotNullish}. */
 export namespace isNotNullish {
-  /** Options for {@link isNotNullish}. It adds none of its own to {@link ValidationOptions}. */
+  /** Options for {@link isNotNullish}. It adds none of its own to {@link ValidationOptions}. `coerce` has no effect for this rule. */
   export interface Options extends ValidationOptions {}
 }
