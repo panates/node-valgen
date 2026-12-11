@@ -11,6 +11,8 @@ import {
  * object/TypeScript enum (its non-numeric-key values are used, so both
  * string enums and numeric enums with reverse mappings work correctly).
  * For a numeric enum, the member values match, not the member names.
+ * Values match strictly: `1` does not match `'1'`, and names such as
+ * `'toString'` match only when they are listed.
  *
  * There is no pre-built instance; call `vg.isEnum(...)`.
  * @validator isEnum
@@ -55,25 +57,24 @@ export function isEnum<T1>(
       return a;
     }, [] as any[]);
   }
-  const valObj = (Array.isArray(values) ? values : [values]).reduce<any>(
-    (a, v) => {
-      if (typeof v === 'string' && caseInSensitive) a[v.toUpperCase()] = true;
-      else a[v] = true;
-      return a;
-    },
-    {},
-  );
+  // A Set, not a plain object: object keys are strings, so a plain object
+  // would match '1' for the value 1 and names like 'toString' from
+  // Object.prototype.
+  const valSet = new Set<any>();
+  for (const v of Array.isArray(values) ? values : [values]) {
+    valSet.add(typeof v === 'string' && caseInSensitive ? v.toUpperCase() : v);
+  }
 
   return validator<any>(
     isEnum.name,
     (input: any, context: Context, _this) => {
       if (
         input != null &&
-        valObj[
+        valSet.has(
           typeof input === 'string' && caseInSensitive
             ? input.toUpperCase()
-            : input
-        ]
+            : input,
+        )
       ) {
         return input;
       }
