@@ -55,6 +55,8 @@ export function isInteger(options?: isInteger.Options) {
   );
 }
 
+/** Types that belong to {@link isInteger}. */
 export namespace isInteger {
+  /** Options for {@link isInteger}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

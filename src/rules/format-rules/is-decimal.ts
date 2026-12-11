@@ -34,6 +34,8 @@ export function isDecimal(options?: isDecimal.Options) {
   );
 }
 
+/** Types that belong to {@link isDecimal}. */
 export namespace isDecimal {
+  /** Options for {@link isDecimal}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

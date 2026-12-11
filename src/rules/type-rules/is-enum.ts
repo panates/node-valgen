@@ -78,7 +78,9 @@ export function isEnum<T1>(
   );
 }
 
+/** Types that belong to {@link isEnum}. */
 export namespace isEnum {
+  /** Options for {@link isEnum}. */
   export interface Options extends ValidationOptions {
     /** Compares `string` values case-insensitively (matching is done on `.toUpperCase()`), but the original input casing is returned. @defaultValue false */
     caseInSensitive?: boolean;

@@ -35,6 +35,8 @@ export function isHex(options?: isHex.Options) {
   );
 }
 
+/** Types that belong to {@link isHex}. */
 export namespace isHex {
+  /** Options for {@link isHex}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

@@ -75,6 +75,8 @@ export function isTime(options?: isTime.Options) {
   );
 }
 
+/** Types that belong to {@link isTime}. */
 export namespace isTime {
+  /** Options for {@link isTime}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

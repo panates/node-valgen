@@ -36,6 +36,8 @@ export function isUndefined(options?: isUndefined.Options) {
   );
 }
 
+/** Types that belong to {@link isUndefined}. */
 export namespace isUndefined {
+  /** Options for {@link isUndefined}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

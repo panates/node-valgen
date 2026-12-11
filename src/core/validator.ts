@@ -63,15 +63,24 @@ export interface Validator<
    *   rule*, pass the shared context here (3rd argument) and `undefined` for
    *   `options`, so the wrapper can skip an unneeded `context.extend()`.
    * @returns The validated (and possibly coerced) value.
-   * @throws {@link ValidationError} if validation fails at the root call
-   *   (i.e. `context` was not passed in, meaning this is the outermost call).
+   * @throws {@link ValidationError} if failures were recorded and the call
+   *   runs on a root context: no `context` was passed, or a root
+   *   {@link Context} was passed as the 3rd argument with nothing to apply
+   *   on top of it. Also thrown as soon as `maxErrors` is reached.
    */
   (input: I, options?: O, context?: Context): T;
 
   /**
-   * Like calling the validator directly, but never throws.
+   * Like calling the validator directly, but returns the failures instead of
+   * throwing them.
    *
-   * @returns `{ value }` on success, or `{ errors }` (the recorded {@link ErrorIssue}s) on failure.
+   * @param input - The value to validate.
+   * @param options - Per-call execution options, as for a direct call.
+   * @param context - An existing {@link Context} to nest this call under. With
+   *   a non-root context, failures are recorded on that context's `errors`
+   *   and are not returned here.
+   * @returns `{ value }` on success, or `{ errors }` (the recorded
+   *   {@link ErrorIssue}s) on failure.
    */
   silent(
     input: I,
@@ -81,7 +90,9 @@ export interface Validator<
 
   /** This rule's identifier (e.g. `"isEmail"`), used to attribute reported issues to it. */
   id: string;
+  /** Not set by valgen; a custom rule may store the arguments it was built with here. */
   args?: Record<string, any>;
+  /** The validation function the rule was built from. @internal */
   [kValidatorFn]: ValidateFunction<T, I>;
 }
 

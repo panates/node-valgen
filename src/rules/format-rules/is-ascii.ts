@@ -30,6 +30,8 @@ export function isAscii(options?: isAscii.Options) {
   );
 }
 
+/** Types that belong to {@link isAscii}. */
 export namespace isAscii {
+  /** Options for {@link isAscii}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

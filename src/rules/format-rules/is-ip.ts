@@ -60,10 +60,10 @@ export function isIP(version?: isIP.IPVersion, options?: ValidationOptions) {
  *   accept either version.
  * @param options - Validation options.
  * @returns The validated CIDR range string, unchanged.
- * @throws `Value must be a valid IP range` (or `Value must be a valid IP
- *   v${version} range` when `version` is given) when the input is not a
- *   string, or is not a valid CIDR range of the requested version (e.g. a
- *   missing subnet mask).
+ * @throws `Value must be a valid IP range` (or
+ *   `Value must be a valid IP v${version} range` when `version` is given)
+ *   when the input is not a string, or is not a valid CIDR range of the
+ *   requested version (e.g. a missing subnet mask).
  * @example
  * ```ts
  * import { isIPRange, vg } from 'valgen';
@@ -99,11 +99,13 @@ export function isIPRange(
   );
 }
 
+/** Types that belong to {@link isIP}. */
 export namespace isIP {
   /** The IP versions accepted by {@link isIP}'s `version` argument. */
   export type IPVersion = _IPVersion;
 }
 
+/** Types that belong to {@link isIPRange}. */
 export namespace isIPRange {
   /** The IP versions accepted by {@link isIPRange}'s `version` argument. */
   export type IPVersion = _IPVersion;

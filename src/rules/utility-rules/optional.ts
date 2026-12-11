@@ -54,6 +54,7 @@ export function optional<T, I>(
   return rule;
 }
 
+/** Types that belong to {@link optional}. */
 export namespace optional {
   /** Options accepted by {@link optional}. Only the shared {@link ValidationOptions} - no `optional`-specific fields. */
   export interface Options extends ValidationOptions {}

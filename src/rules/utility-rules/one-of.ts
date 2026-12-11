@@ -33,13 +33,13 @@ type DiscriminatorRecord = Record<string, Validator>;
  * @param options - Shared validation options (`coerce`, `onFail`); `oneOf`
  *   has no options of its own.
  * @returns A validator that returns the first candidate's result to pass.
- * @throws {@link ValidationError} reporting the *last* candidate's own
- *   failure message directly (a normal validation message, or an unexpected
- *   exception's message) when no entry passes - since it can only report a
+ * @throws {@link ValidationError} when no entry passes, reporting the last
+ *   failure message a candidate recorded (a normal validation message, or an
+ *   unexpected exception's message) directly - since it can only report a
  *   single message anyway, the actual reason is more useful than a vague
  *   "didn't match". The generic `Value didn't match one of required rules`
- *   message is only used as a fallback when nothing was actually tried (e.g.
- *   an empty `rules` array).
+ *   message is only used when no candidate recorded one: an empty `rules`
+ *   array, or only tuple entries skipped because `input` isn't an object.
  *
  * @example
  * ```ts
@@ -104,6 +104,9 @@ export function oneOf(
             typeof input === 'object' &&
             typeof discriminator === 'object'
           )) {
+            // Skipped, so it did not pass: left at its top-of-loop `true`,
+            // a skipped last entry would make oneOf return without failing.
+            passed = false;
             continue;
           }
           try {
@@ -154,6 +157,7 @@ export function oneOf(
   );
 }
 
+/** Types that belong to {@link oneOf}. */
 export namespace oneOf {
   /** Options accepted by {@link oneOf}. Only the shared {@link ValidationOptions} - no `oneOf`-specific fields. */
   export interface Options extends ValidationOptions {}

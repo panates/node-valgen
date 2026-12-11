@@ -38,7 +38,9 @@ export function isCreditCard(options?: isCreditCard.Options) {
   );
 }
 
+/** Types that belong to {@link isCreditCard}. */
 export namespace isCreditCard {
+  /** Options for {@link isCreditCard}. */
   export interface Options extends ValidationOptions, _IsCreditCardOptions {
     /**
      * Restricts validation to a specific card provider/network.
@@ -47,5 +49,6 @@ export namespace isCreditCard {
     provider?: Provider;
   }
 
+  /** A card network `validator.js` can check for (e.g. `'visa'`, `'mastercard'`, `'amex'`). */
   export type Provider = _IsCreditCardOptions['provider'];
 }

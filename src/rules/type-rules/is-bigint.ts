@@ -41,6 +41,8 @@ export function isBigint(options?: isBigint.Options) {
   );
 }
 
+/** Types that belong to {@link isBigint}. */
 export namespace isBigint {
+  /** Options for {@link isBigint}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

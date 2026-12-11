@@ -47,7 +47,9 @@ export function isIBAN(options?: isIBAN.Options) {
   );
 }
 
+/** Types that belong to {@link isIBAN}. */
 export namespace isIBAN {
+  /** Options for {@link isIBAN}. */
   export interface Options extends ValidationOptions, _IsIBANOptions {
     /**
      * Only accept IBANs from these country codes.
@@ -64,5 +66,6 @@ export namespace isIBAN {
     blacklist?: IBANLocale[];
   }
 
+  /** A two-letter country code `validator.js` knows IBAN formats for (e.g. `'DE'`, `'TR'`). */
   export type IBANLocale = _IBANLocale;
 }

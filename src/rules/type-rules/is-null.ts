@@ -29,7 +29,9 @@ export function isNull(options?: isNull.Options) {
   );
 }
 
+/** Types that belong to {@link isNull}. */
 export namespace isNull {
+  /** Options for {@link isNull}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }
 
@@ -60,7 +62,9 @@ export function isNotNull(options?: isNotNull.Options) {
   );
 }
 
+/** Types that belong to {@link isNotNull}. */
 export namespace isNotNull {
+  /** Options for {@link isNotNull}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }
 
@@ -91,7 +95,9 @@ export function isNullish(options?: isNullish.Options) {
   );
 }
 
+/** Types that belong to {@link isNullish}. */
 export namespace isNullish {
+  /** Options for {@link isNullish}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }
 
@@ -124,6 +130,8 @@ export function isNotNullish(options?: isNotNullish.Options) {
   );
 }
 
+/** Types that belong to {@link isNotNullish}. */
 export namespace isNotNullish {
+  /** Options for {@link isNotNullish}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

@@ -70,7 +70,9 @@ export function isGt<T extends range.Input>(
   );
 }
 
+/** Types that belong to {@link isGt}. */
 export namespace isGt {
+  /** Options for {@link isGt}. */
   export interface Options extends ValidationOptions {
     /**
      * For string comparisons, also passes if the lower-cased input is

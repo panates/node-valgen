@@ -56,6 +56,7 @@ export function allOf<T = any>(
   );
 }
 
+/** Types that belong to {@link allOf}. */
 export namespace allOf {
   /** Options accepted by {@link allOf}. Only the shared {@link ValidationOptions} - no `allOf`-specific fields. */
   export interface Options extends ValidationOptions {}

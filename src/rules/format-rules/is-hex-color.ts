@@ -35,6 +35,8 @@ export function isHexColor(options?: isHexColor.Options) {
   );
 }
 
+/** Types that belong to {@link isHexColor}. */
 export namespace isHexColor {
+  /** Options for {@link isHexColor}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

@@ -37,6 +37,8 @@ export function isUppercase(options?: isUppercase.Options) {
   );
 }
 
+/** Types that belong to {@link isUppercase}. */
 export namespace isUppercase {
+  /** Options for {@link isUppercase}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

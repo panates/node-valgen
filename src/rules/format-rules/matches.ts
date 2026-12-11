@@ -54,7 +54,9 @@ export function matches(format: string | RegExp, options?: matches.Options) {
   );
 }
 
+/** Types that belong to {@link matches}. */
 export namespace matches {
+  /** Options for {@link matches}. */
   export interface Options extends ValidationOptions {
     /**
      * Name used in the error message (`Value must match <formatName> format`).

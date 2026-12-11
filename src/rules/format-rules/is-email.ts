@@ -105,7 +105,9 @@ export function isEmail(options?: isEmail.Options) {
   );
 }
 
+/** Types that belong to {@link isEmail}. */
 export namespace isEmail {
+  /** Options for {@link isEmail}. */
   export interface Options extends ValidationOptions {
     /**
      * If set to `true`, the validator will also match `Display Name <email-address>`.
@@ -152,14 +154,14 @@ export namespace isEmail {
 
     /**
      *  If set to an array of strings and the part of the email after
-     *  the @ symbol matches one of the strings defined in it,
+     *  the `@` symbol matches one of the strings defined in it,
      *  the validation fails.
      */
     hostBlacklist?: string[];
 
     /**
      * If set to an array of strings and the part of the email after
-     * the @ symbol matches none of the strings defined in it,
+     * the `@` symbol matches none of the strings defined in it,
      * the validation fails.
      */
     hostWhitelist?: string[];

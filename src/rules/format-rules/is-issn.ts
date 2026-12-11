@@ -45,7 +45,9 @@ export function isISSN(options?: isISSN.Options) {
   );
 }
 
+/** Types that belong to {@link isISSN}. */
 export namespace isISSN {
+  /** Options for {@link isISSN}. */
   export interface Options extends ValidationOptions {
     /**
      * If set to `true`, ISSNs with a lowercase `x` as the check digit are rejected.

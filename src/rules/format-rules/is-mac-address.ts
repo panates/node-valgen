@@ -48,13 +48,16 @@ export function isMACAddress(options?: isMACAddress.Options) {
   );
 }
 
+/** Types that belong to {@link isMACAddress}. */
 export namespace isMACAddress {
+  /** Options for {@link isMACAddress}. */
   export interface Options extends ValidationOptions {
     /**
-     * If set to `true`, the validator will allow MAC addresses without the colons.
-     * Also, it allows the use of hyphens or spaces.
-     *
-     * e.g. `01 02 03 04 05 ab` or `01-02-03-04-05-ab`.
+     * If set to `true`, only MAC addresses without separators are accepted
+     * (e.g. `0102030405ab`); the colon, hyphen and space forms are then
+     * rejected. By default, MAC addresses separated by colons, hyphens or
+     * spaces are accepted (e.g. `01:02:03:04:05:ab`, `01-02-03-04-05-ab`,
+     * `01 02 03 04 05 ab`).
      *
      * @defaultValue false
      */
