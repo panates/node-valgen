@@ -14,12 +14,12 @@
     "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@panates/eslint-config": "^2.5.4",
-    "@panates/eslint-config-ts": "^2.5.4",
-    "@panates/prettier-config": "^1.1.2",
-    "@panates/rman-preset": "^2.3.4",
-    "@panates/tsconfig": "^2.1.10",
-    "@panates/typedoc-config": "^1.3.1",
+    "@panates/eslint-config": "^3.0.0",
+    "@panates/eslint-config-ts": "^3.0.0",
+    "@panates/prettier-config": "^2.0.0",
+    "@panates/rman-preset": "^3.0.0",
+    "@panates/tsconfig": "^3.0.0",
+    "@panates/typedoc-config": "^2.0.0",
     "@swc-node/register": "^1.12.1",
     "@swc/core": "^1.16.30",
     "@swc/helpers": "^0.5.24",
