@@ -36,8 +36,8 @@ needs goes into the TSDoc, never into a hand-written page.
   when TypeDoc reports a broken `{@link}` or an exported API that uses an unexported type.
 - Every example output in an `@example` (`// => ...`, `// throws ...`) is the real output: run it.
 - `docs/guide.md` holds the concepts shared by every rule. Update it by hand when they change.
-- `.typedoc/declare-sidebar.mjs` works around `@panates/typedoc-config` 1.3.0, which sets an option
-  the plain `typedoc` command does not know. Drop it once the shared config is fixed.
+- `.typedoc/hide-version-value.mjs` shows `version` without its value, so a release does not leave
+  `docs/api/` out of date.
 - TypeDoc 0.28 needs minimatch 10 (`typedoc>minimatch` override in `pnpm-workspace.yaml`). Drop
   that line once TypeDoc moves to minimatch 11.
 

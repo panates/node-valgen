@@ -7,7 +7,7 @@
 # version
 
 ```ts
-const version: "7.0.16" = '7.0.16';
+const version: string;
 ```
 
 The valgen package version.
