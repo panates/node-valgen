@@ -14,10 +14,10 @@ import {
  * @param options - Validation options (`onFail`, `coerce`, ...).
  * @returns The input value unchanged when it is considered empty.
  * @throws `Value must be an empty string` / `Value must be an empty array` /
- * `Value must be an empty Set` / `Value must be an empty Map` / `Value must
- * be an empty Buffer` / `Value must be an empty ArrayBuffer` / `Value must be
- * an empty Object`, depending on the input's type, or the generic `Value
- * must be empty` for any other non-empty type (e.g. `NaN`).
+ * `Value must be an empty Set` / `Value must be an empty Map` /
+ * `Value must be an empty Buffer` / `Value must be an empty ArrayBuffer` /
+ * `Value must be an empty Object`, depending on the input's type, or the
+ * generic `Value must be empty` for any other non-empty type (e.g. `NaN`).
  * @example
  * ```ts
  * isEmpty('');   // => ''
@@ -81,8 +81,8 @@ export namespace isEmpty {
  * @param options - Validation options (`onFail`, `coerce`, ...).
  * @returns The input value unchanged when it is considered non-empty.
  * @throws `Value must not be empty` for `null`/`undefined`/an empty string,
- * `Value must not be NaN` for `NaN`, `Array must not be empty`, `Set must
- * not be empty`, `Map must not be empty`, `Buffer must not be empty`,
+ * `Value must not be NaN` for `NaN`, `Array must not be empty`,
+ * `Set must not be empty`, `Map must not be empty`, `Buffer must not be empty`,
  * `ArrayBuffer must not be empty`, or `Object must not be empty`, depending
  * on the input's type.
  * @example

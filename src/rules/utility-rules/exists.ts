@@ -19,9 +19,10 @@ import {
  * @param options - Shared validation options (`coerce`, `onFail`); `exists`
  *   has no options of its own.
  * @returns A validator that returns the input unchanged when the property exists.
- * @throws {@link ValidationError} with `` `{{label}}` must exist `` (e.g.
- *   `` `a` must exist ``, or `Value must exist` at the root) when the
- *   property is truly absent.
+ * @throws {@link ValidationError} with the message `{{label}} must exist`
+ *   when the property is truly absent. The label is the property name in
+ *   backticks (for a property `a` the message reads "\`a\` must exist"),
+ *   or `Value` at the root.
  *
  * @example
  * ```ts

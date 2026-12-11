@@ -32,8 +32,9 @@ import { hasOptions } from '../../helpers/has-options.js';
  *   validated value is `undefined` are omitted from the output.
  * @throws `Value must be an object` if the (possibly JSON-parsed) input is
  *   not a non-null object.
- * @throws `Object has no field '<key>' and does not accept additional
- *   fields` (or `<name> has no field...` when `name`/`ctor` is set) if
+ * @throws
+ *   `Object has no field '<key>' and does not accept additional fields`
+ *   (or `<name> has no field...` when `name`/`ctor` is set) if
  *   `additionalFields: 'error'` and the input has an undeclared property.
  * @throws Whatever the failing property's own rule throws, located at that
  *   property's path (e.g. `address.country`).
