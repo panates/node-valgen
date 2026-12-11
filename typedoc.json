@@ -1,0 +1,19 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "extends": [
+    "@panates/typedoc-config/typedoc.json"
+  ],
+  "plugin": [
+    "typedoc-plugin-markdown",
+    "@panates/typedoc-config/member-order",
+    "./.typedoc/declare-sidebar.mjs"
+  ],
+  "entryPoints": [
+    "./src/index.ts"
+  ],
+  "tsconfig": "./tsconfig-build.json",
+  "out": "./docs/api",
+  "excludeTags": [
+    "@validator"
+  ]
+}

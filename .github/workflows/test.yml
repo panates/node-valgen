@@ -58,6 +58,18 @@ jobs:
       - name: Run type check
         run: pnpm run compile
 
+      # docs/api is generated from TSDoc and committed. Regenerate it and fail when the committed
+      # copy differs, or when TypeDoc reports a broken link or an unexported type. Once per run.
+      - name: Check the API reference is up to date
+        if: ${{ matrix.node == '22' }}
+        run: |
+          pnpm run docs
+          git add -N docs/api
+          git diff --exit-code --stat -- docs/api || {
+            echo "::error::docs/api is out of date. Run 'pnpm run docs' and commit the result."
+            exit 1
+          }
+
       - name: Run unit tests
         run: pnpm run citest
         env:

@@ -10,7 +10,8 @@ published to npm as the single package `valgen` and released with rman.
   shared functions.
 - `test/**/*.spec.ts`: mocha tests, run through `@swc-node/register`.
 - `benchmark/`: `pnpm run bench` measures the rules; `BENCHMARKS.md` holds the last results.
-- `docs/api.md`, `docs/api/`: the API reference, written by hand.
+- `docs/guide.md`: the guide, written by hand. `docs/api/`: the API reference, generated from TSDoc
+  by TypeDoc (`pnpm run docs`); never edit it by hand.
 
 A handoff note between sessions goes to `.claude/local/handoff.md` (git-ignored); a new session reads it first.
 
@@ -24,21 +25,21 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 
-## API docs baseline (docs/api.md, docs/api/*.md)
+## API reference (docs/api/)
 
-`docs/api.md` starts with an HTML comment block (`docs-baseline`) recording the git commit,
-package version, and date the API docs were last verified against source - see that block for
-the exact format and the `git diff <commit>..HEAD -- src/` command it documents.
+`docs/api/` is generated from the TSDoc in `src/` by TypeDoc, with the shared
+`@panates/typedoc-config` options (`typedoc.json`). The TSDoc is the only source: a fact a caller
+needs goes into the TSDoc, never into a hand-written page.
 
-Rules:
-- Whenever you write or update these API docs, record (or update) that baseline block with the
-  commit you verified against - so a later session can diff from a known point instead of
-  re-reading everything from scratch.
-- Before trusting/updating the docs, diff `src/` (and `test/**/*.spec.ts` for examples) between
-  the recorded commit and `HEAD` to see what actually changed, then update only the affected
-  doc section(s) - don't regenerate everything unless the diff is broad enough to warrant it.
-- After updating, bump `git-commit`/`package-version`/`date` in the baseline block to the new
-  `HEAD` (only once the docs are verified accurate as of that commit).
+- After changing any exported declaration or its TSDoc, run `pnpm run docs` and commit
+  `docs/api/` in the same commit. CI regenerates it and fails when the committed copy differs, or
+  when TypeDoc reports a broken `{@link}` or an exported API that uses an unexported type.
+- Every example output in an `@example` (`// => ...`, `// throws ...`) is the real output: run it.
+- `docs/guide.md` holds the concepts shared by every rule. Update it by hand when they change.
+- `.typedoc/declare-sidebar.mjs` works around `@panates/typedoc-config` 1.3.0, which sets an option
+  the plain `typedoc` command does not know. Drop it once the shared config is fixed.
+- TypeDoc 0.28 needs minimatch 10 (`typedoc>minimatch` override in `pnpm-workspace.yaml`). Drop
+  that line once TypeDoc moves to minimatch 11.
 
 ## Before every push
 
@@ -49,6 +50,7 @@ Run these in order before any `git push`, and push only if every step passes:
 3. `rman ci` - clean install: deletes `node_modules` and the lockfile and reinstalls from scratch
    (pnpm, per `packageManager`).
 4. Checks: `npm run compile`, `rman lint`, `rman check`, `rman build`.
+   Then `pnpm run docs`: `docs/api/` must not change (if it does, commit it with the source).
 5. Tests: `npm run citest`.
 6. Commit any dependency/lockfile changes these produced, then push.
 

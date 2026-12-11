@@ -1,3 +1,24 @@
+/**
+ * The rule factories, exported from the package root as the `vg` namespace.
+ *
+ * Every rule is a factory: `vg.isEmail()` returns a validator, and a rule
+ * that needs arguments takes them here (`vg.isGt(0)`, `vg.isEnum(['a', 'b'])`).
+ * Rules that need no arguments are also exported pre-built from the package
+ * root, under the same name (`import { isEmail } from 'valgen'`).
+ *
+ * @example
+ * ```ts
+ * import { isEmail, vg } from 'valgen';
+ *
+ * const user = vg.isObject({
+ *   email: isEmail,
+ *   age: vg.optional(vg.isGt(0)),
+ * });
+ * user({ email: 'a@b.com' }); // => { email: 'a@b.com' }
+ * ```
+ *
+ * @packageDocumentation
+ */
 export * from './format-rules/is-alpha.js';
 export * from './format-rules/is-alphanumeric.js';
 export * from './format-rules/is-ascii.js';
