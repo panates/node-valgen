@@ -15,16 +15,19 @@ import { isLte } from './is-lte.js';
  * returns the *original* input (not the extracted length) on success.
  *
  * It takes no options, so you cannot set your own message through it. An
- * `onFail` given at call time does not change the message either.
+ * `onFail` given at call time does not change the message either; a `label`
+ * given at call time fills `{{label}}`.
  *
  * There is no pre-built instance; call `vg.lengthMin(...)`.
  *
  * @param minValue - The minimum length the value must have.
  * @returns The original input value unchanged when its length is
  * `>= minValue`.
- * @throws `Value length must be at least <minValue>` if the value's length
- * is too short (or `Unable to get length` if `getLength()` cannot determine
- * a length for the input).
+ * @throws `{{label}} length must be at least <minValue>` if the value's
+ * length is too short (`{{label}}` resolves to `Value` when no
+ * `label`/`location`/`property` is set on the context), or
+ * `Unable to get length` if `getLength()` cannot determine a length for the
+ * input.
  * @example
  * ```ts
  * import { vg } from 'valgen';
@@ -41,7 +44,7 @@ export const lengthMin = (minValue: number) =>
     pipe([
       getLength(),
       isGte(minValue, {
-        onFail: () => `Value length must be at least ${minValue}`,
+        onFail: () => `{{label}} length must be at least ${minValue}`,
       }),
     ]),
   ]);
