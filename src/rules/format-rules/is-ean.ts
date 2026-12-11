@@ -35,6 +35,8 @@ export function isEAN(options?: isEAN.Options) {
   );
 }
 
+/** Types that belong to {@link isEAN}. */
 export namespace isEAN {
+  /** Options for {@link isEAN}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

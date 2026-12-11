@@ -55,7 +55,10 @@ export function isUUID(version?: isUUID.UUIDVersion, options?: isUUID.Options) {
   );
 }
 
+/** Types that belong to {@link isUUID}. */
 export namespace isUUID {
+  /** A UUID version `validator.js` accepts: `1`-`8` (number or string), `'nil'`, `'max'`, `'loose'` or `'all'`. */
   export type UUIDVersion = _UUIDVersion;
+  /** Options for {@link isUUID}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

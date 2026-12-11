@@ -186,16 +186,16 @@ isDateString(options?: isDateString.Options): Validator<string, Date | number | 
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `precisionMin` | `isDateString.Precision` | `'minutes'` | The minimum precision the input string must carry (e.g. `'day'` rejects a bare year). |
-| `precisionMax` | `isDateString.Precision` | `'tz'` | The maximum precision accepted; a string more precise than this fails unless the input was already a `Date`. |
+| `precisionMax` | `isDateString.Precision` | `'tz'` | The maximum precision accepted; a string more precise than this fails unless the input was already a `Date` or `trim` is set. |
 | `coerce` | `boolean` | `false` | Allows converting a `Date`/`number`/loosely-formatted `string` into a normalized date string. |
-| `trim` | `boolean` | `false` | When `coerce: true`, truncates the output string down to `precisionMax` instead of only validating precision. |
+| `trim` | `boolean` | `false` | Truncates to `precisionMax` instead of rejecting more precise input. The truncated string is returned only with `coerce: true`; without it the input is returned unchanged. |
 | `separators` | `boolean` | `true` | When coercing, controls whether `-`/`:`/`T` separators are included in the output (`false` produces a compact form like `20201101102345.123`). |
 | `onFail` | `OnFailFunction` | `undefined` | Customizes/rewrites the failure message or issue. |
 
 **Behavior**
 - Accepts ISO-8601-like strings (`2020-01-10T08:30:15Z`, `2020-01-10T08:30`, `2020-01-10 08:30`, compact `20201101` form, etc.) as well as `Date`/`number` values when `coerce: true`.
 - A timezone suffix is `Z`, `±HH`, `±HH:MM` or compact `±HHMM`, with the offset hour from `00` to `14` (so `+13:00`, `+13:45` and `+14:00` are accepted; `+15:00` is not).
-- Without `coerce`, the original input string is returned unchanged if it parses and its precision falls within `[precisionMin, precisionMax]`.
+- Without `coerce`, the input is returned unchanged if it parses and its precision falls within `[precisionMin, precisionMax]`. A `Date` or `number` input is accepted with or without `coerce`, and without it stays a `Date` or `number`.
 - Throws `Minimum date precision should be <precisionMin>` / `Maximum date precision should be <precisionMax>` when precision is out of range, and `Value "<input>" is not a valid date string` when the input can't be parsed at all.
 - With `coerce: true` and `trim: true`, the output is truncated to `precisionMax` (e.g. `precisionMax: 'day'` on a full timestamp yields just `'2020-11-01'`).
 
@@ -466,7 +466,7 @@ isNumber(options?: isNumber.Options): Validator<number, unknown>
 | `onFail` | `OnFailFunction` | `undefined` | Customizes/rewrites the failure message or issue. |
 
 **Behavior**
-- Passes through any finite `number` (not `NaN`).
+- Passes through any `number` except `NaN`; `Infinity` and `-Infinity` pass.
 - With `coerce: true`, a `string` is parsed with `parseFloat`; a `bigint` is converted with `Number()` only if lossless.
 - `NaN`, `bigint`/`string` without coercion, `null`, and `undefined` throw `Value must be a number`.
 
@@ -507,7 +507,7 @@ Each schema entry is either a bare `Validator` for that property, or a `[Validat
 |---|---|---|---|
 | `name` | `string` | `ctor?.name` | Used as the error `context` label for this object (e.g. a class name). |
 | `ctor` | `Type<T>` | `undefined` | Sets the prototype of the output object to `ctor.prototype` (`instanceof ctor` becomes `true`); may also define static `[preValidation]`/`[postValidation]` hooks invoked before/after this rule's own logic. |
-| `additionalFields` | `boolean \| Validator \| 'error'` | `true` if `schema` is omitted entirely; otherwise `false` | Controls properties not declared in `schema`: `true` passes them through unchanged, `false` silently drops them, a `Validator` applies that rule to each of them, and `'error'` throws when any are present. |
+| `additionalFields` | `boolean \| Validator \| 'error'` | `true` if `schema` is omitted entirely; otherwise `false` | Controls properties not declared in `schema`: `true` passes them through (their keys lower-cased when `caseInSensitive` is set), `false` silently drops them, a `Validator` applies that rule to each of them, and `'error'` fails when any of them has a value other than `undefined`. |
 | `caseInSensitive` | `boolean` | `false` | Matches input property names to schema keys case-insensitively; on a case-insensitive duplicate (e.g. both `name` and `Name` present), only the first-encountered key is used. |
 | `detectCircular` | `boolean` | `false` | Tracks input objects already being converted (per root validation call) and returns the same (in-progress) output object instead of recursing infinitely when a cycle is found. |
 | `coerce` | `boolean` | `false` | If the input is a `string`, parses it with `JSON.parse` first; also enables coercion in nested property validators (when they read `context.coerce`). |
@@ -586,7 +586,7 @@ circularCodec({ id: 1, child: child1 }); // resolves without a stack overflow
 
 ## isRecord
 
-Validates a plain object as a "dictionary": every key must satisfy a key rule and every value must satisfy a value rule.
+Validates any non-null object (arrays included) as a "dictionary": every key must satisfy a key rule and every value must satisfy a value rule.
 
 **Availability:** Factory only (`vg.isRecord(keyRule, valueRule, options?)`)
 

@@ -10,10 +10,9 @@ import {
  * both ends. Supports `number`, `bigint`, `Date`, and `string` comparisons.
  * Despite the `Nullish<T>` return type, there is **no** null/undefined
  * passthrough here - nullish input falls through every branch and fails.
- * Unlike `isGt`/`isGte`/`isLt`/`isLte`, numbers and bigints are not mixed
- * across `input`/`minValue`/`maxValue` here - all three must independently
- * be a number or a bigint - and there is no `caseInsensitive` option for
- * string comparisons.
+ * Numbers and bigints may be mixed across `input`/`minValue`/`maxValue`.
+ * Unlike `isGt`/`isGte`/`isLt`/`isLte`, there is no `caseInsensitive` option
+ * for string comparisons.
  *
  * @typeParam T - The type of `minValue`/`maxValue` (`range.Input`:
  * `number | bigint | Date | string`).
@@ -76,6 +75,7 @@ export function range<T extends range.Input>(
   );
 }
 
+/** Types that belong to {@link range}. */
 export namespace range {
   /** The value types `range` (and `isGt`/`isGte`/`isLt`/`isLte`) support comparing. */
   export type Input = number | bigint | Date | string;

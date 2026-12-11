@@ -55,6 +55,7 @@ export function exists(options?: exists.Options) {
   );
 }
 
+/** Types that belong to {@link exists}. */
 export namespace exists {
   /** Options accepted by {@link exists}. Only the shared {@link ValidationOptions} - no `exists`-specific fields. */
   export interface Options extends ValidationOptions {}

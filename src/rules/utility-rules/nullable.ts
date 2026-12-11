@@ -50,6 +50,7 @@ export function nullable<T, I>(
   );
 }
 
+/** Types that belong to {@link nullable}. */
 export namespace nullable {
   /** Options accepted by {@link nullable}. Only the shared {@link ValidationOptions} - no `nullable`-specific fields. */
   export interface Options extends ValidationOptions {}

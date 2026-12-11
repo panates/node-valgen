@@ -35,6 +35,7 @@ export function isEqual<T>(compare: T, options?: isEqual.Options) {
   );
 }
 
+/** Types that belong to {@link isEqual}. */
 export namespace isEqual {
   /** Options for {@link isEqual} - adds no properties beyond `ValidationOptions`. */
   export interface Options extends ValidationOptions {}
@@ -71,6 +72,7 @@ export function isNotEqual(compare: any, options?: isNotEqual.Options) {
   );
 }
 
+/** Types that belong to {@link isNotEqual}. */
 export namespace isNotEqual {
   /** Options for {@link isNotEqual} - adds no properties beyond `ValidationOptions`. */
   export interface Options extends ValidationOptions {}

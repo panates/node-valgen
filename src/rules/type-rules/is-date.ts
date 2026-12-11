@@ -59,7 +59,9 @@ export function isDate(options?: isDate.Options) {
   );
 }
 
+/** Types that belong to {@link isDate}. */
 export namespace isDate {
+  /** A date/time precision, from `year` down to `milliseconds`, plus `tz` (time zone). Short and long names are equal (`'min'` is `'minutes'`). */
   export type Precision =
     | 'year'
     | 'yr'
@@ -77,6 +79,7 @@ export namespace isDate {
     | 'ms'
     | 'tz';
 
+  /** Options for {@link isDate}. */
   export interface Options extends ValidationOptions {
     /** Zeroes out the resulting `Date`'s fields below this precision (e.g. `'day'` zeroes hours/minutes/seconds/ms); only `year` through `seconds` have an effect - `milliseconds`/`ms`/`tz` are no-ops. */
     trim?: Precision;
@@ -86,12 +89,12 @@ export namespace isDate {
 /**
  * Validates that the value is (or, with `coerce: true`, can be normalized
  * into) a date-formatted string within a `[precisionMin, precisionMax]`
- * range. Accepts ISO-8601-like strings as well as `Date`/`number` values
- * when `coerce: true`.
+ * range. Accepts ISO-8601-like strings as well as `Date`/`number` values.
  * @validator isDateString
  * @param options - Validation options.
- * @returns The original string when valid (or, with `coerce: true`, the
- *   normalized/trimmed date string).
+ * @returns The input unchanged when valid (a `Date` or `number` input stays
+ *   a `Date` or `number`), or, with `coerce: true`, the normalized/trimmed
+ *   date string.
  * @throws `Minimum date precision should be <precisionMin>` if the parsed
  *   precision is below `precisionMin`.
  * @throws `Maximum date precision should be <precisionMax>` if the parsed
@@ -158,14 +161,17 @@ export function isDateString(options?: isDateString.Options) {
   );
 }
 
+/** Types that belong to {@link isDateString}. */
 export namespace isDateString {
+  /** Same as {@link isDate.Precision}. */
   export type Precision = isDate.Precision;
+  /** Options for {@link isDateString}. */
   export interface Options extends ValidationOptions {
     /** The minimum precision the input string must carry (e.g. `'day'` rejects a bare year). @defaultValue 'minutes' */
     precisionMin?: Precision;
-    /** The maximum precision accepted; a string more precise than this fails unless the input was already a `Date`. @defaultValue 'tz' */
+    /** The maximum precision accepted; a string more precise than this fails unless the input was already a `Date` or `trim` is set. @defaultValue 'tz' */
     precisionMax?: Precision;
-    /** When `coerce: true`, truncates the output string down to `precisionMax` instead of only validating precision. @defaultValue false */
+    /** Truncates to `precisionMax` instead of rejecting more precise input. The truncated string is returned only with `coerce: true`; without it the input is returned unchanged. @defaultValue false */
     trim?: boolean;
     /** When coercing, controls whether `-`/`:`/`T` separators are included in the output (`false` produces a compact form like `20201101102345.123`). @defaultValue true */
     separators?: boolean;

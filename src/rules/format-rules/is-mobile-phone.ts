@@ -48,7 +48,9 @@ export function isMobilePhone(options?: isMobilePhone.Options) {
   );
 }
 
+/** Types that belong to {@link isMobilePhone}. */
 export namespace isMobilePhone {
+  /** Options for {@link isMobilePhone}. */
   export interface Options extends ValidationOptions {
     /**
      * If this is set to `true`, the mobile phone number must be supplied with the country code and therefore must start with `+`.
@@ -64,5 +66,6 @@ export namespace isMobilePhone {
     locale?: 'any' | MobilePhoneLocale | MobilePhoneLocale[];
   }
 
+  /** A locale `validator.js` knows mobile phone formats for (e.g. `'en-US'`, `'tr-TR'`). */
   export type MobilePhoneLocale = _MobilePhoneLocale;
 }

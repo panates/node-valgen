@@ -13,7 +13,7 @@ import { type Nullish, validator } from '../../core/index.js';
  *
  * @param searchValue - The pattern to search for: a string, `RegExp`, or any
  *   object implementing `Symbol.replace`.
- * @param replacer - The replacement: a literal string, or a callback
+ * @param replaceValue - The replacement: a literal string, or a callback
  *   returning the substitution for each match.
  * @returns A validator that returns the replaced string, or the passed-through
  *   nullish value.
@@ -83,7 +83,7 @@ export function stringReplace(searchValue: any, replacer: any) {
  * vg.stringSplit(',')('a,b'); // => ['a', 'b']
  * vg.stringSplit(',')(null); // => null
  * ```
- * @validator split
+ * @validator stringSplit
  */
 export function stringSplit(separator: string | RegExp, limit?: number);
 export function stringSplit(

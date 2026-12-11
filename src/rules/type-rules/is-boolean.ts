@@ -49,6 +49,8 @@ export function isBoolean(options?: isBoolean.Options) {
   );
 }
 
+/** Types that belong to {@link isBoolean}. */
 export namespace isBoolean {
+  /** Options for {@link isBoolean}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

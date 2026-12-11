@@ -300,26 +300,44 @@ interface PropertyEntry {
   direct?: Validator_;
 }
 
+/** Types that belong to {@link isObject}. */
 export namespace isObject {
+  /** The validator {@link isObject} returns: a {@link Validator_ | Validator} that also exposes its schema. */
   export interface Validator<
     T extends object = object,
     I = object,
   > extends Validator_<T, I> {
+    /** The schema the rule was built with (`{}` when none was given). */
     schema: Schema;
   }
 
-  export type PropertyOptions = { label?: string; as?: string };
+  /**
+   * Per-property settings, given as the second item of a schema entry:
+   * `[rule, { label, as }]`.
+   */
+  export type PropertyOptions = {
+    /** The name used for this property in error messages, in place of the key. */
+    label?: string;
+    /** The key the validated value is written to in the output object. @defaultValue the schema key */
+    as?: string;
+  };
+  /**
+   * Maps each property name to its rule, or to a `[rule, PropertyOptions]`
+   * tuple. An absent property is validated as `undefined`, so its rule fails
+   * unless it accepts `undefined` (wrap it in `optional()` to allow that).
+   */
   export type Schema = Record<
     string | number,
     Validator_ | [Validator_, PropertyOptions]
   >;
 
+  /** Options for {@link isObject}. */
   export interface Options<T> extends ValidationOptions {
     /** Used as the error `context` label for this object (e.g. a class name). @defaultValue `ctor?.name` */
     name?: string;
     /** Sets the prototype of the output object to `ctor.prototype` (`instanceof ctor` becomes `true`); may also define static `[preValidation]`/`[postValidation]` hooks invoked before/after this rule's own logic. */
     ctor?: Type<T>;
-    /** Controls properties not declared in `schema`: `true` passes them through unchanged, `false` silently drops them, a `Validator` applies that rule to each of them, and `'error'` throws when any are present. @defaultValue `true` if `schema` is omitted entirely; otherwise `false` */
+    /** Controls properties not declared in `schema`: `true` passes them through (their keys lower-cased when `caseInSensitive` is set), `false` silently drops them, a `Validator` applies that rule to each of them, and `'error'` fails when any of them has a value other than `undefined`. @defaultValue `true` if `schema` is omitted entirely; otherwise `false` */
     additionalFields?: boolean | Validator_ | 'error';
     /** Matches input property names to schema keys case-insensitively; on a case-insensitive duplicate (e.g. both `name` and `Name` present), only the first-encountered key is used. @defaultValue false */
     caseInSensitive?: boolean;

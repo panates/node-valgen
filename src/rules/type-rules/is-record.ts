@@ -8,7 +8,8 @@ import type {
 import { validator } from '../../core/index.js';
 
 /**
- * Validates a plain object as a "dictionary": every key must satisfy
+ * Validates any non-null object (arrays included) as a "dictionary": every
+ * key must satisfy
  * `keyRule` and every value must satisfy `valueRule`. With `coerce: true`,
  * both keys and values may be coerced by their respective rules.
  * @validator isRecord
@@ -82,6 +83,8 @@ export function isRecord<TKeys extends string | number | symbol, TValues>(
   );
 }
 
+/** Types that belong to {@link isRecord}. */
 export namespace isRecord {
+  /** Options for {@link isRecord}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

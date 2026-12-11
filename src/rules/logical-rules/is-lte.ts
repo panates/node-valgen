@@ -70,7 +70,9 @@ export function isLte<T extends range.Input>(
   );
 }
 
+/** Types that belong to {@link isLte}. */
 export namespace isLte {
+  /** Options for {@link isLte}. */
   export interface Options extends ValidationOptions {
     /**
      * For string comparisons, also passes if the lower-cased input is `<=`

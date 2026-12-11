@@ -32,6 +32,8 @@ export function isBtcAddress(options?: isBtcAddress.Options) {
   );
 }
 
+/** Types that belong to {@link isBtcAddress}. */
 export namespace isBtcAddress {
+  /** Options for {@link isBtcAddress}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

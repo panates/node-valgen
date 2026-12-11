@@ -35,6 +35,8 @@ export function isLowercase(options?: isLowercase.Options) {
   );
 }
 
+/** Types that belong to {@link isLowercase}. */
 export namespace isLowercase {
+  /** Options for {@link isLowercase}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

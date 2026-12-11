@@ -49,6 +49,8 @@ export function isPassportNumber(
   );
 }
 
+/** Types that belong to {@link isPassportNumber}. */
 export namespace isPassportNumber {
+  /** Options for {@link isPassportNumber}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

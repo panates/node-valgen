@@ -32,6 +32,8 @@ export function isAlphanumeric(options?: isAlphanumeric.Options) {
   );
 }
 
+/** Types that belong to {@link isAlphanumeric}. */
 export namespace isAlphanumeric {
+  /** Options for {@link isAlphanumeric}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

@@ -122,6 +122,8 @@ export function isTuple(items: Validator[], options?: ValidationOptions) {
   );
 }
 
+/** Types that belong to {@link isTuple}. */
 export namespace isTuple {
+  /** Options for {@link isTuple}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

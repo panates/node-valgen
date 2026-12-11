@@ -43,6 +43,8 @@ export function isString(options?: isString.Options) {
   );
 }
 
+/** Types that belong to {@link isString}. */
 export namespace isString {
+  /** Options for {@link isString}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

@@ -13,6 +13,8 @@ export class ValidationError extends Error {
   issues: ErrorIssue[] = [];
 
   /**
+   * Creates the error from the issues a validation run recorded.
+   *
    * @param issues - The recorded issues. The error's own `message` (and
    *   optional `\n  at <location>` suffix) is derived from `issues[0]`.
    */

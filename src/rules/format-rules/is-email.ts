@@ -105,7 +105,9 @@ export function isEmail(options?: isEmail.Options) {
   );
 }
 
+/** Types that belong to {@link isEmail}. */
 export namespace isEmail {
+  /** Options for {@link isEmail}. */
   export interface Options extends ValidationOptions {
     /**
      * If set to `true`, the validator will also match `Display Name <email-address>`.

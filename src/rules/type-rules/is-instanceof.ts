@@ -54,6 +54,8 @@ export function isInstanceOf<T extends object>(
   );
 }
 
+/** Types that belong to {@link isInstanceOf}. */
 export namespace isInstanceOf {
+  /** Options for {@link isInstanceOf}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

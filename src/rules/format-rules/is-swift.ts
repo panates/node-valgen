@@ -39,6 +39,8 @@ export function isSWIFT(options?: isSWIFT.Options) {
   );
 }
 
+/** Types that belong to {@link isSWIFT}. */
 export namespace isSWIFT {
+  /** Options for {@link isSWIFT}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

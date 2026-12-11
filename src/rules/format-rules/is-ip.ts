@@ -99,11 +99,13 @@ export function isIPRange(
   );
 }
 
+/** Types that belong to {@link isIP}. */
 export namespace isIP {
   /** The IP versions accepted by {@link isIP}'s `version` argument. */
   export type IPVersion = _IPVersion;
 }
 
+/** Types that belong to {@link isIPRange}. */
 export namespace isIPRange {
   /** The IP versions accepted by {@link isIPRange}'s `version` argument. */
   export type IPVersion = _IPVersion;

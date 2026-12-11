@@ -2,6 +2,8 @@
  * Checks whether an options object sets anything: an own property with a
  * defined value. `Context.extend` skips undefined values, so an options
  * object without one would produce a child context that changes nothing.
+ * @param options - The options object to check.
+ * @returns `true` if `options` has an own property with a defined value.
  */
 export function hasOptions(options: object | undefined | null): boolean {
   if (!options) return false;

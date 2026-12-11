@@ -544,7 +544,7 @@ isMACAddress(options?: isMACAddress.Options): Validator<string, string>
 **Options**
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `noSeparators` | `boolean` | `false` | Allow addresses without colons (also allows hyphens or spaces as separators). |
+| `noSeparators` | `boolean` | `false` | Accept only addresses without separators (e.g. `0102030405ab`). By default the colon, hyphen and space forms are accepted and the bare form is rejected. |
 | `eui` | `'48' \| '64'` | `undefined` | Restrict validation to EUI-48 or EUI-64 format instead of accepting either. |
 
 **Behavior**

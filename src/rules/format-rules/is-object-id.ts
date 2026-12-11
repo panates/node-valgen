@@ -60,11 +60,14 @@ function _isObjectIdValue(input: string | Uint8Array): boolean {
   );
 }
 
+/** Types that belong to {@link isObjectId}. */
 export namespace isObjectId {
   /** An object exposing a MongoDB-style `toHexString()` method, accepted as input alongside plain hex strings and 12-byte `Uint8Array`s. */
   export declare interface ObjectIdLike {
+    /** The raw id: a hex string or its bytes. Not read by {@link isObjectId}. */
     id: string | Uint8Array;
 
+    /** Returns the 24-character hex form; {@link isObjectId} validates and returns this. */
     toHexString(): string;
   }
 }

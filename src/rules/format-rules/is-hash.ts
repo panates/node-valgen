@@ -43,6 +43,7 @@ export function isHash(
   );
 }
 
+/** Types that belong to {@link isHash}. */
 export namespace isHash {
   /** The hash algorithms accepted by {@link isHash}'s `algorithm` argument. */
   export type HashAlgorithm = _HashAlgorithm;

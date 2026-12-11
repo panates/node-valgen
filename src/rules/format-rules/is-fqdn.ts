@@ -39,7 +39,9 @@ export function isFQDN(options?: isFQDN.Options) {
   );
 }
 
+/** Types that belong to {@link isFQDN}. */
 export namespace isFQDN {
+  /** Options for {@link isFQDN}. */
   export interface Options extends ValidationOptions {
     /**
      * If set to true, the validator will allow domain starting with `*.` (e.g. `*.example.com` or `*.shop.example.com`).

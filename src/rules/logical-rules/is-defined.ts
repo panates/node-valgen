@@ -31,6 +31,7 @@ export function isDefined(options?: isDefined.Options) {
   );
 }
 
+/** Types that belong to {@link isDefined}. */
 export namespace isDefined {
   /** Options for {@link isDefined} - adds no properties beyond `ValidationOptions`. */
   export interface Options extends ValidationOptions {}

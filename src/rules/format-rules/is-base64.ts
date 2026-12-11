@@ -34,7 +34,9 @@ export function isBase64(options?: isBase64.Options) {
   );
 }
 
+/** Types that belong to {@link isBase64}. */
 export namespace isBase64 {
+  /** Options for {@link isBase64}. */
   export interface Options extends ValidationOptions, _IsBase64Options {
     /**
      * If `true`, expects URL-safe Base64 (`-`/`_` instead of `+`/`/`).

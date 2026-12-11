@@ -36,6 +36,8 @@ export function isJWT(options?: isJWT.Options) {
   );
 }
 
+/** Types that belong to {@link isJWT}. */
 export namespace isJWT {
+  /** Options for {@link isJWT}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

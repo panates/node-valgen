@@ -69,7 +69,9 @@ export function isLt<T extends range.Input>(
   );
 }
 
+/** Types that belong to {@link isLt}. */
 export namespace isLt {
+  /** Options for {@link isLt}. */
   export interface Options extends ValidationOptions {
     /**
      * For string comparisons, also passes if the lower-cased input is lower

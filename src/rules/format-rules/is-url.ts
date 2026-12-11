@@ -47,7 +47,9 @@ export function isURL(options?: isURL.Options) {
   );
 }
 
+/** Types that belong to {@link isURL}. */
 export namespace isURL {
+  /** Options for {@link isURL}. */
   export interface Options extends ValidationOptions, _IsURLOptions {
     /**
      * Allowed protocols.

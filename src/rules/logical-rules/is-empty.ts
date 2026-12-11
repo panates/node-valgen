@@ -17,7 +17,8 @@ import {
  * `Value must be an empty Set` / `Value must be an empty Map` /
  * `Value must be an empty Buffer` / `Value must be an empty ArrayBuffer` /
  * `Value must be an empty Object`, depending on the input's type, or the
- * generic `Value must be empty` for any other non-empty type (e.g. `NaN`).
+ * generic `Value must be empty` for any other type (numbers, booleans,
+ * bigints, functions...), since those have no empty form.
  * @example
  * ```ts
  * isEmpty('');   // => ''
@@ -66,6 +67,7 @@ export function isEmpty(options?: isEmpty.Options) {
   );
 }
 
+/** Types that belong to {@link isEmpty}. */
 export namespace isEmpty {
   /** Options for {@link isEmpty} - adds no properties beyond `ValidationOptions`. */
   export interface Options extends ValidationOptions {}
@@ -142,6 +144,7 @@ export function isNotEmpty(options?: isNotEmpty.Options) {
   );
 }
 
+/** Types that belong to {@link isNotEmpty}. */
 export namespace isNotEmpty {
   /** Options for {@link isNotEmpty} - adds no properties beyond `ValidationOptions`. */
   export interface Options extends ValidationOptions {}

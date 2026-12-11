@@ -71,6 +71,7 @@ export function pipe<T>(
   );
 }
 
+/** Types that belong to {@link pipe}. */
 export namespace pipe {
   /** Options accepted by {@link pipe}. */
   export interface Options extends ValidationOptions {

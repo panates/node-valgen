@@ -30,6 +30,8 @@ export function isAlpha(options?: isAlpha.Options) {
   );
 }
 
+/** Types that belong to {@link isAlpha}. */
 export namespace isAlpha {
+  /** Options for {@link isAlpha}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

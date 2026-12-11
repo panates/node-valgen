@@ -154,6 +154,7 @@ export function oneOf(
   );
 }
 
+/** Types that belong to {@link oneOf}. */
 export namespace oneOf {
   /** Options accepted by {@link oneOf}. Only the shared {@link ValidationOptions} - no `oneOf`-specific fields. */
   export interface Options extends ValidationOptions {}

@@ -45,7 +45,10 @@ export function isVATNumber(
   );
 }
 
+/** Types that belong to {@link isVATNumber}. */
 export namespace isVATNumber {
+  /** A country code `validator.js` knows VAT number formats for (e.g. `'GB'`, `'DE'`). */
   export type CountryCode = _VATCountryCode;
+  /** Options for {@link isVATNumber}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

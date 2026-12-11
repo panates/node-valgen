@@ -43,6 +43,8 @@ export function isPort(options?: isPort.Options) {
   );
 }
 
+/** Types that belong to {@link isPort}. */
 export namespace isPort {
+  /** Options for {@link isPort}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

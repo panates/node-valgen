@@ -14,7 +14,8 @@ import {
  * @returns The validated (and possibly coerced) `number`.
  * @throws `Value must be a number` if the input is `NaN`, `null`,
  *   `undefined`, or (without coercion, or when coercion would lose
- *   precision for a `bigint`) not a finite `number`.
+ *   precision for a `bigint`) not a `number`. `Infinity` and `-Infinity`
+ *   pass.
  * @example
  * ```ts
  * import { isNumber } from 'valgen';
@@ -50,6 +51,8 @@ export function isNumber(options?: isNumber.Options) {
   );
 }
 
+/** Types that belong to {@link isNumber}. */
 export namespace isNumber {
+  /** Options for {@link isNumber}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

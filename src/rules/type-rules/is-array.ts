@@ -78,6 +78,8 @@ export function isArray<T, I>(
   );
 }
 
+/** Types that belong to {@link isArray}. */
 export namespace isArray {
+  /** Options for {@link isArray}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }

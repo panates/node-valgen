@@ -4,7 +4,10 @@ import { ValidationError } from './validation-error.js';
 import type { Validator } from './validator.js';
 
 const VARIABLE_REPLACE_PATTERN = /{{([^}]*)}}/g;
-/** The fields of `Context` that `extend()` copies one by one. */
+/**
+ * The built-in fields of `Context`. `assignOptions()` records any other option
+ * key in `customKeys`, so that `extend()` carries it over to the child.
+ */
 const CONTEXT_FIELDS = new Set([
   'isRoot',
   'errors',
@@ -71,6 +74,8 @@ export class Context implements ExecutionOptions {
   [key: string]: any;
 
   /**
+   * Creates a root context for a new validation run.
+   *
    * @param options - Initial execution options, assigned directly onto the new context.
    * @param parent - Used by {@link Context.extend} only: copies `parent`'s
    *   fields instead of starting a new run. @internal
@@ -83,10 +88,12 @@ export class Context implements ExecutionOptions {
   /**
    * Records a validation failure as an {@link ErrorIssue}.
    *
-   * Resolves `{{key}}` / `{{key|fallback}}` placeholders in `message` against
-   * the issue's own fields (falling back to this context's `location`/
-   * `property` for `{{label}}`), runs the context's `onFail` interceptor if
-   * set, then appends the result to `errors`. Throws immediately once
+   * Runs the context's `onFail` interceptor first, if set: it sees the
+   * message with its placeholders unresolved, and a falsy return discards
+   * the issue. Then resolves `{{key}}` / `{{key|fallback}}` placeholders in
+   * the resulting message against the issue's own fields (`{{label}}` falls
+   * back to this context's `location`/`property` in backticks, then to
+   * `Value`), and appends the issue to `errors`. Throws immediately once
    * `errors.length` reaches `maxErrors`; otherwise the root call throws a
    * single {@link ValidationError} once the whole run completes.
    *

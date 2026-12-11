@@ -32,6 +32,8 @@ export function isETHAddress(options?: isETHAddress.Options) {
   );
 }
 
+/** Types that belong to {@link isETHAddress}. */
 export namespace isETHAddress {
+  /** Options for {@link isETHAddress}. It adds none of its own to {@link ValidationOptions}. */
   export interface Options extends ValidationOptions {}
 }
