@@ -8,6 +8,7 @@ import {
   type ValidationOptions,
   validator,
 } from '../../core/index.js';
+import { isAnyMobilePhone } from '../../helpers/is-any-mobile-phone.js';
 
 /**
  * Validates that a string is a valid mobile phone number. Delegates to
@@ -39,11 +40,13 @@ export function isMobilePhone(options?: isMobilePhone.Options) {
   return validator<string, string>(
     isMobilePhone.name,
     (input: unknown, context: Context, _this): Nullish<string> => {
-      if (
-        typeof input === 'string' &&
-        validatorJS.isMobilePhone(input, options?.locale, opts)
-      ) {
-        return input;
+      if (typeof input === 'string') {
+        const locale = options?.locale;
+        const valid =
+          !locale || locale === 'any'
+            ? isAnyMobilePhone(input, opts)
+            : validatorJS.isMobilePhone(input, locale, opts);
+        if (valid) return input;
       }
       context.fail(_this, `Value must be a valid Mobile Phone Number`, input);
     },
