@@ -102,15 +102,23 @@ export function oneOf(
       // and deleting it afterwards makes that context slow to use in V8.
       const context = parentContext.extend();
       // Still a root for the candidates when the parent is one: the validator
-      // wrapper then gives each isObject its own context, so that one
-      // candidate does not see the `circMap` of another.
+      // wrapper then gives each isObject its own context, so the `root` name
+      // of a candidate does not end up on the issue of oneOf.
       context.isRoot = parentContext.isRoot;
+      // What a failed candidate converted (see `detectCircular` of isObject)
+      // must not count as done for the next one, so it is rolled back.
+      const circMap = context.circMap;
+      const circSize = circMap ? circMap.size : 0;
       context.fail = (_rule: Validator, message: string | Error) => {
         passed = false;
         lastFailMessage =
           message instanceof Error ? message.message : String(message);
       };
       for (i = 0; i < l; i++) {
+        if (i && context.circMap) {
+          if (circMap) circMap.rollback(circSize);
+          context.circMap = circMap;
+        }
         passed = true;
         if (Array.isArray(rules[i])) {
           c = rules[i][0];
@@ -162,7 +170,8 @@ export function oneOf(
       // isObject sets these on the context it is called with, and the rules
       // that run after this one must see them.
       parentContext.root = context.root;
-      parentContext.circMap = context.circMap;
+      if (passed) parentContext.circMap = context.circMap;
+      else if (circMap) circMap.rollback(circSize);
       if (passed) return v;
       parentContext.fail(
         _this,

@@ -40,28 +40,6 @@ thrown together as a single [ValidationError](ValidationError.md).
 <tr>
 <td>
 
-<a id="property-circmap"></a> `circMap?`
-
-</td>
-<td>
-
-`Map`\<`object`, `object`\>
-
-</td>
-<td>
-
-`undefined`
-
-</td>
-<td>
-
-Objects already being converted in this run, kept by `isObject` when `detectCircular` is on.
-
-</td>
-</tr>
-<tr>
-<td>
-
 <a id="property-coerce"></a> `coerce?`
 
 </td>

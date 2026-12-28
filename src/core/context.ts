@@ -1,3 +1,4 @@
+import type { CircularMap } from '../helpers/circular-map.js';
 import { omitUndefined } from '../helpers/omit-undefined.js';
 import type { ErrorIssue, ExecutionOptions, OnFailFunction } from './types.js';
 import { ValidationError } from './validation-error.js';
@@ -61,8 +62,12 @@ export class Context implements ExecutionOptions {
   index?: number;
   /** A human-readable label for the current value, used to resolve `{{label}}` in message templates. */
   label?: string;
-  /** Objects already being converted in this run, kept by `isObject` when `detectCircular` is on. */
-  circMap?: Map<object, object>;
+  /**
+   * The objects converted in this run, kept by `isObject` when
+   * `detectCircular` is on.
+   * @internal
+   */
+  circMap?: CircularMap;
   /**
    * Names of the options that are not fields of `Context` (custom options
    * passed in `ExecutionOptions`), so {@link Context.extend} can copy them

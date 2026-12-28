@@ -155,7 +155,7 @@ false
 </td>
 <td>
 
-Tracks input objects already being converted (per root validation call) and returns the same (in-progress) output object instead of recursing infinitely when a cycle is found.
+Tracks input objects already being converted (per root validation call) and returns the same (in-progress) output object instead of recursing infinitely when a cycle is found. An object met again after it was converted gives the same output for the same rule; a different rule validates it itself.
 
 </td>
 </tr>
