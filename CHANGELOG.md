@@ -1,6 +1,26 @@
 # Changelog
 
-<!-- rman:documented-up-to f887e09bb0a7466fa44e2b190b3b9df7d33044d2 -->
+<!-- rman:documented-up-to 73d0ef8854aed5508eda5365f59b72ca433b1125 -->
+
+## v7.0.19 (2026-12-28)
+
+### 🐛 Bug Fixes
+
+- **isDate:** accept an offset of hours only (+03), as isDateString does (6d42392)
+- **isArray, isRecord:** call the caller's onFail for items and keys (c294143)
+- **isObject, oneOf:** run every rule on an object with detectCircular (3e3370d)
+
+### ⚡ Performance and Optimizations
+
+- **isObject, isArray:** skip work that a valid input does not need (b70bda6)
+- speed up .silent(), oneOf, isDateString, isDate and isEmail (15bc365)
+
+### 🧹 Chores
+
+- update the Panates presets to their new majors (0b30c1f)
+- update dev dependencies (9d162ca)
+
+---
 
 ## v7.0.18 (2026-12-11)
 
