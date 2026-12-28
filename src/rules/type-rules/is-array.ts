@@ -1,11 +1,11 @@
 import type {
   Context,
-  ErrorIssue,
   Nullish,
   ValidationOptions,
   Validator,
 } from '../../core/index.js';
 import { validator } from '../../core/index.js';
+import { prefixOnFail } from '../../helpers/prefix-on-fail.js';
 
 /**
  * Validates that the value is an array, optionally validating (and
@@ -20,6 +20,10 @@ import { validator } from '../../core/index.js';
  * An item failure is recorded with `index` set to the item's index and
  * `location` set to `<parent location>[i]` (for example `tags[1]`), or to
  * `<Array>[i]` when there is no parent location.
+ *
+ * An `onFail` is called for item failures too. It sees the message of the
+ * item's own rule; `Item at index [i] is not valid. ` is put before the
+ * message it returns.
  * @validator isArray
  * @param itemValidator - Optional rule applied to each array element; when
  *   omitted, only array-ness is checked.
@@ -74,8 +78,10 @@ export function isArray<T, I>(
       // `undefined` for options, which the validator wrapper needs in order
       // to skip a needless context.extend() when the item rule has no
       // options of its own.
-      itemContext.onFail = (issue: ErrorIssue) =>
-        `Item at index [${i}] is not valid. ` + issue.message;
+      itemContext.onFail = prefixOnFail(
+        context,
+        () => `Item at index [${i}] is not valid. `,
+      );
       for (i = 0; i < l; i++) {
         v = output[i];
         // The two parts of `location`, which joins them when it is read.
