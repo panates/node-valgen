@@ -282,7 +282,7 @@ function coerceDateString(
     }
   } else if (typeof input === 'string') {
     let m = DATE_PATTERN.exec(input);
-    if (m && (isPlainDateTime(m) || isValid(parseISO(input)))) {
+    if (m && (isPlainDate(m) || isValid(parseISO(input)))) {
       m.shift();
       dateParts = m;
     } else {
@@ -305,7 +305,11 @@ function coerceDateString(
         ];
         // The compact pattern only counts digits, so check the parts form a
         // real date (no month 13, no hour 99) the same way as the long form.
-        if (isValid(parseISO(compactPartsToISO(parts)))) dateParts = parts;
+        if (
+          isPlainCompactDate(parts) ||
+          isValid(parseISO(compactPartsToISO(parts)))
+        )
+          dateParts = parts;
       }
     }
   }
@@ -331,19 +335,29 @@ function coerceDateString(
   };
 }
 
-/**
- * Checks whether a `DATE_PATTERN` match is surely a real date, so that the
- * much slower `parseISO` can be skipped: a day every month has, with a time
- * of day before 24:00. Any other match may still be valid.
+/*
+ * The checks below tell that a match is surely a real date, so that the much
+ * slower `parseISO` can be skipped: a day every month has, with a time of day
+ * before 24:00. A match they do not accept may still be valid.
  */
-function isPlainDateTime(m: RegExpExecArray): boolean {
+
+/** For a `DATE_PATTERN` match of `YYYY-MM-DD`, alone or with a time. */
+function isPlainDate(m: RegExpExecArray): boolean {
+  if (!(m[2] > '00' && m[3] > '00' && m[3] < '29')) return false;
+  return m[0].length === 10 || (m[4] < '24' && !!m[6] && !(m[10] > '59'));
+}
+
+/** For the parts of `YYYYMMDD` or `YYYYMMDDHHmmss`. */
+function isPlainCompactDate(parts: string[]): boolean {
+  const [, month, day, hour, minute, second] = parts;
   return (
-    m[2] > '00' &&
-    m[3] > '00' &&
-    m[3] < '29' &&
-    m[4] < '24' &&
-    m[6] !== undefined &&
-    !(m[10] > '59')
+    month > '00' &&
+    month < '13' &&
+    day.length === 2 &&
+    day > '00' &&
+    day < '29' &&
+    (!hour ||
+      (second.length === 2 && hour < '24' && minute < '60' && second < '60'))
   );
 }
 

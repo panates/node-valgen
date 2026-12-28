@@ -1,5 +1,5 @@
 import { expect } from 'expect';
-import { isBoolean } from 'valgen';
+import { isBoolean, vg } from 'valgen';
 
 describe('isBoolean', () => {
   it('should validate value is a boolean', () => {
@@ -33,6 +33,18 @@ describe('isBoolean', () => {
   it('should throw for an unrecognized boolean string when coercing', () => {
     expect(() => isBoolean('maybe', { coerce: true })).toThrow(
       'Invalid boolean string',
+    );
+  });
+
+  it('should report a string that is not a boolean', () => {
+    expect(vg.isBoolean({ coerce: true }).silent('maybe').errors).toStrictEqual(
+      [
+        {
+          message: 'Invalid boolean string',
+          rule: 'isBoolean',
+          value: 'maybe',
+        },
+      ],
     );
   });
 });
