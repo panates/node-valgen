@@ -281,9 +281,8 @@ function coerceDateString(
       dateParts.push(tz);
     }
   } else if (typeof input === 'string') {
-    const d = parseISO(input);
     let m = DATE_PATTERN.exec(input);
-    if (m && isValid(d)) {
+    if (m && (isPlainDateTime(m) || isValid(parseISO(input)))) {
       m.shift();
       dateParts = m;
     } else {
@@ -330,6 +329,22 @@ function coerceDateString(
     value,
     precision: Math.min(precisionIndex, detectedPrecision),
   };
+}
+
+/**
+ * Checks whether a `DATE_PATTERN` match is surely a real date, so that the
+ * much slower `parseISO` can be skipped: a day every month has, with a time
+ * of day before 24:00. Any other match may still be valid.
+ */
+function isPlainDateTime(m: RegExpExecArray): boolean {
+  return (
+    m[2] > '00' &&
+    m[3] > '00' &&
+    m[3] < '29' &&
+    m[4] < '24' &&
+    m[6] !== undefined &&
+    !(m[10] > '59')
+  );
 }
 
 /** Builds an ISO 8601 string from the parts of a compact date string. */

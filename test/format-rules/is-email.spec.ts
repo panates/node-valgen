@@ -70,4 +70,12 @@ describe('isEmail', () => {
     expect(fn('me@domain.com')).toStrictEqual('me@domain.com');
     expect(() => fn('x@domain.com')).toThrow('Black listed characters');
   });
+
+  it('should reject a display name unless it is allowed', () => {
+    const input = 'John <john@example.com>';
+    expect(() => vg.isEmail()(input)).toThrow(
+      'Display name in email is not allowed',
+    );
+    expect(vg.isEmail({ allowDisplayName: true })(input)).toStrictEqual(input);
+  });
 });

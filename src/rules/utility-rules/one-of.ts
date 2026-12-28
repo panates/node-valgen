@@ -82,7 +82,7 @@ export function oneOf(
   const l = rules.length;
   return validator(
     oneOf.name,
-    (input: any, context: Context, _this): any => {
+    (input: any, parentContext: Context, _this): any => {
       let i: number;
       let c: Validator;
       let discriminator: DiscriminatorRecord | undefined;
@@ -98,11 +98,13 @@ export function oneOf(
       // the final error (oneOf can only report one message anyway) instead
       // of being discarded in favor of a generic one.
       let lastFailMessage: string | undefined;
-      // An enclosing oneOf may have replaced `fail` already; put back
-      // whatever was there when done.
-      const ownFail = Object.prototype.hasOwnProperty.call(context, 'fail')
-        ? context.fail
-        : undefined;
+      // The mock is set on a child context: setting `fail` on the shared one
+      // and deleting it afterwards makes that context slow to use in V8.
+      const context = parentContext.extend();
+      // Still a root for the candidates when the parent is one: the validator
+      // wrapper then gives each isObject its own context, so that one
+      // candidate does not see the `circMap` of another.
+      context.isRoot = parentContext.isRoot;
       context.fail = (_rule: Validator, message: string | Error) => {
         passed = false;
         lastFailMessage =
@@ -157,11 +159,12 @@ export function oneOf(
               e?.message != null ? String(e.message) : String(e);
           }
       }
-      // Restore fail method
-      if (ownFail) context.fail = ownFail;
-      else delete (context as any).fail;
+      // isObject sets these on the context it is called with, and the rules
+      // that run after this one must see them.
+      parentContext.root = context.root;
+      parentContext.circMap = context.circMap;
       if (passed) return v;
-      context.fail(
+      parentContext.fail(
         _this,
         lastFailMessage || `Value didn't match one of required rules`,
         input,

@@ -90,4 +90,28 @@ describe('oneOf', () => {
     );
     expect(only({ kind: 'a' })).toStrictEqual({ kind: 'a' });
   });
+
+  it('should not take a failed detectCircular rule for the next one', () => {
+    const rule = vg.oneOf([
+      vg.isObject({ a: isNumber }, { detectCircular: true }),
+      vg.isObject({ b: isNumber }, { detectCircular: true }),
+    ]);
+    expect(rule({ b: 1 })).toStrictEqual({ b: 1 });
+    expect(() => rule({ b: 'x' })).toThrow('Value must be a number');
+  });
+
+  it('should leave the context usable for the rules after it', () => {
+    const rule = vg.isArray(vg.oneOf([isNumber, vg.oneOf([vg.isEqual('a')])]));
+    const r = rule.silent([1, 'b', 'a', 'c'], { label: 'L' });
+    expect(r.errors?.map(e => [e.index, e.rule, e.label])).toStrictEqual([
+      [1, 'oneOf', 'L'],
+      [3, 'oneOf', 'L'],
+    ]);
+  });
+
+  it('should report the root name that a tried object set', () => {
+    const rule = vg.oneOf([vg.isObject({ a: isNumber }, { name: 'Named' })]);
+    const r = vg.allOf([rule]).silent({ a: 'x' });
+    expect(r.errors?.[0].root).toStrictEqual('Named');
+  });
 });

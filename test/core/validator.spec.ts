@@ -6,6 +6,7 @@ import {
   ValidationError,
   type ValidationOptions,
   validator,
+  vg,
 } from 'valgen';
 
 describe('validator', () => {
@@ -79,5 +80,25 @@ describe('validator', () => {
         },
       ],
     });
+  });
+
+  it('should return from .silent() the issues that a direct call throws', () => {
+    const boom = validator('boom', () => {
+      throw new Error('boom');
+    });
+    const rule = vg.isObject({ a: isNumber, b: boom, c: isNumber });
+    const input: any = { a: 'x', b: 1, c: 'y' };
+    for (const options of [undefined, { maxErrors: 2 }, { label: 'L' }]) {
+      let thrown: any;
+      try {
+        rule(input, options);
+      } catch (e) {
+        thrown = e;
+      }
+      expect(thrown.issues).toHaveLength(options?.maxErrors || 3);
+      expect(rule.silent(input, options)).toStrictEqual({
+        errors: thrown.issues,
+      });
+    }
   });
 });

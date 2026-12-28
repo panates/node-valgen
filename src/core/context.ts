@@ -141,18 +141,21 @@ export class Context implements ExecutionOptions {
     value: any,
     details?: Record<string, any>,
   ): void {
-    const issue = omitUndefined<ErrorIssue>({
+    // Only defined fields are set. Setting all of them and deleting the
+    // undefined ones is slow in V8.
+    const issue = {
       message: message instanceof Error ? message.message : String(message),
       rule: rule.id,
-      root: this.root,
-      location: this.location,
-      context: this.context,
-      property: this.property,
-      index: this.index,
-      label: this.label,
-      value,
-      ...details,
-    });
+    } as ErrorIssue;
+    const location = this.location;
+    if (this.root !== undefined) issue.root = this.root;
+    if (location !== undefined) issue.location = location;
+    if (this.context !== undefined) issue.context = this.context;
+    if (this.property !== undefined) issue.property = this.property;
+    if (this.index !== undefined) issue.index = this.index;
+    if (this.label !== undefined) issue.label = this.label;
+    if (value !== undefined) issue.value = value;
+    if (details) omitUndefined(Object.assign(issue, details));
     issue.value = value;
 
     if (this.onFail) {
