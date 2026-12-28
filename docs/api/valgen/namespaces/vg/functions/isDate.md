@@ -25,8 +25,8 @@ Strings accepted with `coerce: true`:
 - The compact form `YYYYMMDDHHmmss` (4 to 14 digits), optionally followed
   by `.` and up to 6 fraction digits. Its parts must form a real date and
   time (no month `13`, no hour `99`).
-- A time zone of `Z` or `±HH:MM` (compact form: `Z` or `±HHMM`), with an offset
-  from `-14:00` to `+14:00`. An offset of only `±HH` is rejected.
+- A time zone of `Z`, `±HH` or `±HH:MM` (compact form: `Z`, `±HH` or
+  `±HHMM`), with an offset from `-14:00` to `+14:00`.
 - A string without a time zone, a date-only one included, is read as
   local time.
 

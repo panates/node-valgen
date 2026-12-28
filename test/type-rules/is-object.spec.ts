@@ -405,4 +405,127 @@ describe('isObject', () => {
       expect(() => vg.isString({})(1 as any)).toThrow();
     });
   });
+
+  describe('when the input has every required property', () => {
+    it('should still validate an inherited optional property', () => {
+      class Base {
+        id = 1;
+        get nick(): any {
+          return 5;
+        }
+      }
+      const v = vg.isObject({
+        id: vg.required(isNumber),
+        nick: vg.optional(isString),
+      });
+      const r = v.silent(new Base());
+      expect(r.errors?.map(e => e.location)).toStrictEqual(['nick']);
+    });
+
+    it('should still report a missing one next to an extra key', () => {
+      const v = vg.isObject({
+        a: vg.required(isNumber),
+        b: vg.required(isNumber),
+      });
+      const r = v.silent({ a: 1, c: 2 } as any);
+      expect(r.errors?.map(e => e.location)).toStrictEqual(['b']);
+    });
+
+    it('should not count a key twice when case-insensitive', () => {
+      const v = vg.isObject(
+        { a: vg.required(isNumber), b: vg.required(isNumber) },
+        { caseInSensitive: true },
+      );
+      const r = v.silent({ a: 1, A: 2 } as any);
+      expect(r.errors?.map(e => e.location)).toStrictEqual(['b']);
+    });
+  });
+
+  describe('without a schema', () => {
+    it('should copy the defined own properties', () => {
+      const input = { a: 1, b: undefined, c: { d: 1 } };
+      const out: any = vg.isObject()(input);
+      expect(Object.keys(out)).toStrictEqual(['a', 'c']);
+      expect(out).not.toBe(input);
+      expect(out.c).toBe(input.c);
+    });
+
+    it('should lower-case the keys when case-insensitive', () => {
+      expect(
+        vg.isObject(undefined, { caseInSensitive: true })({ Ab: 1 }),
+      ).toStrictEqual({ ab: 1 });
+    });
+
+    it('should apply ctor and call postValidation', () => {
+      class Model {
+        declare a: number;
+        declare done: boolean;
+        static [postValidation](out: any) {
+          out.done = true;
+        }
+      }
+      const out = vg.isObject(undefined, { ctor: Model })({ a: 1 } as any);
+      expect(out).toBeInstanceOf(Model);
+      expect({ ...out }).toStrictEqual({ a: 1, done: true });
+    });
+  });
+
+  describe('detectCircular', () => {
+    const options = { detectCircular: true };
+
+    it('should run every rule of allOf on the same object', () => {
+      const rule = vg.isObject({
+        x: vg.allOf([
+          vg.isObject({ a: isNumber }, options),
+          vg.isObject({ b: isNumber }, options),
+        ]),
+      });
+      const r = rule.silent({ x: { a: 1, b: 'x' } });
+      expect(r.errors?.map(e => e.location)).toStrictEqual(['x.b']);
+    });
+
+    it('should return one output for an object met twice', () => {
+      const item = vg.isObject({ id: isNumber }, options);
+      const shared = { id: 1 };
+      const out: any = vg.isObject(
+        { a: item, b: item },
+        options,
+      )({
+        a: shared,
+        b: shared,
+      });
+      expect(out.b).toBe(out.a);
+    });
+
+    it('should end when forwardRef builds a new rule on every call', () => {
+      const build = (): any =>
+        vg.isObject(
+          { id: isNumber, next: vg.optional(forwardRef(build)) },
+          options,
+        );
+      const input: any = { id: 1 };
+      input.next = { id: 2, next: input };
+      const out = build()(input);
+      expect(out.next.next).toBe(out);
+    });
+
+    it('should not leave an object marked as in progress after an error', () => {
+      class Broken {
+        static [postValidation]() {
+          throw new Error('boom');
+        }
+      }
+      const rule = vg.isObject({
+        x: vg.allOf([
+          vg.isObject({}, { ...options, ctor: Broken }),
+          vg.isObject({ a: isNumber }, options),
+        ]),
+      });
+      const r = rule.silent({ x: { a: 'x' } });
+      expect(r.errors?.map(e => e.message)).toStrictEqual([
+        'boom',
+        'Value must be a number',
+      ]);
+    });
+  });
 });

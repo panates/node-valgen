@@ -23,6 +23,9 @@ A value failure is recorded with `property` set to the key and `location`
 set to `<parent location>.<key>`, or to `<key>` when there is no parent
 location.
 
+An `onFail` is called for key failures too. It sees the message of the key
+rule; `<key> is not a valid key. ` is put before the message it returns.
+
 There is no pre-built instance; call `vg.isRecord(...)`.
 
 ## Type Parameters

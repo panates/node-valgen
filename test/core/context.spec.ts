@@ -268,4 +268,34 @@ describe('Context.extend', () => {
     });
     expect(r.errors?.length).toStrictEqual(2);
   });
+
+  it('should give a rule the location of its property and item', () => {
+    const seen: any[] = [];
+    const spy = validator('spy', (input: any, context) => {
+      // A child made before the location is read must have it too.
+      const child = context.extend();
+      seen.push(child.location, context.location, context.location);
+      return input;
+    });
+    vg.isObject({ a: vg.isArray(vg.isObject({ b: spy })) })({
+      a: [{ b: 1 }, { b: 2 }],
+    } as any);
+    expect(seen).toStrictEqual([
+      ...['a[0].b', 'a[0].b', 'a[0].b'],
+      ...['a[1].b', 'a[1].b', 'a[1].b'],
+    ]);
+    seen.length = 0;
+    vg.isArray(spy)([1]);
+    expect(seen[0]).toStrictEqual('<Array>[0]');
+  });
+
+  it('should replace the location when it is set', () => {
+    const context = new Context({ location: 'root' });
+    expect(context.location).toStrictEqual('root');
+    const child = context.extend({ location: 'x' });
+    expect(child.location).toStrictEqual('x');
+    child.location = undefined;
+    expect(child.location).toStrictEqual(undefined);
+    expect(context.location).toStrictEqual('root');
+  });
 });

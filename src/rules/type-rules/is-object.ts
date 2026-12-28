@@ -10,6 +10,7 @@ import {
   type Validator as Validator_,
   validator,
 } from '../../core/index.js';
+import { CircularMap } from '../../helpers/circular-map.js';
 import { hasOptions } from '../../helpers/has-options.js';
 
 /**
@@ -179,15 +180,15 @@ export function isObject<T extends object = object, I = object | string>(
   const entriesFor = (proto: object) =>
     schemaEntries.filter(e => !e.optionalNested || e.inputKey in proto);
   const plainObjectEntries = entriesFor(Object.prototype);
+  const requiredCount = schemaEntries.filter(e => !e.optionalNested).length;
+  // No property has a rule to run, so the properties are only copied.
+  const copyOnly =
+    additionalFields === true && !schemaEntries.length && !caseInSensitive;
   const entriesByProto = new WeakMap<object, PropertyEntry[]>();
 
   const _rule = validator<T, object>(
     isObject.name,
-    (
-      input: any,
-      context: Context & { circMap?: Map<object, object> },
-      _this,
-    ): Nullish<T> => {
+    (input: any, context: Context, _this): Nullish<T> => {
       let output: any = input;
       if (ctor && ctor[preValidation]) {
         output = ctor[preValidation](output, context, _this);
@@ -204,114 +205,146 @@ export function isObject<T extends object = object, I = object | string>(
       // Created with its prototype: setting it afterwards is slow in V8.
       const out: any = ctor ? Object.create(ctor.prototype) : {};
       if (detectCircular) {
-        context.circMap = context.circMap || new Map<object, object>();
-        if (context.circMap.has(output)) {
-          return context.circMap.get(output) as any;
-        }
-        context.circMap.set(output, out);
-      }
-
-      if (context.root == null) context.root = context.root || ctorName || '';
-      const location = context.location || '';
-      const locationPrefix = location ? location + '.' : '';
-      const parentLabel = context.label;
-      // With case-insensitive matching two input keys can map to the same
-      // schema key, so the keys already handled have to be tracked; with
-      // exact matching, own keys are unique and an own-property check is
-      // enough to tell which schema keys the first pass already handled.
-      const processed: Record<string, boolean> | undefined = caseInSensitive
-        ? Object.create(null)
-        : undefined;
-      // Reused across every property instead of allocated per-property.
-      // `scope`/`context` never change between properties, so they're set
-      // once; `runProperty` reassigns `location`/`property`/`label` for
-      // every property that runs a rule, so no field can leak from one
-      // property into the next.
-      const subCtx = context.extend();
-      subCtx.scope = output;
-      subCtx.context = ctorName;
-
-      // Pass 1: the input's own keys, in input order.
-      const ownKeys = Object.keys(output);
-      for (let i = 0; i < ownKeys.length; i++) {
-        const inputKey = ownKeys[i];
-        const key = caseInSensitive ? inputKey.toLowerCase() : inputKey;
-        let v = output[inputKey];
-        const entry = properties.get(key);
-        if (entry || additionalRule) {
-          if (processed) {
-            if (processed[key]) continue;
-            processed[key] = true;
-          }
-          if (v === undefined && entry?.optionalNested) continue;
-          v = runProperty(
-            subCtx,
-            locationPrefix,
-            parentLabel,
-            entry,
-            additionalRule,
-            key,
-            v,
-          );
-        } else if (v !== undefined) {
-          if (!additionalFields) continue;
-          if (additionalFields === 'error') {
-            context.fail(
-              _this,
-              `${ctorName || 'Object'} has no field '${inputKey}' and does not accept additional fields`,
-              v,
-            );
-          }
-        }
-        if (v !== undefined) out[entry ? entry.as : key] = v;
-      }
-
-      // Pass 2: schema keys the input does not have as own keys. Their rule
-      // still runs (required(), default values, ...), except for optional()
-      // rules, which pass an undefined value through untouched. The value is
-      // still read, so one coming from the prototype chain is validated.
-      // Only the keys that can matter for the input's prototype are walked.
-      const proto = Object.getPrototypeOf(output);
-      let entries: PropertyEntry[];
-      if (proto === Object.prototype || proto === null) {
-        entries = plainObjectEntries;
-      } else {
-        entries = entriesByProto.get(proto)!;
-        if (!entries) {
-          entries = entriesFor(proto);
-          entriesByProto.set(proto, entries);
+        const circMap = (context.circMap ||= new CircularMap());
+        const found = circMap.find(output, _this);
+        if (found) return found as T;
+        const entry = circMap.add(output, _this, out);
+        try {
+          return convert(output, out, context, _this);
+        } finally {
+          entry.active = false;
         }
       }
-      for (let i = 0; i < entries.length; i++) {
-        const entry = entries[i];
-        let v = output[entry.inputKey];
-        if (v === undefined && entry.optionalNested) continue;
+      return convert(output, out, context, _this);
+    },
+    options,
+  ) as unknown as isObject.Validator<T, I>;
+
+  /** Validates the properties of `output` and writes them to `out`. */
+  function convert(
+    output: any,
+    out: any,
+    context: Context,
+    _this: Validator_,
+  ): T {
+    if (context.root == null) context.root = context.root || ctorName || '';
+
+    if (copyOnly) {
+      const keys = Object.keys(output);
+      for (let i = 0; i < keys.length; i++) {
+        const v = output[keys[i]];
+        if (v !== undefined) out[keys[i]] = v;
+      }
+      if (ctor && ctor[postValidation])
+        ctor[postValidation](out, context, _this);
+      return out;
+    }
+
+    const location = context.location || '';
+    const locationPrefix = location ? location + '.' : '';
+    const parentLabel = context.label;
+    // With case-insensitive matching two input keys can map to the same
+    // schema key, so the keys already handled have to be tracked; with
+    // exact matching, own keys are unique and an own-property check is
+    // enough to tell which schema keys the first pass already handled.
+    const processed: Record<string, boolean> | undefined = caseInSensitive
+      ? Object.create(null)
+      : undefined;
+    // Reused across every property instead of allocated per-property.
+    // `scope`/`context` never change between properties, so they're set
+    // once; `runProperty` reassigns `location`/`property`/`label` for
+    // every property that runs a rule, so no field can leak from one
+    // property into the next.
+    const subCtx = context.extend();
+    subCtx.scope = output;
+    subCtx.context = ctorName;
+
+    // Pass 1: the input's own keys, in input order.
+    const ownKeys = Object.keys(output);
+    let requiredFound = 0;
+    for (let i = 0; i < ownKeys.length; i++) {
+      const inputKey = ownKeys[i];
+      const key = caseInSensitive ? inputKey.toLowerCase() : inputKey;
+      let v = output[inputKey];
+      const entry = properties.get(key);
+      if (entry && !entry.optionalNested) requiredFound++;
+      if (entry || additionalRule) {
         if (processed) {
-          if (processed[entry.key]) continue;
-          processed[entry.key] = true;
-        } else if (Object.prototype.hasOwnProperty.call(output, entry.inputKey))
-          continue;
+          if (processed[key]) continue;
+          processed[key] = true;
+        }
+        if (v === undefined && entry?.optionalNested) continue;
         v = runProperty(
           subCtx,
           locationPrefix,
           parentLabel,
           entry,
-          undefined,
-          entry.key,
+          additionalRule,
+          key,
           v,
         );
-        if (v !== undefined) out[entry.as] = v;
+      } else if (v !== undefined) {
+        if (!additionalFields) continue;
+        if (additionalFields === 'error') {
+          context.fail(
+            _this,
+            `${ctorName || 'Object'} has no field '${inputKey}' and does not accept additional fields`,
+            v,
+          );
+        }
       }
+      if (v !== undefined) out[entry ? entry.as : key] = v;
+    }
 
-      if (ctor && ctor[postValidation]) {
-        ctor[postValidation](out, context, _this);
-        return out;
+    // Pass 2: schema keys the input does not have as own keys. Their rule
+    // still runs (required(), default values, ...), except for optional()
+    // rules, which pass an undefined value through untouched. The value is
+    // still read, so one coming from the prototype chain is validated.
+    // Only the keys that can matter for the input's prototype are walked.
+    const proto = Object.getPrototypeOf(output);
+    let entries: PropertyEntry[];
+    if (proto === Object.prototype || proto === null) {
+      entries = plainObjectEntries;
+    } else {
+      entries = entriesByProto.get(proto)!;
+      if (!entries) {
+        entries = entriesFor(proto);
+        entriesByProto.set(proto, entries);
       }
+    }
+    // `entries` always holds every non-optional entry. When it holds no
+    // other and pass 1 found them all, there is nothing left to look at.
+    // Case-insensitive input can match one entry twice, so it is not counted.
+    if (
+      !processed &&
+      requiredFound === requiredCount &&
+      entries.length === requiredCount
+    )
+      entries = NO_ENTRIES;
+    for (let i = 0; i < entries.length; i++) {
+      const entry = entries[i];
+      let v = output[entry.inputKey];
+      if (v === undefined && entry.optionalNested) continue;
+      if (processed) {
+        if (processed[entry.key]) continue;
+        processed[entry.key] = true;
+      } else if (Object.prototype.hasOwnProperty.call(output, entry.inputKey))
+        continue;
+      v = runProperty(
+        subCtx,
+        locationPrefix,
+        parentLabel,
+        entry,
+        undefined,
+        entry.key,
+        v,
+      );
+      if (v !== undefined) out[entry.as] = v;
+    }
 
-      return out;
-    },
-    options,
-  ) as unknown as isObject.Validator<T, I>;
+    if (ctor && ctor[postValidation]) ctor[postValidation](out, context, _this);
+    return out;
+  }
 
   _rule.schema = schema;
   return _rule;
@@ -331,13 +364,17 @@ function runProperty(
   v: any,
 ): any {
   const rule = entry ? entry.rule : additionalRule!;
-  subCtx.location = locationPrefix + key;
+  // The two parts of `location`, which joins them when it is read.
+  subCtx.locationBase = locationPrefix;
+  subCtx.locationKey = key;
   subCtx.property = key;
   // A property without its own label keeps the parent's label.
   subCtx.label = (entry && entry.label) || parentLabel;
   const direct = entry && entry.direct;
   return direct ? direct(v, undefined, subCtx) : rule(v, undefined, subCtx);
 }
+
+const NO_ENTRIES: PropertyEntry[] = [];
 
 interface PropertyEntry {
   /** The key as written in the schema. */
@@ -395,7 +432,7 @@ export namespace isObject {
     additionalFields?: boolean | Validator_ | 'error';
     /** Matches input property names to schema keys case-insensitively; on a case-insensitive duplicate (e.g. both `name` and `Name` present), only the first-encountered key is used. @defaultValue false */
     caseInSensitive?: boolean;
-    /** Tracks input objects already being converted (per root validation call) and returns the same (in-progress) output object instead of recursing infinitely when a cycle is found. @defaultValue false */
+    /** Tracks input objects already being converted (per root validation call) and returns the same (in-progress) output object instead of recursing infinitely when a cycle is found. An object met again after it was converted gives the same output for the same rule; a different rule validates it itself. @defaultValue false */
     detectCircular?: boolean;
   }
 }

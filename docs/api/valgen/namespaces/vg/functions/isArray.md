@@ -23,6 +23,10 @@ An item failure is recorded with `index` set to the item's index and
 `location` set to `<parent location>[i]` (for example `tags[1]`), or to
 `<Array>[i]` when there is no parent location.
 
+An `onFail` is called for item failures too. It sees the message of the
+item's own rule; `Item at index [i] is not valid. ` is put before the
+message it returns.
+
 ## Type Parameters
 
 <table>

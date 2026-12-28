@@ -310,4 +310,18 @@ describe('toDateString', () => {
       '20201101102345.123',
     );
   });
+
+  it('should reject a date that is not in the calendar', () => {
+    const rule = vg.isDateString({ precisionMin: 'year' });
+    for (const s of ['2021-02-29', '2021-04-31', '2021-00-10', '2021-01-00']) {
+      expect(() => rule(s)).toThrow('is not a valid date string');
+      expect(() => rule(s + 'T10:00:00Z')).toThrow(
+        'is not a valid date string',
+      );
+    }
+    for (const s of ['2021-01-10T24:30:00', '2021-01-10T10:00:00+03:70'])
+      expect(() => rule(s)).toThrow('is not a valid date string');
+    for (const s of ['2020-02-29T10:00:00Z', '2021-01-10T24:00:00'])
+      expect(rule(s)).toStrictEqual(s);
+  });
 });

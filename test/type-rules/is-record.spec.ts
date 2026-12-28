@@ -43,4 +43,13 @@ describe('isRecord', () => {
       b: 'true',
     });
   });
+
+  it('should call onFail for a key failure, keeping the key prefix', () => {
+    const r = vg
+      .isRecord(vg.isEnum(['a']), vg.isAny())
+      .silent({ b: 1 } as any, { onFail: () => 'custom' });
+    expect(r.errors?.map(e => e.message)).toStrictEqual([
+      'b is not a valid key. custom',
+    ]);
+  });
 });

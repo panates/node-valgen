@@ -59,6 +59,9 @@ export function isEmail(options?: isEmail.Options) {
           }
         } else if (
           !options?.allowDisplayName &&
+          // Only an address with a `<` can have a display name; for any other
+          // one this check would repeat the first.
+          input.includes('<') &&
           !validatorJS.isEmail(input, {
             ...emailOptions,
             allow_display_name: false,

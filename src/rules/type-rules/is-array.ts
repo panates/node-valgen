@@ -1,11 +1,11 @@
 import type {
   Context,
-  ErrorIssue,
   Nullish,
   ValidationOptions,
   Validator,
 } from '../../core/index.js';
 import { validator } from '../../core/index.js';
+import { prefixOnFail } from '../../helpers/prefix-on-fail.js';
 
 /**
  * Validates that the value is an array, optionally validating (and
@@ -20,6 +20,10 @@ import { validator } from '../../core/index.js';
  * An item failure is recorded with `index` set to the item's index and
  * `location` set to `<parent location>[i]` (for example `tags[1]`), or to
  * `<Array>[i]` when there is no parent location.
+ *
+ * An `onFail` is called for item failures too. It sees the message of the
+ * item's own rule; `Item at index [i] is not valid. ` is put before the
+ * message it returns.
  * @validator isArray
  * @param itemValidator - Optional rule applied to each array element; when
  *   omitted, only array-ness is checked.
@@ -65,6 +69,8 @@ export function isArray<T, I>(
       let v: any;
       const l = output.length;
       const out: any[] = [];
+      const locationBase = context.location || '<Array>';
+      itemContext.scope = output;
       // Set directly on the (already reused) context instead of passed as
       // a fresh {onFail} options object on every call - `i` is read at call
       // time (synchronously, before it's incremented), so a single closure
@@ -72,14 +78,15 @@ export function isArray<T, I>(
       // `undefined` for options, which the validator wrapper needs in order
       // to skip a needless context.extend() when the item rule has no
       // options of its own.
-      itemContext.onFail = (issue: ErrorIssue) =>
-        `Item at index [${i}] is not valid. ` + issue.message;
+      itemContext.onFail = prefixOnFail(
+        context,
+        () => `Item at index [${i}] is not valid. `,
+      );
       for (i = 0; i < l; i++) {
         v = output[i];
-        itemContext.scope = output;
-        itemContext.location = context.location
-          ? context.location + `[${i}]`
-          : `<Array>[${i}]`;
+        // The two parts of `location`, which joins them when it is read.
+        itemContext.locationBase = locationBase;
+        itemContext.locationKey = i;
         itemContext.index = i;
         v = itemValidator(v, undefined, itemContext) as T;
         out.push(v);

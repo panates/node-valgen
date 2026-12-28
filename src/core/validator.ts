@@ -189,6 +189,13 @@ export function validator(arg0: any, arg1?: any, arg2?: any) {
   // from its own options object.
   const contextOptions = pickContextOptions(validatorOptions);
 
+  const createRootContext = (options?: ExecutionOptions) =>
+    new Context(
+      contextOptions && options
+        ? { ...contextOptions, ...options }
+        : contextOptions || options,
+    );
+
   const _rule = {
     [name](
       input: unknown,
@@ -212,13 +219,11 @@ export function validator(arg0: any, arg1?: any, arg2?: any) {
       } else if (options instanceof Context) {
         context = options.extend(contextOptions);
       } else {
-        context = new Context(
-          contextOptions && options
-            ? { ...contextOptions, ...options }
-            : contextOptions || options,
-        );
+        context = createRootContext(options);
       }
 
+      // Written out here and in `silent` rather than shared: one more function
+      // call per rule is measurable on every array item and object property.
       let value: any;
       try {
         value = fn(input, context, _rule as any);
@@ -243,6 +248,19 @@ export function validator(arg0: any, arg1?: any, arg2?: any) {
     context?: Context,
   ) => {
     try {
+      if (!context && !(options instanceof Context)) {
+        // A root call. Read the failures from the context: making an error
+        // only to catch it here took over 90% of the time of a failing call.
+        const root = createRootContext(options);
+        let value: any;
+        try {
+          value = fn(input, root, _rule as any);
+        } catch (e: any) {
+          if (e instanceof ValidationError) throw e;
+          root.fail(_rule, e, input);
+        }
+        return root.errors.length ? { errors: root.errors } : { value };
+      }
       const value = _rule(input, options, context);
       return { value };
     } catch (e) {

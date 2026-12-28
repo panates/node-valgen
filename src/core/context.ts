@@ -1,3 +1,4 @@
+import type { CircularMap } from '../helpers/circular-map.js';
 import { omitUndefined } from '../helpers/omit-undefined.js';
 import type { ErrorIssue, ExecutionOptions, OnFailFunction } from './types.js';
 import { ValidationError } from './validation-error.js';
@@ -23,6 +24,8 @@ const CONTEXT_FIELDS = new Set([
   'label',
   'circMap',
   'customKeys',
+  'locationBase',
+  'locationKey',
 ]);
 const OPTIONAL_VAR_PATTERN = /^([^|]+)(?:\|(.*))?$/;
 
@@ -49,8 +52,6 @@ export class Context implements ExecutionOptions {
   coerce?: boolean;
   /** An identifying name for the root value being validated (e.g. a schema's class name), set once and inherited by every nested context. */
   root?: string;
-  /** A dotted/bracketed path to the value currently being validated, e.g. `"user.address"` or `"items[0]"`. */
-  location?: string;
   /** The object a nested property/item belongs to - used by rules like `exists` to look up property descriptors. */
   scope?: object;
   /** A human-readable name for the object/schema the current value belongs to. */
@@ -61,8 +62,12 @@ export class Context implements ExecutionOptions {
   index?: number;
   /** A human-readable label for the current value, used to resolve `{{label}}` in message templates. */
   label?: string;
-  /** Objects already being converted in this run, kept by `isObject` when `detectCircular` is on. */
-  circMap?: Map<object, object>;
+  /**
+   * The objects converted in this run, kept by `isObject` when
+   * `detectCircular` is on.
+   * @internal
+   */
+  circMap?: CircularMap;
   /**
    * Names of the options that are not fields of `Context` (custom options
    * passed in `ExecutionOptions`), so {@link Context.extend} can copy them
@@ -70,6 +75,17 @@ export class Context implements ExecutionOptions {
    * @internal
    */
   customKeys?: string[];
+  /**
+   * The location, or its first part while `locationKey` is set.
+   * @internal
+   */
+  locationBase?: string;
+  /**
+   * The part of the location not joined to `locationBase` yet: an array
+   * index, or a property name.
+   * @internal
+   */
+  locationKey?: string | number;
 
   [key: string]: any;
 
@@ -83,6 +99,27 @@ export class Context implements ExecutionOptions {
   constructor(options?: ExecutionOptions, parent?: Context) {
     if (parent) copyFields(this, parent);
     else if (options) assignOptions(this, options, false);
+  }
+
+  /** A dotted/bracketed path to the value currently being validated, e.g. `"user.address"` or `"items[0]"`. */
+  get location(): string | undefined {
+    // Joined on the first read: isObject and isArray point the context at
+    // every property and item, but the path is mostly needed for a failure
+    // only. Building it each time took about half of isArray's run time.
+    const key = this.locationKey;
+    if (key !== undefined) {
+      this.locationBase =
+        typeof key === 'number'
+          ? `${this.locationBase}[${key}]`
+          : this.locationBase + key;
+      this.locationKey = undefined;
+    }
+    return this.locationBase;
+  }
+
+  set location(value: string | undefined) {
+    this.locationBase = value;
+    this.locationKey = undefined;
   }
 
   /**
@@ -109,18 +146,21 @@ export class Context implements ExecutionOptions {
     value: any,
     details?: Record<string, any>,
   ): void {
-    const issue = omitUndefined<ErrorIssue>({
+    // Only defined fields are set. Setting all of them and deleting the
+    // undefined ones is slow in V8.
+    const issue = {
       message: message instanceof Error ? message.message : String(message),
       rule: rule.id,
-      root: this.root,
-      location: this.location,
-      context: this.context,
-      property: this.property,
-      index: this.index,
-      label: this.label,
-      value,
-      ...details,
-    });
+    } as ErrorIssue;
+    const location = this.location;
+    if (this.root !== undefined) issue.root = this.root;
+    if (location !== undefined) issue.location = location;
+    if (this.context !== undefined) issue.context = this.context;
+    if (this.property !== undefined) issue.property = this.property;
+    if (this.index !== undefined) issue.index = this.index;
+    if (this.label !== undefined) issue.label = this.label;
+    if (value !== undefined) issue.value = value;
+    if (details) omitUndefined(Object.assign(issue, details));
     issue.value = value;
 
     if (this.onFail) {
@@ -236,7 +276,8 @@ function copyFields(c: Context, parent: Context): void {
   c.onFail = parent.onFail;
   c.coerce = parent.coerce;
   c.root = parent.root;
-  c.location = parent.location;
+  c.locationBase = parent.locationBase;
+  c.locationKey = parent.locationKey;
   c.scope = parent.scope;
   c.context = parent.context;
   c.property = parent.property;
