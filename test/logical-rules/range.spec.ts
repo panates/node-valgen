@@ -316,4 +316,32 @@ describe('lengthMax', () => {
       'The length of Value must be at most 3',
     );
   });
+
+  it('should check the length of every value that has one', () => {
+    const two = [
+      'ab',
+      [1, 2],
+      new Set([1, 2]),
+      new ArrayBuffer(2),
+      { length: 2 },
+    ];
+    for (const v of two) {
+      expect(vg.lengthMin(2)(v)).toBe(v);
+      expect(vg.lengthMax(2)(v)).toBe(v);
+      expect(() => vg.lengthMin(3)(v)).toThrow('Value length must be at least');
+      expect(() => vg.lengthMax(1)(v)).toThrow('must be at most 1');
+    }
+    for (const v of [5, null, {}, { length: 'x' }])
+      expect(() => vg.lengthMin(0)(v)).toThrow('Unable to get length');
+  });
+
+  it('should report the length as the failing value', () => {
+    expect(vg.lengthMin(3).silent('ab').errors).toStrictEqual([
+      {
+        message: 'Value length must be at least 3',
+        rule: 'isGte',
+        value: 2,
+      },
+    ]);
+  });
 });

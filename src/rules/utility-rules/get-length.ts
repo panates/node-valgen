@@ -1,4 +1,5 @@
 import { type Context, type Nullish, validator } from '../../core/index.js';
+import { lengthOf } from '../../helpers/length-of.js';
 
 /**
  * The input types {@link getLength} accepts: a string, an array, an
@@ -45,23 +46,8 @@ export function getLength() {
   return validator<number, ExtractLengthInput>(
     getLength.name,
     (input: any, context: Context, _this): Nullish<number> => {
-      if (typeof input === 'string') return input.length;
-      if (Array.isArray(input)) return input.length;
-      if (input instanceof ArrayBuffer) return input.byteLength;
-      if (
-        input &&
-        typeof input === 'object' &&
-        typeof input.length === 'number'
-      ) {
-        return input.length;
-      }
-      if (
-        input &&
-        typeof input === 'object' &&
-        typeof input.size === 'number'
-      ) {
-        return input.size;
-      }
+      const length = lengthOf(input);
+      if (length !== undefined) return length;
       context.fail(_this, `Unable to get length`, input);
     },
   );

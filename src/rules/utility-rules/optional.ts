@@ -6,6 +6,7 @@ import {
   type Validator,
   validator,
 } from '../../core/index.js';
+import { callNested, toNestedRule } from '../../helpers/nested-rule.js';
 
 /**
  * Wraps a rule so that `undefined` passes through untouched, and anything
@@ -44,11 +45,12 @@ export function optional<T, I>(
   nested: Validator<T, I>,
   options?: optional.Options,
 ) {
+  const nestedRule = toNestedRule(nested);
   const rule = validator<Maybe<T>, Maybe<I>>(
     optional.name,
     (input: Maybe<I>, context: Context): Maybe<T> => {
       if (input === undefined) return input as any;
-      return nested(input as I, undefined, context) as T;
+      return callNested(nestedRule, input, context);
     },
     options,
   );
