@@ -49,7 +49,8 @@ export function isBoolean(options?: isBoolean.Options) {
         if (typeof input === 'string') {
           if (TRUE_PATTERN.test(input)) return true;
           if (FALSE_PATTERN.test(input)) return false;
-          throw new TypeError(`Invalid boolean string`);
+          context.fail(_this, `Invalid boolean string`, input);
+          return;
         }
         if (input === 1 || input === 0) output = !!input;
       }

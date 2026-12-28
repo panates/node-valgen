@@ -324,4 +324,19 @@ describe('toDateString', () => {
     for (const s of ['2020-02-29T10:00:00Z', '2021-01-10T24:00:00'])
       expect(rule(s)).toStrictEqual(s);
   });
+
+  it('should reject a date alone or a compact date that is not real', () => {
+    const rule = vg.isDateString({ precisionMin: 'year' });
+    const bad = [
+      ...['2021-13-01', '2021-02-30', '20210001', '20211301', '20210100'],
+      ...['20210230', '20210110240100', '20210110106000', '20210110100060'],
+    ];
+    for (const s of bad)
+      expect(() => rule(s)).toThrow('is not a valid date string');
+    const good = [
+      ...['2021-01-28', '2021-01-31', '2020-02-29', '20210128', '20210131'],
+      ...['20210110235959', '2021011010', '202101', '20210110100000Z'],
+    ];
+    for (const s of good) expect(rule(s)).toStrictEqual(s);
+  });
 });

@@ -1,3 +1,10 @@
+import {
+  type Context,
+  kValidatorFn,
+  type Validator,
+  validator,
+} from '../../core/index.js';
+import { lengthOf } from '../../helpers/length-of.js';
 import { allOf } from '../utility-rules/all-of.js';
 import { getLength } from '../utility-rules/get-length.js';
 import { pipe } from '../utility-rules/pipe.js';
@@ -40,14 +47,17 @@ import { isLte } from './is-lte.js';
  * @validator lengthMin
  */
 export const lengthMin = (minValue: number) =>
-  allOf([
-    pipe([
-      getLength(),
-      isGte(minValue, {
-        onFail: () => `{{label}} length must be at least ${minValue}`,
-      }),
+  withFastPass(
+    length => length >= minValue,
+    allOf([
+      pipe([
+        getLength(),
+        isGte(minValue, {
+          onFail: () => `{{label}} length must be at least ${minValue}`,
+        }),
+      ]),
     ]),
-  ]);
+  );
 
 /**
  * Checks that the length of the value is at most `maxValue`.
@@ -81,11 +91,30 @@ export const lengthMin = (minValue: number) =>
  * @validator lengthMax
  */
 export const lengthMax = (maxValue: number) =>
-  allOf([
-    pipe([
-      getLength(),
-      isLte(maxValue, {
-        onFail: () => `The length of {{label}} must be at most ${maxValue}`,
-      }),
+  withFastPass(
+    length => length <= maxValue,
+    allOf([
+      pipe([
+        getLength(),
+        isLte(maxValue, {
+          onFail: () => `The length of {{label}} must be at most ${maxValue}`,
+        }),
+      ]),
     ]),
-  ]);
+  );
+
+/**
+ * Accepts an input of the right length at once, and runs `rule` for any other
+ * one, so that `rule` reports the failure. A valid input would go through four
+ * nested rules otherwise.
+ */
+function withFastPass(
+  isValidLength: (length: number) => boolean,
+  rule: Validator,
+): Validator {
+  return validator<any, any>(rule.id, (input: unknown, context: Context) => {
+    const length = lengthOf(input);
+    if (length !== undefined && isValidLength(length)) return input;
+    return rule[kValidatorFn](input, context, rule);
+  });
+}

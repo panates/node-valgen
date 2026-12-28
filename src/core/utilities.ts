@@ -1,4 +1,9 @@
 import type { Nullish } from 'ts-gems';
+import {
+  callNested,
+  type NestedRule,
+  toNestedRule,
+} from '../helpers/nested-rule.js';
 import type { Context } from './context.js';
 import { isValidator, type Validator, validator } from './validator.js';
 
@@ -30,11 +35,14 @@ import { isValidator, type Validator, validator } from './validator.js';
  * @validator forwardRef
  */
 export function forwardRef<T, I>(fn: (context: Context) => Validator<T, I>) {
+  // `fn` runs on every call and usually returns the same rule.
+  let last: NestedRule | undefined;
   return validator<T, I>(
     'forwardRef',
     (input: I, context: Context): Nullish<T> => {
       const nested = fn(context);
-      return nested(input, undefined, context);
+      if (!last || last.rule !== nested) last = toNestedRule(nested);
+      return callNested(last, input, context);
     },
   );
 }
@@ -87,15 +95,26 @@ export function iif<TOutput1, TOutput2, TDefault1, TDefault2>(
   else_?: TDefault2 | Validator<TOutput2, any>,
 );
 export function iif(check: Validator<any>, then_: any, else_?: any) {
+  const checkRule = isValidator(check) ? check : undefined;
+  const thenRule = isValidator(then_) ? toNestedRule(then_) : undefined;
+  const elseRule = isValidator(else_) ? toNestedRule(else_) : undefined;
   return validator<any, any>('iif', (input: unknown, context: Context): any => {
-    let c = else_;
-    try {
-      check(input);
-      c = then_;
-    } catch {
-      // ignored
+    let passed = false;
+    if (checkRule) {
+      // A check that does not hold is a normal case, not an error, and
+      // silent() does not make an error for it. Look for the key: `errors` is
+      // undefined when the check fails with something else than an issue.
+      passed = !('errors' in checkRule.silent(input));
+    } else {
+      try {
+        check(input);
+        passed = true;
+      } catch {
+        // ignored
+      }
     }
-    if (isValidator(c)) return c(input, undefined, context);
-    return c;
+    const rule = passed ? thenRule : elseRule;
+    if (rule) return callNested(rule, input, context);
+    return passed ? then_ : else_;
   });
 }

@@ -66,4 +66,23 @@ describe('isTuple', () => {
       expect(e.issues[0].label).toStrictEqual('Value at [0]');
     }
   });
+
+  it('should report the location and label of an item', () => {
+    const issue = (r: any) => {
+      const { location, label, index } = r.errors[0];
+      return { location, label, index };
+    };
+    const tuple = vg.isTuple([isNumber, isNumber]);
+    expect(issue(tuple.silent([1, 'x'] as any))).toStrictEqual({
+      location: '[1]',
+      label: 'Value at [1]',
+      index: 1,
+    });
+    const nested = vg.isObject({ a: tuple });
+    expect(issue(nested.silent({ a: ['x', 1] }))).toStrictEqual({
+      location: 'a[0]',
+      label: 'a[0]',
+      index: 0,
+    });
+  });
 });

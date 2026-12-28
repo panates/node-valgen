@@ -10,6 +10,9 @@ published to npm as the single package `valgen` and released with rman.
   shared functions.
 - `test/**/*.spec.ts`: mocha tests, run through `@swc-node/register`.
 - `benchmark/`: `pnpm run bench` measures the rules; `BENCHMARKS.md` holds the last results.
+- `scripts/mobile-phone-locales.mjs`: `pnpm run phone-locales` writes
+  `src/helpers/mobile-phone-locales.ts` from the patterns of `@browsery/validator`. Run it after an
+  update of that package. An outdated table makes `isMobilePhone` slower, never wrong.
 - `docs/guide.md`: the guide, written by hand. `docs/api/`: the API reference, generated from TSDoc
   by TypeDoc (`pnpm run docs`); never edit it by hand.
 

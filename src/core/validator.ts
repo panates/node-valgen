@@ -1,7 +1,7 @@
 import type { Nullish } from 'ts-gems';
 import { hasOptions } from '../helpers/has-options.js';
 import { camelCase } from '../helpers/string.utils.js';
-import { kOptions, kValidatorFn } from './constants.js';
+import { kContextOptions, kOptions, kValidatorFn } from './constants.js';
 import { Context } from './context.js';
 import type {
   ErrorIssue,
@@ -241,6 +241,8 @@ export function validator(arg0: any, arg1?: any, arg2?: any) {
   _rule.id = id;
   _rule[kValidatorFn] = fn;
   _rule[kOptions] = validatorOptions || {};
+  _rule[kContextOptions] =
+    contextOptions || (validatorOptions ? null : undefined);
 
   _rule.silent = (
     input: any,

@@ -5,6 +5,7 @@ import {
   type Validator,
   validator,
 } from '../../core/index.js';
+import { callNested, toNestedRule } from '../../helpers/nested-rule.js';
 
 /**
  * Wraps a rule so that `null`/`undefined` input fails (or falls back to a
@@ -47,6 +48,7 @@ export function required<T, I>(
   nested: Validator<T, I>,
   options?: RequiredValidatorOptions,
 ) {
+  const nestedRule = toNestedRule(nested);
   return validator<Nullish<T>, I>(
     required.name,
     (input: I, context: Context, _this): Nullish<T> => {
@@ -55,7 +57,7 @@ export function required<T, I>(
         context.fail(_this, `Value required`, input);
         return;
       }
-      return nested(input, undefined, context) as T;
+      return callNested(nestedRule, input, context);
     },
     options,
   );

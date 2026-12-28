@@ -20,3 +20,12 @@ export const kOptions = Symbol.for('kOptions');
  * @internal
  */
 export const kOptionalNested = Symbol.for('kOptionalNested');
+
+/**
+ * Symbol key used to store what a {@link Validator}'s own options give the
+ * context: an object, `null` when it was built with options but none of them
+ * reaches the context, or `undefined` when it was built without options. Not
+ * intended for direct use.
+ * @internal
+ */
+export const kContextOptions = Symbol.for('kContextOptions');

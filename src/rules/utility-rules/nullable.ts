@@ -5,6 +5,7 @@ import {
   type Validator,
   validator,
 } from '../../core/index.js';
+import { callNested, toNestedRule } from '../../helpers/nested-rule.js';
 
 /**
  * Wraps a rule so that `null` or `undefined` pass through untouched, and
@@ -42,11 +43,12 @@ export function nullable<T, I>(
   nested: Validator<T, I>,
   options?: nullable.Options,
 ) {
+  const nestedRule = toNestedRule(nested);
   return validator<Nullish<T>, Nullish<I>>(
     nullable.name,
     (input: Nullish<I>, context: Context): Maybe<T> => {
       if (input == null) return input as any;
-      return nested(input as I, undefined, context) as T;
+      return callNested(nestedRule, input, context);
     },
     options,
   );

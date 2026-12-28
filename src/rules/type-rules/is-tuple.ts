@@ -130,6 +130,7 @@ export function isTuple(items: Validator[], options?: ValidationOptions) {
         return;
       }
       const location = context.location || '';
+      const labelBase = context.label || context.property || 'Value at ';
       let itemRule: Validator<any>;
       let i: number;
       let v: any;
@@ -139,9 +140,10 @@ export function isTuple(items: Validator[], options?: ValidationOptions) {
         itemRule = items[i];
         itemContext.scope = output;
         itemContext.index = i;
-        itemContext.location = location + '[' + i + ']';
-        itemContext.label =
-          (context.label || context.property || 'Value at ') + `[${i}]`;
+        // The two parts of `location`, which joins them when it is read.
+        itemContext.locationBase = location;
+        itemContext.locationKey = i;
+        itemContext.label = labelBase + `[${i}]`;
         v = itemRule(output[i], undefined, itemContext);
         out.push(v);
       }

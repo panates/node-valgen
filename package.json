@@ -45,7 +45,8 @@
     "check": "rman check",
     "format": "rman format",
     "docs": "typedoc --treatValidationWarningsAsErrors",
-    "graph": "graphify update ."
+    "graph": "graphify update .",
+    "phone-locales": "node scripts/mobile-phone-locales.mjs && prettier --write src/helpers/mobile-phone-locales.ts"
   },
   "type": "module",
   "module": "./index.js",

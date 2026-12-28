@@ -1,243 +1,244 @@
 # Benchmarks
 
-Generated 2026-09-08T15:06:48.512Z - Node v24.15.0.
+Generated 2026-12-28T16:43:01.453Z - Node v24.15.0.
 
 | Name | Ops/sec | Mean time (µs) | Heap/op (KB) | RSS/op (KB) | Samples |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| allOf - 1 rule - valid (pass) | 26,584,121 (±0.80%) | 0.04 | 0.00 | 0.00 | 19,949,616 |
-| allOf - 2 rules - valid (pass) | 20,579,454 (±0.91%) | 0.05 | 0.00 | 0.00 | 15,446,202 |
-| allOf - 3 rules - valid (pass) | 17,440,701 (±0.64%) | 0.06 | 0.00 | 0.00 | 13,089,114 |
-| allOf - 3 rules - invalid, fails 1st rule (throws) | 228,153 (±0.62%) | 4.38 | 0.07 | 0.00 | 171,666 |
-| allOf - 3 rules - invalid, fails last rule (throws) | 242,494 (±2.85%) | 4.12 | 0.06 | 0.00 | 182,770 |
-| allOf - 3 rules - invalid, fails last rule (.silent()) | 225,892 (±1.24%) | 4.43 | 0.01 | 0.00 | 170,612 |
-| exists - key present with a value (pass) | 338,291 (±7.37%) | 2.96 | 1.58 | 0.00 | 254,919 |
-| exists - key present but undefined (pass) | 341,886 (±1.26%) | 2.92 | 1.51 | 0.00 | 258,264 |
-| exists - key missing entirely (throws) | 122,868 (±0.77%) | 8.14 | 3.51 | -0.01 | 92,880 |
-| fixed - any input (always passes) | 30,908,663 (±0.96%) | 0.03 | 0.00 | -0.01 | 23,219,847 |
-| getLength - string (pass) | 29,464,918 (±0.40%) | 0.03 | 0.00 | 0.00 | 22,122,716 |
-| getLength - array (pass) | 29,735,378 (±0.32%) | 0.03 | 0.00 | 0.00 | 22,338,033 |
-| getLength - Set (pass) | 25,782,481 (±1.12%) | 0.04 | 0.00 | 0.00 | 19,352,256 |
-| getLength - unsupported type (throws) | 298,532 (±1.76%) | 3.35 | 0.38 | 0.00 | 225,597 |
-| isAlpha - valid input (pass) | 15,488,782 (±0.93%) | 0.06 | 0.01 | 0.00 | 11,627,772 |
-| isAlpha - invalid input (throws) | 299,099 (±2.20%) | 3.34 | 0.31 | -0.04 | 226,200 |
-| isAlpha - invalid input (.silent()) | 278,790 (±1.32%) | 3.59 | 0.34 | 0.00 | 210,930 |
-| isAlphanumeric - valid input (pass) | 15,962,499 (±0.62%) | 0.06 | 0.01 | 0.00 | 11,978,109 |
-| isAlphanumeric - invalid input (throws) | 302,471 (±1.23%) | 3.31 | 0.38 | 0.00 | 228,099 |
-| isAlphanumeric - invalid input (.silent()) | 283,796 (±0.57%) | 3.52 | 0.37 | 0.00 | 214,347 |
-| isAny - any input (always passes) | 29,592,185 (±1.38%) | 0.03 | 0.00 | 0.00 | 22,224,210 |
-| isArray(20 items) - all valid (pass) | 213,445 (±1.59%) | 4.69 | 2.31 | 0.00 | 160,650 |
-| isArray(20 items) - one invalid item (throws) | 107,317 (±1.79%) | 9.32 | 2.25 | 0.00 | 80,826 |
-| isArray(20 items) - one invalid item (.silent()) | 98,731 (±1.53%) | 10.13 | 3.94 | -0.82 | 74,694 |
-| isAscii - valid input (pass) | 15,982,745 (±0.38%) | 0.06 | 0.00 | 0.00 | 12,007,800 |
-| isAscii - invalid input (throws) | 307,857 (±0.20%) | 3.25 | 0.38 | 0.00 | 231,770 |
-| isAscii - invalid input (.silent()) | 279,872 (±1.39%) | 3.57 | 0.32 | -0.12 | 210,635 |
-| isBase64 - valid input (pass) | 8,230,873 (±0.54%) | 0.12 | 0.01 | 0.00 | 6,181,104 |
-| isBase64 - invalid input (throws) | 294,737 (±1.53%) | 3.39 | 0.45 | 0.00 | 222,394 |
-| isBase64 - invalid input (.silent()) | 273,390 (±1.72%) | 3.66 | 0.42 | 0.00 | 206,290 |
-| isBigint - valid input (pass) | 29,081,172 (±0.59%) | 0.03 | 0.01 | 0.00 | 21,829,064 |
-| isBigint - invalid input (throws) | 293,004 (±2.24%) | 3.41 | 0.37 | 0.00 | 220,704 |
-| isBigint - invalid input (.silent()) | 281,834 (±1.10%) | 3.55 | 0.35 | -0.05 | 212,784 |
-| isBoolean - valid input (pass) | 29,074,488 (±0.39%) | 0.03 | 0.01 | 0.00 | 21,818,703 |
-| isBoolean - invalid input (throws) | 298,855 (±1.04%) | 3.35 | 0.39 | 0.00 | 225,639 |
-| isBoolean - invalid input (.silent()) | 283,521 (±1.25%) | 3.53 | 0.36 | 0.00 | 214,316 |
-| isBtcAddress - valid input (pass) | 8,170,505 (±1.86%) | 0.12 | 0.00 | 0.00 | 6,141,358 |
-| isBtcAddress - invalid input (throws) | 303,738 (±0.56%) | 3.29 | 0.37 | 0.00 | 229,146 |
-| isBtcAddress - invalid input (.silent()) | 284,685 (±0.43%) | 3.51 | 0.36 | 0.00 | 214,671 |
-| isCreditCard - valid input (pass) | 3,222,276 (±0.19%) | 0.31 | 0.00 | 0.00 | 2,419,612 |
-| isCreditCard - invalid input (throws) | 230,298 (±1.26%) | 4.34 | 0.21 | 0.00 | 174,124 |
-| isCreditCard - invalid input (.silent()) | 208,217 (±1.15%) | 4.80 | 0.15 | 0.00 | 156,735 |
-| isDate - valid input (pass) | 7,119,106 (±2.78%) | 0.14 | 0.02 | 0.00 | 5,348,942 |
-| isDate - invalid input (throws) | 228,324 (±5.34%) | 4.38 | 0.04 | 0.00 | 172,638 |
-| isDate - invalid input (.silent()) | 226,388 (±1.72%) | 4.42 | 0.17 | 0.00 | 170,560 |
-| isDateString - valid input (pass) | 735,202 (±1.56%) | 1.36 | 0.23 | 0.00 | 552,083 |
-| isDateString - invalid input (throws) | 205,167 (±1.24%) | 4.87 | 1.05 | 0.00 | 154,935 |
-| isDateString - invalid input (.silent()) | 195,174 (±2.27%) | 5.12 | 1.02 | 0.00 | 147,136 |
-| isDecimal - valid input (pass) | 2,898,093 (±0.39%) | 0.35 | 0.02 | 0.00 | 2,178,924 |
-| isDecimal - invalid input (throws) | 224,364 (±0.63%) | 4.46 | 0.02 | 0.00 | 169,383 |
-| isDecimal - invalid input (.silent()) | 210,062 (±2.45%) | 4.76 | 0.39 | 0.00 | 158,004 |
-| isDefined - valid input (pass) | 29,956,971 (±0.80%) | 0.03 | 0.00 | 0.00 | 22,502,137 |
-| isDefined - invalid input (throws) | 242,204 (±2.17%) | 4.13 | 0.28 | 0.00 | 183,148 |
-| isDefined - invalid input (.silent()) | 234,967 (±0.39%) | 4.26 | 0.26 | 0.00 | 176,688 |
-| isEAN - valid input (pass) | 4,815,643 (±1.20%) | 0.21 | 0.01 | 0.00 | 3,612,771 |
-| isEAN - invalid input (throws) | 237,202 (±0.92%) | 4.22 | 0.43 | 0.00 | 178,893 |
-| isEAN - invalid input (.silent()) | 223,896 (±0.54%) | 4.47 | 0.45 | 0.00 | 168,912 |
-| isETHAddress - valid input (pass) | 8,325,572 (±2.10%) | 0.12 | 0.01 | 0.00 | 6,250,077 |
-| isETHAddress - invalid input (throws) | 249,931 (±0.29%) | 4.00 | 0.14 | 0.00 | 189,000 |
-| isETHAddress - invalid input (.silent()) | 234,651 (±0.38%) | 4.26 | 0.12 | 0.00 | 177,045 |
-| isEmail - valid input (pass) | 543,652 (±1.19%) | 1.84 | 0.56 | 0.00 | 408,811 |
-| isEmail - invalid input (throws) | 217,705 (±0.12%) | 4.59 | 0.60 | 0.00 | 164,353 |
-| isEmail - invalid input (.silent()) | 200,447 (±1.47%) | 4.99 | 0.54 | 0.00 | 151,668 |
-| isEmpty - valid input (pass) | 30,012,984 (±0.34%) | 0.03 | 0.00 | 0.00 | 22,528,827 |
-| isEmpty - invalid input (throws) | 243,998 (±1.16%) | 4.10 | 0.14 | 0.00 | 184,398 |
-| isEmpty - invalid input (.silent()) | 234,299 (±1.07%) | 4.27 | 0.12 | 0.00 | 177,232 |
-| isEnum - valid input (pass) | 30,540,840 (±0.35%) | 0.03 | 0.01 | 0.00 | 22,929,522 |
-| isEnum - invalid input (throws) | 241,138 (±2.10%) | 4.15 | 0.40 | -0.01 | 182,073 |
-| isEnum - invalid input (.silent()) | 231,596 (±0.68%) | 4.32 | 0.49 | 0.00 | 174,720 |
-| isEqual - valid input (pass) | 30,133,796 (±0.97%) | 0.03 | 0.01 | 0.00 | 22,615,974 |
-| isEqual - invalid input (throws) | 248,505 (±1.31%) | 4.02 | 0.14 | 0.00 | 187,322 |
-| isEqual - invalid input (.silent()) | 235,367 (±0.16%) | 4.25 | 0.15 | 0.00 | 178,035 |
-| isFQDN - valid input (pass) | 3,414,110 (±1.66%) | 0.29 | 0.06 | 0.00 | 2,566,600 |
-| isFQDN - invalid input (throws) | 244,012 (±0.65%) | 4.10 | 0.18 | 0.00 | 184,380 |
-| isFQDN - invalid input (.silent()) | 223,148 (±1.50%) | 4.48 | 0.15 | 0.00 | 168,468 |
-| isGt - number, valid input (pass) | 30,161,949 (±0.81%) | 0.03 | 0.01 | 0.00 | 22,650,390 |
-| isGt - number, invalid input (throws) | 247,277 (±0.67%) | 4.04 | 0.23 | 0.00 | 186,714 |
-| isGt - number, invalid input (.silent()) | 233,498 (±0.46%) | 4.28 | 0.12 | 0.00 | 176,256 |
-| isGt - string, caseInsensitive - valid (pass) | 14,704,526 (±0.98%) | 0.07 | 0.02 | 0.00 | 11,045,952 |
-| isGte - number, valid input (pass) | 29,269,455 (±0.34%) | 0.03 | 0.00 | 0.00 | 21,967,175 |
-| isGte - number, invalid input (throws) | 245,590 (±1.39%) | 4.07 | 0.17 | 0.00 | 185,536 |
-| isGte - number, invalid input (.silent()) | 236,197 (±0.81%) | 4.23 | 0.13 | 0.00 | 178,296 |
-| isHash - valid input (pass) | 4,548,224 (±0.69%) | 0.22 | 0.06 | 0.00 | 3,426,172 |
-| isHash - invalid input (throws) | 234,801 (±1.82%) | 4.26 | 0.20 | 0.00 | 177,200 |
-| isHash - invalid input (.silent()) | 216,565 (±1.78%) | 4.62 | 0.24 | 0.00 | 163,072 |
-| isHex - valid input (pass) | 15,534,772 (±0.50%) | 0.06 | 0.01 | 0.00 | 11,667,084 |
-| isHex - invalid input (throws) | 247,117 (±1.18%) | 4.05 | 0.12 | 0.00 | 186,036 |
-| isHex - invalid input (.silent()) | 235,028 (±0.47%) | 4.25 | 0.08 | 0.00 | 178,020 |
-| isHexColor - valid input (pass) | 11,173,587 (±1.54%) | 0.09 | 0.02 | 0.00 | 8,389,165 |
-| isHexColor - invalid input (throws) | 243,730 (±1.59%) | 4.10 | 0.15 | 0.00 | 183,977 |
-| isHexColor - invalid input (.silent()) | 227,749 (±0.27%) | 4.39 | 0.13 | 0.00 | 172,056 |
-| isIBAN - valid input (pass) | 1,491,439 (±1.15%) | 0.67 | 0.18 | 0.00 | 1,121,580 |
-| isIBAN - invalid input (throws) | 210,547 (±0.19%) | 4.75 | 1.00 | 0.00 | 158,994 |
-| isIBAN - invalid input (.silent()) | 192,602 (±1.90%) | 5.19 | 0.93 | 0.00 | 145,436 |
-| isIP - valid input (pass) | 9,923,176 (±2.44%) | 0.10 | 0.03 | 0.00 | 7,453,769 |
-| isIP - invalid input (throws) | 222,990 (±5.27%) | 4.49 | 0.17 | 0.00 | 168,618 |
-| isIP - invalid input (.silent()) | 219,508 (±5.30%) | 4.56 | 0.15 | 0.00 | 165,600 |
-| isIPRange - valid input (pass) | 3,699,944 (±0.82%) | 0.27 | 0.08 | 0.00 | 2,779,224 |
-| isIPRange - invalid input (throws) | 231,979 (±2.16%) | 4.31 | 0.08 | 0.00 | 175,142 |
-| isIPRange - invalid input (.silent()) | 232,203 (±0.62%) | 4.31 | 0.15 | 0.00 | 175,086 |
-| isISSN - valid input (pass) | 5,124,833 (±0.38%) | 0.20 | 0.01 | 0.00 | 3,850,821 |
-| isISSN - invalid input (throws) | 236,303 (±0.41%) | 4.23 | 0.21 | 0.00 | 178,075 |
-| isISSN - invalid input (.silent()) | 221,824 (±0.94%) | 4.51 | 0.18 | 0.00 | 167,670 |
-| isInstanceOf - valid input (pass) | 27,891,248 (±1.76%) | 0.04 | 0.01 | 0.00 | 20,961,408 |
-| isInstanceOf - invalid input (throws) | 239,358 (±1.88%) | 4.18 | 0.23 | 0.00 | 180,621 |
-| isInstanceOf - invalid input (.silent()) | 232,000 (±1.08%) | 4.31 | 0.20 | 0.00 | 175,136 |
-| isInteger - valid input (pass) | 25,335,378 (±1.56%) | 0.04 | 0.01 | 0.00 | 19,039,520 |
-| isInteger - invalid input (throws) | 243,075 (±1.81%) | 4.11 | 0.13 | 0.00 | 182,962 |
-| isInteger - invalid input (.silent()) | 226,476 (±3.67%) | 4.42 | 1.64 | -0.01 | 170,996 |
-| isJWT - valid input (pass) | 3,073,704 (±1.15%) | 0.33 | 0.06 | 0.00 | 2,307,747 |
-| isJWT - invalid input (throws) | 233,563 (±3.53%) | 4.28 | 0.12 | 0.00 | 175,848 |
-| isJWT - invalid input (.silent()) | 226,231 (±1.39%) | 4.42 | 1.67 | 0.00 | 170,568 |
-| isLowercase - valid input (pass) | 19,734,087 (±0.67%) | 0.05 | 0.01 | 0.00 | 14,811,225 |
-| isLowercase - invalid input (throws) | 239,581 (±3.17%) | 4.17 | 0.13 | 0.00 | 180,561 |
-| isLowercase - invalid input (.silent()) | 219,061 (±2.89%) | 4.56 | 0.11 | 0.00 | 165,426 |
-| isLt - number, valid input (pass) | 26,997,170 (±6.98%) | 0.04 | 0.01 | 0.00 | 20,289,330 |
-| isLt - number, invalid input (throws) | 243,298 (±1.34%) | 4.11 | 0.17 | 0.00 | 183,610 |
-| isLt - number, invalid input (.silent()) | 217,931 (±5.40%) | 4.59 | 0.15 | 0.00 | 164,395 |
-| isLte - number, valid input (pass) | 27,864,175 (±8.42%) | 0.04 | 0.01 | 0.00 | 20,947,740 |
-| isLte - number, invalid input (throws) | 239,160 (±2.01%) | 4.18 | 0.14 | 0.00 | 180,264 |
-| isLte - number, invalid input (.silent()) | 171,443 (±25.04%) | 5.84 | 1.70 | -0.01 | 130,242 |
-| isMACAddress - valid input (pass) | 9,506,881 (±3.26%) | 0.11 | 0.01 | 0.00 | 7,136,588 |
-| isMACAddress - invalid input (throws) | 232,033 (±3.23%) | 4.31 | 1.63 | 0.00 | 174,960 |
-| isMACAddress - invalid input (.silent()) | 225,678 (±1.49%) | 4.43 | 0.13 | 0.00 | 170,505 |
-| isMobilePhone - valid input (pass) | 430,961 (±1.20%) | 2.32 | 0.24 | 0.00 | 323,910 |
-| isMobilePhone - invalid input (throws) | 95,943 (±0.79%) | 10.42 | 1.60 | 0.00 | 72,252 |
-| isMobilePhone - invalid input (.silent()) | 89,173 (±4.11%) | 11.21 | 1.71 | 0.00 | 67,301 |
-| isNotEmpty - valid input (pass) | 28,430,743 (±0.92%) | 0.04 | 0.01 | 0.00 | 21,344,235 |
-| isNotEmpty - invalid input (throws) | 247,079 (±0.38%) | 4.05 | 0.12 | 0.00 | 186,186 |
-| isNotEmpty - invalid input (.silent()) | 230,391 (±2.98%) | 4.34 | 0.07 | 0.00 | 173,600 |
-| isNotEqual - valid input (pass) | 29,440,908 (±0.60%) | 0.03 | 0.00 | 0.00 | 22,122,384 |
-| isNotEqual - invalid input (throws) | 242,028 (±2.41%) | 4.13 | 0.12 | 0.00 | 182,214 |
-| isNotEqual - invalid input (.silent()) | 227,999 (±1.35%) | 4.39 | 0.13 | 0.00 | 172,088 |
-| isNotNull - valid input (pass) | 28,813,742 (±3.08%) | 0.03 | 0.01 | 0.00 | 21,629,430 |
-| isNotNull - invalid input (throws) | 228,522 (±1.18%) | 4.38 | 0.30 | -0.17 | 171,884 |
-| isNotNull - invalid input (.silent()) | 218,879 (±1.95%) | 4.57 | 0.36 | 0.00 | 165,325 |
-| isNotNullish - valid input (pass) | 28,892,744 (±0.92%) | 0.03 | 0.01 | 0.00 | 21,690,840 |
-| isNotNullish - invalid input (throws) | 230,145 (±1.12%) | 4.35 | 0.45 | 0.00 | 173,405 |
-| isNotNullish - invalid input (.silent()) | 216,016 (±0.91%) | 4.63 | 0.47 | 0.00 | 163,200 |
-| isNull - valid input (pass) | 29,269,618 (±0.80%) | 0.03 | 0.01 | 0.00 | 21,979,800 |
-| isNull - invalid input (throws) | 241,581 (±1.05%) | 4.14 | 0.12 | 0.00 | 182,229 |
-| isNull - invalid input (.silent()) | 232,406 (±0.74%) | 4.30 | 0.13 | 0.00 | 174,715 |
-| isNullish - valid input (pass) | 28,904,834 (±1.97%) | 0.03 | 0.01 | 0.00 | 21,702,170 |
-| isNullish - invalid input (throws) | 231,650 (±1.05%) | 4.32 | 0.43 | 0.00 | 175,086 |
-| isNullish - invalid input (.silent()) | 217,363 (±1.74%) | 4.60 | 0.47 | 0.00 | 164,320 |
-| isNumber - valid input (pass) | 27,206,024 (±1.24%) | 0.04 | 0.01 | 0.00 | 20,429,240 |
-| isNumber - invalid input (throws) | 239,693 (±2.31%) | 4.17 | 0.10 | 0.00 | 180,918 |
-| isNumber - invalid input (.silent()) | 233,205 (±0.19%) | 4.29 | 0.10 | 0.00 | 176,580 |
-| isObject - flat schema (2 fields) - valid (pass) | 274,951 (±3.90%) | 3.64 | 1.84 | 0.00 | 207,450 |
-| isObject - flat schema (2 fields) - invalid (throws) | 111,674 (±1.07%) | 8.95 | 2.89 | -0.01 | 84,420 |
-| isObject - flat schema (2 fields) - invalid (.silent()) | 104,613 (±1.95%) | 9.56 | 2.91 | 0.00 | 79,056 |
-| isObject - wide schema (50 fields) - valid (pass) | 75,339 (±1.49%) | 13.27 | 4.13 | 0.01 | 56,826 |
-| isObject - detectCircular:true, non-circular - valid (pass) | 275,383 (±1.19%) | 3.63 | 1.61 | 0.00 | 207,317 |
-| isObject - additionalFields:"error", extra field present (throws) | 109,536 (±1.43%) | 9.13 | 2.93 | 0.01 | 82,555 |
-| isObject - caseInSensitive:true - valid (pass) | 274,673 (±1.40%) | 3.64 | 1.94 | 0.00 | 207,252 |
-| isObject - nested isObject (1 level) - valid (pass) | 146,643 (±3.84%) | 6.82 | 3.29 | 0.00 | 110,656 |
-| isObjectId - valid input (pass) | 11,901,988 (±0.33%) | 0.08 | 0.01 | 0.00 | 8,955,100 |
-| isObjectId - invalid input (throws) | 244,632 (±0.26%) | 4.09 | 0.12 | 0.00 | 184,675 |
-| isObjectId - invalid input (.silent()) | 228,694 (±1.55%) | 4.37 | 0.12 | 0.00 | 172,508 |
-| isPassportNumber - valid input (pass) | 8,350,208 (±0.99%) | 0.12 | 0.02 | 0.00 | 6,277,008 |
-| isPassportNumber - invalid input (throws) | 237,257 (±1.66%) | 4.21 | 0.18 | 0.00 | 178,893 |
-| isPassportNumber - invalid input (.silent()) | 229,322 (±0.52%) | 4.36 | 0.19 | 0.00 | 172,935 |
-| isPort - valid input (pass) | 9,706,002 (±0.97%) | 0.10 | 0.01 | 0.00 | 7,291,308 |
-| isPort - invalid input (throws) | 243,672 (±0.90%) | 4.10 | 0.11 | 0.00 | 184,414 |
-| isPort - invalid input (.silent()) | 225,801 (±1.54%) | 4.43 | 0.10 | 0.00 | 170,553 |
-| isRecord - valid input (pass) | 290,995 (±2.65%) | 3.44 | 1.50 | 0.01 | 220,056 |
-| isRecord - invalid input (throws) | 113,409 (±1.26%) | 8.82 | 2.47 | 0.02 | 85,806 |
-| isRecord - invalid input (.silent()) | 97,441 (±16.57%) | 10.26 | 2.50 | 0.00 | 73,780 |
-| isSWIFT - valid input (pass) | 8,734,561 (±1.41%) | 0.11 | 0.03 | 0.00 | 6,559,925 |
-| isSWIFT - invalid input (throws) | 238,177 (±1.42%) | 4.20 | 0.08 | 0.00 | 180,264 |
-| isSWIFT - invalid input (.silent()) | 224,602 (±0.72%) | 4.45 | 0.03 | 0.00 | 169,222 |
-| isString - valid input (pass) | 24,880,424 (±0.48%) | 0.04 | 0.00 | 0.00 | 18,696,600 |
-| isString - invalid input (throws) | 245,079 (±0.63%) | 4.08 | 0.13 | 0.00 | 185,437 |
-| isString - invalid input (.silent()) | 223,126 (±4.51%) | 4.48 | 1.64 | -0.18 | 168,270 |
-| isTime - valid input (pass) | 5,717,097 (±3.93%) | 0.17 | 0.02 | -0.01 | 4,295,828 |
-| isTime - invalid input (throws) | 220,491 (±6.72%) | 4.54 | 0.13 | -0.06 | 165,580 |
-| isTime - invalid input (.silent()) | 221,120 (±1.53%) | 4.52 | 1.84 | -0.08 | 167,056 |
-| isTuple - valid input (pass) | 247,878 (±4.10%) | 4.03 | 1.46 | 0.00 | 187,590 |
-| isTuple - invalid input (throws) | 106,039 (±1.71%) | 9.43 | 2.70 | 0.00 | 79,902 |
-| isTuple - invalid input (.silent()) | 97,892 (±1.75%) | 10.22 | 2.48 | -0.02 | 74,272 |
-| isURL - valid input (pass) | 737,680 (±12.21%) | 1.36 | 0.38 | 0.00 | 556,905 |
-| isURL - invalid input (throws) | 235,015 (±1.36%) | 4.26 | 0.08 | 0.00 | 177,316 |
-| isURL - invalid input (.silent()) | 225,630 (±0.17%) | 4.43 | 0.16 | 0.00 | 170,100 |
-| isUUID - valid input (pass) | 8,731,466 (±2.41%) | 0.11 | 0.01 | 0.00 | 6,560,898 |
-| isUUID - invalid input (throws) | 234,678 (±2.31%) | 4.26 | 1.56 | 0.00 | 178,504 |
-| isUUID - invalid input (.silent()) | 230,679 (±1.15%) | 4.34 | 0.10 | 0.00 | 173,740 |
-| isUndefined - valid input (pass) | 27,047,187 (±0.63%) | 0.04 | 0.01 | 0.00 | 20,299,240 |
-| isUndefined - invalid input (throws) | 244,213 (±1.33%) | 4.09 | 0.11 | 0.00 | 184,025 |
-| isUndefined - invalid input (.silent()) | 230,846 (±0.59%) | 4.33 | 0.07 | -0.08 | 173,885 |
-| isUppercase - valid input (pass) | 14,881,219 (±14.84%) | 0.07 | 0.00 | 0.00 | 11,178,984 |
-| isUppercase - invalid input (throws) | 189,410 (±17.49%) | 5.28 | 0.09 | 0.01 | 142,710 |
-| isUppercase - invalid input (.silent()) | 218,130 (±2.65%) | 4.58 | 0.05 | 0.01 | 164,400 |
-| isVATNumber - valid input (pass) | 11,651,514 (±1.01%) | 0.09 | 0.00 | 0.00 | 8,748,402 |
-| isVATNumber - invalid input (throws) | 235,645 (±0.40%) | 4.24 | 0.12 | 0.00 | 177,506 |
-| isVATNumber - invalid input (.silent()) | 229,401 (±0.91%) | 4.36 | 0.12 | 0.00 | 172,966 |
-| lengthMax - valid input (pass) | 512,481 (±6.37%) | 1.95 | 1.16 | 0.00 | 386,862 |
-| lengthMax - invalid input (throws) | 106,348 (±1.57%) | 9.40 | 2.29 | 0.00 | 80,340 |
-| lengthMax - invalid input (.silent()) | 104,776 (±1.45%) | 9.54 | 2.37 | 0.00 | 78,905 |
-| lengthMin - valid input (pass) | 517,074 (±10.92%) | 1.93 | 1.03 | 0.00 | 389,980 |
-| lengthMin - invalid input (throws) | 110,649 (±1.63%) | 9.04 | 2.06 | 0.00 | 84,042 |
-| lengthMin - invalid input (.silent()) | 108,607 (±0.60%) | 9.21 | 2.04 | 0.00 | 82,064 |
-| matches - valid input (pass) | 19,475,336 (±0.81%) | 0.05 | 0.01 | 0.00 | 14,623,533 |
-| matches - invalid input (throws) | 238,451 (±1.08%) | 4.19 | 0.66 | 0.00 | 179,335 |
-| matches - invalid input (.silent()) | 219,991 (±1.94%) | 4.55 | 0.59 | 0.00 | 165,624 |
-| nullable - null input (pass, short-circuits before nested rule) | 28,187,736 (±0.31%) | 0.04 | 0.00 | 0.00 | 21,185,400 |
-| nullable - defined valid input (pass, delegates to nested rule) | 18,720,053 (±0.67%) | 0.05 | 0.01 | 0.00 | 14,062,281 |
-| nullable - defined invalid input (throws from nested rule) | 195,680 (±0.80%) | 5.11 | 1.69 | 0.00 | 147,653 |
-| oneOf - simple union, matches 1st rule (pass) | 3,402,462 (±0.83%) | 0.29 | 0.08 | 0.00 | 2,562,672 |
-| oneOf - simple union, matches 2nd (last) rule (pass) | 3,134,628 (±0.79%) | 0.32 | 0.10 | 0.00 | 2,359,294 |
-| oneOf - simple union, no rule matches (throws) | 224,124 (±0.92%) | 4.46 | 0.93 | 0.00 | 169,302 |
-| oneOf - simple union, no rule matches (.silent()) | 212,446 (±0.35%) | 4.71 | 0.91 | 0.00 | 160,552 |
-| oneOf - discriminated, matches 1st branch (pass) | 200,623 (±0.47%) | 4.98 | 1.83 | 0.00 | 151,424 |
-| oneOf - discriminated, matches 2nd (last) branch (pass) | 198,218 (±1.60%) | 5.04 | 1.80 | 0.04 | 149,380 |
-| oneOf - discriminated, no branch matches (throws) | 190,875 (±8.17%) | 5.24 | 1.07 | 0.00 | 143,577 |
-| optional - undefined input (pass, short-circuits before nested rule) | 28,723,479 (±0.81%) | 0.03 | 0.01 | 0.00 | 21,557,550 |
-| optional - defined valid input (pass, delegates to nested rule) | 18,834,999 (±0.55%) | 0.05 | 0.01 | 0.00 | 14,142,600 |
-| optional - defined invalid input (throws from nested rule) | 194,989 (±0.53%) | 5.13 | 1.69 | 0.00 | 147,060 |
-| pipe - 1 step - valid (pass) | 15,978,762 (±1.92%) | 0.06 | 0.00 | 0.00 | 12,004,295 |
-| pipe - 2 steps - valid (pass) | 12,661,293 (±0.65%) | 0.08 | 0.02 | 0.00 | 9,524,628 |
-| pipe - 3 steps - valid (pass) | 9,790,264 (±1.56%) | 0.10 | 0.00 | 0.00 | 7,361,152 |
-| pipe - 2 steps - invalid, fails on step 2 (throws) | 195,184 (±0.75%) | 5.12 | 1.77 | 0.00 | 147,050 |
-| pipe - 2 steps - invalid, fails on step 2 (.silent()) | 184,899 (±1.37%) | 5.41 | 1.85 | -0.15 | 139,601 |
-| pipe - returnIndex option - valid (pass) | 9,069,059 (±0.45%) | 0.11 | 0.04 | 0.00 | 6,816,876 |
-| range - number, valid input (pass) | 27,349,787 (±0.95%) | 0.04 | 0.00 | 0.00 | 20,554,290 |
-| range - number, invalid input (throws) | 249,050 (±0.48%) | 4.02 | 0.15 | 0.00 | 187,850 |
-| range - number, invalid input (.silent()) | 229,007 (±1.39%) | 4.37 | 0.09 | 0.00 | 173,007 |
-| required - defined valid input (pass, delegates to nested rule) | 18,517,480 (±0.39%) | 0.05 | 0.00 | 0.00 | 13,901,216 |
-| required - undefined input (throws immediately) | 220,086 (±9.23%) | 4.54 | 0.22 | 0.00 | 165,880 |
-| required - undefined input with a default (pass) | 11,675,180 (±2.40%) | 0.09 | 0.00 | 0.00 | 8,768,588 |
-| stringReplace - string input (pass) | 9,865,323 (±0.93%) | 0.10 | 0.03 | 0.00 | 7,426,180 |
-| stringReplace - null input (pass through unchanged) | 27,797,557 (±2.69%) | 0.04 | 0.00 | 0.00 | 20,882,092 |
-| stringSplit - string input (pass) | 15,311,100 (±3.18%) | 0.07 | 0.01 | 0.00 | 11,524,275 |
-| stringSplit - null input (pass through unchanged) | 28,408,175 (±0.31%) | 0.04 | 0.01 | 0.00 | 21,342,747 |
-| trim - string input (pass) | 20,310,555 (±2.57%) | 0.05 | 0.01 | 0.00 | 15,265,114 |
-| trim - null input (pass through unchanged) | 27,773,254 (±1.87%) | 0.04 | 0.00 | 0.00 | 20,861,750 |
-| trimEnd - string input (pass) | 21,137,880 (±1.16%) | 0.05 | 0.01 | 0.00 | 15,889,468 |
-| trimStart - string input (pass) | 21,090,558 (±0.81%) | 0.05 | 0.01 | 0.00 | 15,864,030 |
+| allOf - 1 rule - valid (pass) | 37,245,691 (±0.31%) | 0.03 | 0.00 | 0.00 | 27,944,583 |
+| allOf - 2 rules - valid (pass) | 31,344,047 (±1.65%) | 0.03 | 0.00 | 0.00 | 23,532,840 |
+| allOf - 3 rules - valid (pass) | 27,230,705 (±0.25%) | 0.04 | 0.00 | 0.00 | 20,442,542 |
+| allOf - 3 rules - invalid, fails 1st rule (throws) | 578,630 (±0.59%) | 1.73 | 0.01 | 0.00 | 437,034 |
+| allOf - 3 rules - invalid, fails last rule (throws) | 608,879 (±2.76%) | 1.64 | 0.02 | 0.00 | 460,226 |
+| allOf - 3 rules - invalid, fails last rule (.silent()) | 12,328,158 (±0.43%) | 0.08 | 0.00 | 0.00 | 9,257,256 |
+| exists - key present with a value (pass) | 20,580,194 (±1.51%) | 0.05 | 0.00 | 0.00 | 15,445,860 |
+| exists - key present but undefined (pass) | 17,681,494 (±0.04%) | 0.06 | 0.00 | 0.00 | 13,269,820 |
+| exists - key missing entirely (throws) | 526,804 (±0.65%) | 1.90 | 0.03 | 0.00 | 396,579 |
+| fixed - any input (always passes) | 113,040,397 (±0.60%) | 0.01 | 0.00 | 0.00 | 84,830,321 |
+| getLength - string (pass) | 73,088,421 (±0.53%) | 0.01 | 0.00 | 0.00 | 54,864,780 |
+| getLength - array (pass) | 98,264,433 (±0.51%) | 0.01 | 0.00 | 0.00 | 73,733,002 |
+| getLength - Set (pass) | 79,872,234 (±0.45%) | 0.01 | 0.00 | 0.00 | 59,938,035 |
+| getLength - unsupported type (throws) | 626,196 (±0.34%) | 1.60 | 0.01 | 0.00 | 471,972 |
+| isAlpha - valid input (pass) | 40,589,188 (±0.31%) | 0.02 | 0.00 | 0.00 | 30,459,150 |
+| isAlpha - invalid input (throws) | 606,232 (±0.25%) | 1.65 | 0.00 | 0.00 | 456,630 |
+| isAlpha - invalid input (.silent()) | 14,522,176 (±0.59%) | 0.07 | 0.00 | 0.00 | 10,918,560 |
+| isAlphanumeric - valid input (pass) | 40,334,427 (±0.17%) | 0.02 | 0.00 | 0.00 | 30,270,266 |
+| isAlphanumeric - invalid input (throws) | 606,178 (±1.71%) | 1.65 | 0.04 | 0.00 | 456,454 |
+| isAlphanumeric - invalid input (.silent()) | 14,466,644 (±0.07%) | 0.07 | 0.00 | 0.00 | 10,859,941 |
+| isAny - any input (always passes) | 107,739,613 (±0.17%) | 0.01 | 0.00 | 0.00 | 80,875,751 |
+| isArray(20 items) - all valid (pass) | 5,658,378 (±0.44%) | 0.18 | 0.01 | 0.00 | 4,249,440 |
+| isArray(20 items) - one invalid item (throws) | 511,647 (±0.20%) | 1.95 | 0.01 | 0.00 | 386,070 |
+| isArray(20 items) - one invalid item (.silent()) | 3,230,572 (±0.23%) | 0.31 | 0.00 | 0.00 | 2,437,224 |
+| isAscii - valid input (pass) | 42,866,386 (±0.30%) | 0.02 | 0.00 | 0.00 | 32,164,436 |
+| isAscii - invalid input (throws) | 604,831 (±1.80%) | 1.65 | 0.03 | 0.00 | 454,660 |
+| isAscii - invalid input (.silent()) | 15,191,415 (±0.90%) | 0.07 | 0.00 | 0.00 | 11,412,091 |
+| isBase64 - valid input (pass) | 18,159,789 (±0.15%) | 0.06 | 0.00 | 0.00 | 13,637,364 |
+| isBase64 - invalid input (throws) | 593,626 (±1.36%) | 1.68 | 0.04 | 0.00 | 448,364 |
+| isBase64 - invalid input (.silent()) | 10,063,112 (±0.47%) | 0.10 | 0.00 | -0.01 | 7,568,400 |
+| isBigint - valid input (pass) | 98,941,562 (±0.08%) | 0.01 | 0.00 | 0.00 | 74,244,800 |
+| isBigint - invalid input (throws) | 611,537 (±0.13%) | 1.64 | 0.02 | 0.00 | 461,664 |
+| isBigint - invalid input (.silent()) | 17,483,915 (±0.33%) | 0.06 | 0.00 | 0.00 | 13,147,875 |
+| isBoolean - valid input (pass) | 99,598,365 (±0.34%) | 0.01 | 0.00 | 0.00 | 74,719,440 |
+| isBoolean - invalid input (throws) | 611,424 (±0.44%) | 1.64 | 0.02 | 0.00 | 460,650 |
+| isBoolean - invalid input (.silent()) | 16,827,952 (±1.44%) | 0.06 | 0.00 | 0.00 | 12,648,582 |
+| isBtcAddress - valid input (pass) | 17,676,850 (±1.09%) | 0.06 | 0.00 | 0.00 | 13,273,875 |
+| isBtcAddress - invalid input (throws) | 606,397 (±0.35%) | 1.65 | 0.01 | 0.00 | 457,821 |
+| isBtcAddress - invalid input (.silent()) | 13,639,546 (±0.33%) | 0.07 | 0.00 | 0.00 | 10,250,780 |
+| isCreditCard - valid input (pass) | 5,884,647 (±0.84%) | 0.17 | 0.01 | 0.00 | 4,417,495 |
+| isCreditCard - invalid input (throws) | 425,821 (±0.26%) | 2.35 | 0.08 | 0.00 | 321,058 |
+| isCreditCard - invalid input (.silent()) | 4,603,510 (±0.23%) | 0.22 | 0.00 | 0.00 | 3,465,108 |
+| isDate - valid input (pass) | 16,751,531 (±0.72%) | 0.06 | 0.00 | 0.00 | 12,578,700 |
+| isDate - invalid input (throws) | 449,914 (±0.37%) | 2.22 | 0.07 | 0.00 | 339,864 |
+| isDate - invalid input (.silent()) | 11,885,185 (±1.53%) | 0.08 | 0.00 | 0.00 | 8,936,281 |
+| isDateString - valid input (pass) | 8,386,694 (±0.40%) | 0.12 | 0.00 | 0.00 | 6,295,538 |
+| isDateString - invalid input (throws) | 446,311 (±0.15%) | 2.24 | 0.02 | 0.00 | 336,300 |
+| isDateString - invalid input (.silent()) | 10,319,881 (±0.75%) | 0.10 | 0.00 | 0.00 | 7,754,748 |
+| isDecimal - valid input (pass) | 5,278,323 (±0.15%) | 0.19 | 0.01 | 0.00 | 3,963,424 |
+| isDecimal - invalid input (throws) | 420,598 (±0.24%) | 2.38 | 0.06 | 0.00 | 317,560 |
+| isDecimal - invalid input (.silent()) | 4,206,382 (±0.19%) | 0.24 | 0.01 | 0.00 | 3,172,380 |
+| isDefined - valid input (pass) | 105,167,055 (±0.18%) | 0.01 | 0.00 | 0.00 | 78,911,110 |
+| isDefined - invalid input (throws) | 459,980 (±0.19%) | 2.17 | 0.06 | 0.00 | 346,458 |
+| isDefined - invalid input (.silent()) | 17,593,036 (±0.22%) | 0.06 | 0.00 | 0.00 | 13,234,001 |
+| isEAN - valid input (pass) | 9,179,886 (±1.36%) | 0.11 | 0.00 | 0.00 | 6,892,565 |
+| isEAN - invalid input (throws) | 436,427 (±0.21%) | 2.29 | 0.01 | 0.00 | 329,000 |
+| isEAN - invalid input (.silent()) | 6,226,133 (±0.43%) | 0.16 | 0.01 | 0.00 | 4,687,727 |
+| isETHAddress - valid input (pass) | 16,090,133 (±3.78%) | 0.06 | 0.00 | 0.00 | 12,084,012 |
+| isETHAddress - invalid input (throws) | 450,137 (±0.25%) | 2.22 | 0.07 | 0.00 | 339,379 |
+| isETHAddress - invalid input (.silent()) | 14,438,362 (±0.11%) | 0.07 | 0.00 | 0.00 | 10,868,325 |
+| isEmail - valid input (pass) | 1,752,426 (±0.59%) | 0.57 | 0.00 | 0.00 | 1,317,783 |
+| isEmail - invalid input (throws) | 389,961 (±0.27%) | 2.56 | 0.02 | 0.00 | 294,264 |
+| isEmail - invalid input (.silent()) | 2,573,626 (±0.29%) | 0.39 | 0.01 | 0.00 | 1,941,866 |
+| isEmpty - valid input (pass) | 101,097,911 (±0.18%) | 0.01 | 0.00 | 0.00 | 75,872,740 |
+| isEmpty - invalid input (throws) | 460,915 (±0.30%) | 2.17 | 0.06 | 0.00 | 347,598 |
+| isEmpty - invalid input (.silent()) | 17,463,593 (±0.52%) | 0.06 | 0.00 | 0.00 | 13,127,400 |
+| isEnum - valid input (pass) | 83,651,609 (±0.99%) | 0.01 | 0.00 | 0.00 | 62,779,152 |
+| isEnum - invalid input (throws) | 430,786 (±0.21%) | 2.32 | 0.02 | 0.00 | 325,240 |
+| isEnum - invalid input (.silent()) | 5,566,504 (±0.20%) | 0.18 | 0.01 | 0.00 | 4,193,060 |
+| isEqual - valid input (pass) | 98,262,422 (±0.73%) | 0.01 | 0.00 | 0.00 | 73,752,075 |
+| isEqual - invalid input (throws) | 456,287 (±0.19%) | 2.19 | 0.07 | 0.00 | 343,359 |
+| isEqual - invalid input (.silent()) | 15,401,855 (±0.17%) | 0.06 | 0.00 | 0.00 | 11,573,108 |
+| isFQDN - valid input (pass) | 6,326,985 (±0.26%) | 0.16 | 0.01 | 0.00 | 4,752,300 |
+| isFQDN - invalid input (throws) | 438,932 (±1.30%) | 2.28 | 0.10 | 0.00 | 331,056 |
+| isFQDN - invalid input (.silent()) | 8,437,746 (±0.43%) | 0.12 | 0.00 | 0.00 | 6,354,657 |
+| isGt - number, valid input (pass) | 102,653,852 (±0.16%) | 0.01 | 0.00 | 0.00 | 77,032,780 |
+| isGt - number, invalid input (throws) | 451,263 (±1.40%) | 2.22 | 0.03 | 0.00 | 339,915 |
+| isGt - number, invalid input (.silent()) | 12,790,879 (±0.60%) | 0.08 | 0.00 | 0.00 | 9,629,250 |
+| isGt - string, caseInsensitive - valid (pass) | 62,718,414 (±0.25%) | 0.02 | 0.00 | 0.00 | 47,064,775 |
+| isGte - number, valid input (pass) | 103,549,109 (±0.18%) | 0.01 | 0.00 | 0.00 | 77,703,300 |
+| isGte - number, invalid input (throws) | 453,677 (±0.14%) | 2.20 | 0.07 | 0.00 | 342,705 |
+| isGte - number, invalid input (.silent()) | 15,462,924 (±0.29%) | 0.06 | 0.00 | 0.00 | 11,623,869 |
+| isHash - valid input (pass) | 8,326,532 (±0.39%) | 0.12 | 0.00 | 0.00 | 6,258,966 |
+| isHash - invalid input (throws) | 433,839 (±0.84%) | 2.31 | 0.09 | 0.00 | 327,789 |
+| isHash - invalid input (.silent()) | 6,604,867 (±0.14%) | 0.15 | 0.00 | 0.00 | 4,980,940 |
+| isHex - valid input (pass) | 38,909,451 (±0.27%) | 0.03 | 0.00 | 0.00 | 29,202,852 |
+| isHex - invalid input (throws) | 451,922 (±0.33%) | 2.21 | 0.04 | 0.00 | 340,816 |
+| isHex - invalid input (.silent()) | 12,597,333 (±0.25%) | 0.08 | 0.00 | 0.00 | 9,473,164 |
+| isHexColor - valid input (pass) | 25,193,794 (±0.14%) | 0.04 | 0.00 | 0.00 | 18,909,552 |
+| isHexColor - invalid input (throws) | 445,817 (±0.22%) | 2.24 | 0.09 | 0.00 | 335,147 |
+| isHexColor - invalid input (.silent()) | 10,120,727 (±0.41%) | 0.10 | 0.00 | 0.00 | 7,613,342 |
+| isIBAN - valid input (pass) | 2,577,371 (±0.15%) | 0.39 | 0.01 | 0.00 | 1,937,640 |
+| isIBAN - invalid input (throws) | 377,213 (±1.09%) | 2.65 | 0.03 | 0.00 | 284,437 |
+| isIBAN - invalid input (.silent()) | 2,174,696 (±0.08%) | 0.46 | 0.01 | 0.00 | 1,636,254 |
+| isIP - valid input (pass) | 22,766,681 (±0.14%) | 0.04 | 0.00 | 0.00 | 17,088,244 |
+| isIP - invalid input (throws) | 433,372 (±0.96%) | 2.31 | 0.03 | 0.00 | 327,168 |
+| isIP - invalid input (.silent()) | 7,766,468 (±0.44%) | 0.13 | 0.00 | 0.00 | 5,840,332 |
+| isIPRange - valid input (pass) | 7,430,533 (±0.60%) | 0.13 | 0.00 | 0.00 | 5,580,414 |
+| isIPRange - invalid input (throws) | 446,628 (±0.37%) | 2.24 | 0.10 | 0.00 | 335,675 |
+| isIPRange - invalid input (.silent()) | 10,616,162 (±0.38%) | 0.09 | 0.00 | 0.00 | 7,981,942 |
+| isISSN - valid input (pass) | 9,884,027 (±0.14%) | 0.10 | 0.00 | 0.00 | 7,419,364 |
+| isISSN - invalid input (throws) | 428,833 (±0.16%) | 2.33 | 0.02 | 0.00 | 322,465 |
+| isISSN - invalid input (.silent()) | 5,972,562 (±0.67%) | 0.17 | 0.00 | 0.00 | 4,499,850 |
+| isInstanceOf - valid input (pass) | 93,591,624 (±0.81%) | 0.01 | 0.00 | 0.00 | 70,249,923 |
+| isInstanceOf - invalid input (throws) | 447,487 (±0.37%) | 2.23 | 0.05 | 0.00 | 337,824 |
+| isInstanceOf - invalid input (.silent()) | 10,584,092 (±0.35%) | 0.09 | 0.00 | 0.00 | 7,955,532 |
+| isInteger - valid input (pass) | 98,444,023 (±0.06%) | 0.01 | 0.00 | 0.00 | 73,875,540 |
+| isInteger - invalid input (throws) | 454,067 (±0.21%) | 2.20 | 0.06 | 0.00 | 342,576 |
+| isInteger - invalid input (.silent()) | 14,145,089 (±0.44%) | 0.07 | 0.00 | 0.01 | 10,628,094 |
+| isJWT - valid input (pass) | 6,039,991 (±0.23%) | 0.17 | 0.01 | 0.00 | 4,538,716 |
+| isJWT - invalid input (throws) | 438,393 (±0.30%) | 2.28 | 0.17 | 0.00 | 330,537 |
+| isJWT - invalid input (.silent()) | 11,273,089 (±0.29%) | 0.09 | 0.01 | 0.00 | 8,476,612 |
+| isLowercase - valid input (pass) | 53,486,626 (±0.16%) | 0.02 | 0.00 | 0.00 | 40,130,666 |
+| isLowercase - invalid input (throws) | 449,674 (±0.29%) | 2.22 | 0.16 | 0.00 | 338,424 |
+| isLowercase - invalid input (.silent()) | 13,471,546 (±1.04%) | 0.07 | 0.00 | 0.00 | 10,136,460 |
+| isLt - number, valid input (pass) | 103,042,232 (±0.45%) | 0.01 | 0.00 | 0.00 | 77,338,368 |
+| isLt - number, invalid input (throws) | 448,429 (±0.35%) | 2.23 | 0.02 | 0.00 | 338,256 |
+| isLt - number, invalid input (.silent()) | 12,017,013 (±0.48%) | 0.08 | 0.00 | 0.00 | 9,055,844 |
+| isLte - number, valid input (pass) | 106,446,666 (±0.59%) | 0.01 | 0.00 | 0.00 | 79,885,792 |
+| isLte - number, invalid input (throws) | 452,965 (±0.20%) | 2.21 | 0.16 | 0.00 | 341,292 |
+| isLte - number, invalid input (.silent()) | 15,430,871 (±0.13%) | 0.06 | 0.00 | 0.00 | 11,598,822 |
+| isMACAddress - valid input (pass) | 20,923,526 (±0.98%) | 0.05 | 0.00 | 0.00 | 15,704,544 |
+| isMACAddress - invalid input (throws) | 437,839 (±0.59%) | 2.28 | 0.18 | 0.00 | 330,336 |
+| isMACAddress - invalid input (.silent()) | 7,752,676 (±0.23%) | 0.13 | 0.01 | 0.00 | 5,836,975 |
+| isMobilePhone - valid input (pass) | 767,368 (±0.83%) | 1.30 | 0.11 | 0.00 | 576,639 |
+| isMobilePhone - invalid input (throws) | 166,790 (±0.71%) | 6.00 | 0.47 | 0.00 | 125,644 |
+| isMobilePhone - invalid input (.silent()) | 309,285 (±0.19%) | 3.23 | 0.01 | 0.00 | 233,740 |
+| isNotEmpty - valid input (pass) | 101,171,954 (±0.06%) | 0.01 | 0.00 | 0.00 | 75,935,868 |
+| isNotEmpty - invalid input (throws) | 453,998 (±0.08%) | 2.20 | 0.15 | 0.00 | 342,630 |
+| isNotEmpty - invalid input (.silent()) | 15,137,246 (±1.34%) | 0.07 | 0.00 | 0.00 | 11,381,320 |
+| isNotEqual - valid input (pass) | 103,479,772 (±0.40%) | 0.01 | 0.00 | 0.00 | 77,641,570 |
+| isNotEqual - invalid input (throws) | 453,675 (±0.93%) | 2.20 | 0.17 | 0.00 | 342,244 |
+| isNotEqual - invalid input (.silent()) | 15,360,559 (±0.17%) | 0.07 | 0.00 | 0.00 | 11,542,000 |
+| isNotNull - valid input (pass) | 106,471,983 (±0.34%) | 0.01 | 0.00 | 0.00 | 79,913,418 |
+| isNotNull - invalid input (throws) | 421,753 (±0.61%) | 2.37 | 0.08 | 0.00 | 318,990 |
+| isNotNull - invalid input (.silent()) | 5,700,678 (±0.10%) | 0.18 | 0.01 | 0.00 | 4,283,445 |
+| isNotNullish - valid input (pass) | 105,830,644 (±0.11%) | 0.01 | 0.00 | 0.00 | 79,442,033 |
+| isNotNullish - invalid input (throws) | 425,615 (±0.28%) | 2.35 | 0.09 | 0.00 | 320,850 |
+| isNotNullish - invalid input (.silent()) | 5,680,909 (±0.19%) | 0.18 | 0.00 | 0.00 | 4,270,608 |
+| isNull - valid input (pass) | 104,907,616 (±0.32%) | 0.01 | 0.00 | 0.00 | 78,723,715 |
+| isNull - invalid input (throws) | 447,015 (±0.51%) | 2.24 | 0.12 | 0.00 | 337,174 |
+| isNull - invalid input (.silent()) | 15,194,671 (±0.61%) | 0.07 | 0.00 | 0.00 | 11,414,046 |
+| isNullish - valid input (pass) | 105,635,308 (±0.38%) | 0.01 | 0.00 | 0.00 | 79,294,428 |
+| isNullish - invalid input (throws) | 425,194 (±0.62%) | 2.35 | 0.10 | 0.00 | 319,615 |
+| isNullish - invalid input (.silent()) | 5,645,838 (±0.08%) | 0.18 | 0.00 | 0.00 | 4,257,482 |
+| isNumber - valid input (pass) | 96,755,629 (±0.12%) | 0.01 | 0.00 | 0.00 | 72,608,827 |
+| isNumber - invalid input (throws) | 451,020 (±0.10%) | 2.22 | 0.14 | 0.00 | 340,032 |
+| isNumber - invalid input (.silent()) | 14,476,330 (±0.70%) | 0.07 | 0.00 | 0.00 | 10,888,584 |
+| isObject - flat schema (2 fields) - valid (pass) | 11,470,699 (±0.20%) | 0.09 | 0.00 | 0.00 | 8,617,780 |
+| isObject - flat schema (2 fields) - invalid (throws) | 421,762 (±0.23%) | 2.37 | 0.09 | 0.00 | 318,525 |
+| isObject - flat schema (2 fields) - invalid (.silent()) | 6,271,806 (±0.32%) | 0.16 | 0.01 | 0.00 | 4,722,394 |
+| isObject - wide schema (50 fields) - valid (pass) | 469,866 (±0.63%) | 2.13 | 0.04 | 0.00 | 354,032 |
+| isObject - sparse input (3 of 100 optional fields) - valid (pass) | 8,376,492 (±0.48%) | 0.12 | 0.01 | 0.00 | 6,290,767 |
+| isObject - detectCircular:true, non-circular - valid (pass) | 8,448,519 (±0.51%) | 0.12 | 0.00 | 0.00 | 6,342,012 |
+| isObject - additionalFields:"error", extra field present (throws) | 423,376 (±0.18%) | 2.36 | 0.15 | 0.00 | 319,600 |
+| isObject - caseInSensitive:true - valid (pass) | 8,302,898 (±0.50%) | 0.12 | 0.01 | 0.00 | 6,241,752 |
+| isObject - nested isObject (1 level) - valid (pass) | 6,235,919 (±0.10%) | 0.16 | 0.01 | 0.00 | 4,685,148 |
+| isObjectId - valid input (pass) | 30,396,544 (±0.38%) | 0.03 | 0.00 | 0.00 | 22,816,924 |
+| isObjectId - invalid input (throws) | 412,265 (±6.46%) | 2.43 | 0.13 | 0.00 | 311,040 |
+| isObjectId - invalid input (.silent()) | 12,489,086 (±0.35%) | 0.08 | 0.00 | 0.00 | 9,399,047 |
+| isPassportNumber - valid input (pass) | 17,152,207 (±0.20%) | 0.06 | 0.00 | 0.00 | 12,877,965 |
+| isPassportNumber - invalid input (throws) | 441,588 (±1.42%) | 2.26 | 0.20 | 0.00 | 333,303 |
+| isPassportNumber - invalid input (.silent()) | 9,151,452 (±0.32%) | 0.11 | 0.00 | 0.00 | 6,881,838 |
+| isPort - valid input (pass) | 23,227,494 (±0.51%) | 0.04 | 0.00 | 0.00 | 17,430,933 |
+| isPort - invalid input (throws) | 441,934 (±0.13%) | 2.26 | 0.18 | 0.00 | 333,405 |
+| isPort - invalid input (.silent()) | 10,134,410 (±0.09%) | 0.10 | 0.00 | 0.00 | 7,631,568 |
+| isRecord - valid input (pass) | 8,427,905 (±0.24%) | 0.12 | 0.00 | 0.00 | 6,329,122 |
+| isRecord - invalid input (throws) | 417,565 (±0.17%) | 2.39 | 0.21 | 0.00 | 315,518 |
+| isRecord - invalid input (.silent()) | 5,219,004 (±0.23%) | 0.19 | 0.01 | 0.00 | 3,925,269 |
+| isSWIFT - valid input (pass) | 19,746,494 (±0.82%) | 0.05 | 0.00 | 0.00 | 14,831,028 |
+| isSWIFT - invalid input (throws) | 442,244 (±0.23%) | 2.26 | 0.16 | 0.00 | 334,170 |
+| isSWIFT - invalid input (.silent()) | 10,009,873 (±0.27%) | 0.10 | 0.01 | 0.00 | 7,529,125 |
+| isString - valid input (pass) | 98,347,563 (±0.34%) | 0.01 | 0.00 | 0.00 | 73,811,268 |
+| isString - invalid input (throws) | 448,404 (±0.25%) | 2.23 | 0.13 | 0.00 | 338,436 |
+| isString - invalid input (.silent()) | 14,257,281 (±0.41%) | 0.07 | 0.00 | 0.00 | 10,724,616 |
+| isTime - valid input (pass) | 11,721,730 (±0.28%) | 0.09 | 0.00 | 0.00 | 8,803,063 |
+| isTime - invalid input (throws) | 438,045 (±0.36%) | 2.28 | 0.10 | 0.00 | 329,850 |
+| isTime - invalid input (.silent()) | 8,816,016 (±0.49%) | 0.11 | 0.01 | 0.00 | 6,626,610 |
+| isTuple - valid input (pass) | 13,756,319 (±0.24%) | 0.07 | 0.00 | 0.00 | 10,326,910 |
+| isTuple - invalid input (throws) | 429,804 (±1.06%) | 2.33 | 0.04 | 0.00 | 324,156 |
+| isTuple - invalid input (.silent()) | 7,080,207 (±0.35%) | 0.14 | 0.01 | 0.00 | 5,329,272 |
+| isURL - valid input (pass) | 1,377,100 (±0.49%) | 0.73 | 0.03 | 0.00 | 1,035,693 |
+| isURL - invalid input (throws) | 447,390 (±0.22%) | 2.24 | 0.19 | 0.00 | 337,216 |
+| isURL - invalid input (.silent()) | 11,788,177 (±0.30%) | 0.08 | 0.00 | 0.00 | 8,870,347 |
+| isUUID - valid input (pass) | 19,416,389 (±0.59%) | 0.05 | 0.00 | 0.00 | 14,582,168 |
+| isUUID - invalid input (throws) | 451,003 (±0.20%) | 2.22 | 0.14 | 0.00 | 340,750 |
+| isUUID - invalid input (.silent()) | 12,794,905 (±0.73%) | 0.08 | 0.00 | 0.00 | 9,619,542 |
+| isUndefined - valid input (pass) | 101,473,671 (±0.06%) | 0.01 | 0.00 | 0.00 | 76,151,166 |
+| isUndefined - invalid input (throws) | 448,307 (±0.89%) | 2.23 | 0.15 | 0.00 | 337,722 |
+| isUndefined - invalid input (.silent()) | 14,288,140 (±0.37%) | 0.07 | 0.00 | 0.00 | 10,744,018 |
+| isUppercase - valid input (pass) | 42,924,448 (±0.14%) | 0.02 | 0.00 | 0.00 | 32,229,763 |
+| isUppercase - invalid input (throws) | 444,629 (±0.73%) | 2.25 | 0.16 | 0.00 | 336,288 |
+| isUppercase - invalid input (.silent()) | 11,775,981 (±0.25%) | 0.08 | 0.00 | 0.00 | 8,862,100 |
+| isVATNumber - valid input (pass) | 26,519,764 (±0.07%) | 0.04 | 0.00 | 0.00 | 19,900,314 |
+| isVATNumber - invalid input (throws) | 448,130 (±0.29%) | 2.23 | 0.20 | 0.00 | 338,100 |
+| isVATNumber - invalid input (.silent()) | 11,736,516 (±0.58%) | 0.09 | 0.00 | 0.00 | 8,823,772 |
+| lengthMax - valid input (pass) | 15,342,430 (±0.21%) | 0.07 | 0.00 | 0.00 | 11,521,880 |
+| lengthMax - invalid input (throws) | 402,724 (±0.28%) | 2.48 | 0.06 | 0.00 | 303,525 |
+| lengthMax - invalid input (.silent()) | 3,897,994 (±1.13%) | 0.26 | 0.01 | 0.00 | 2,945,040 |
+| lengthMin - valid input (pass) | 15,130,928 (±0.80%) | 0.07 | 0.00 | 0.00 | 11,374,992 |
+| lengthMin - invalid input (throws) | 412,615 (±0.21%) | 2.42 | 0.10 | 0.00 | 310,761 |
+| lengthMin - invalid input (.silent()) | 4,008,016 (±0.48%) | 0.25 | 0.02 | 0.00 | 3,020,409 |
+| matches - valid input (pass) | 59,951,757 (±0.22%) | 0.02 | 0.00 | 0.00 | 45,007,314 |
+| matches - invalid input (throws) | 419,698 (±0.11%) | 2.38 | 0.12 | 0.00 | 316,940 |
+| matches - invalid input (.silent()) | 4,498,122 (±0.74%) | 0.22 | 0.01 | 0.00 | 3,393,104 |
+| nullable - null input (pass, short-circuits before nested rule) | 103,885,880 (±0.30%) | 0.01 | 0.00 | 0.00 | 77,960,610 |
+| nullable - defined valid input (pass, delegates to nested rule) | 60,571,073 (±0.78%) | 0.02 | 0.00 | 0.00 | 45,466,000 |
+| nullable - defined invalid input (throws from nested rule) | 331,583 (±0.28%) | 3.02 | 0.23 | 0.00 | 250,228 |
+| oneOf - simple union, matches 1st rule (pass) | 30,952,170 (±0.33%) | 0.03 | 0.00 | 0.01 | 23,227,568 |
+| oneOf - simple union, matches 2nd (last) rule (pass) | 21,797,459 (±0.63%) | 0.05 | 0.01 | 0.00 | 16,366,511 |
+| oneOf - simple union, no rule matches (throws) | 439,320 (±1.36%) | 2.28 | 0.02 | 0.00 | 330,864 |
+| oneOf - simple union, no rule matches (.silent()) | 8,571,740 (±0.41%) | 0.12 | 0.02 | 0.00 | 6,448,424 |
+| oneOf - discriminated, matches 1st branch (pass) | 7,819,892 (±0.22%) | 0.13 | 0.01 | 0.00 | 5,872,428 |
+| oneOf - discriminated, matches 2nd (last) branch (pass) | 6,588,968 (±0.14%) | 0.15 | 0.05 | 0.05 | 4,952,610 |
+| oneOf - discriminated, no branch matches (throws) | 427,024 (±0.15%) | 2.34 | 0.72 | 0.00 | 322,960 |
+| optional - undefined input (pass, short-circuits before nested rule) | 119,599,253 (±0.73%) | 0.01 | 0.00 | 0.00 | 89,780,814 |
+| optional - defined valid input (pass, delegates to nested rule) | 59,433,690 (±0.53%) | 0.02 | 0.00 | 0.00 | 44,598,208 |
+| optional - defined invalid input (throws from nested rule) | 327,511 (±0.90%) | 3.05 | 1.07 | 0.00 | 247,191 |
+| pipe - 1 step - valid (pass) | 57,769,047 (±0.19%) | 0.02 | 0.00 | 0.00 | 43,378,470 |
+| pipe - 2 steps - valid (pass) | 40,521,808 (±0.10%) | 0.02 | 0.01 | 0.00 | 30,427,110 |
+| pipe - 3 steps - valid (pass) | 30,626,538 (±0.44%) | 0.03 | 0.00 | 0.00 | 22,985,556 |
+| pipe - 2 steps - invalid, fails on step 2 (throws) | 359,429 (±0.31%) | 2.78 | 0.15 | 0.00 | 270,970 |
+| pipe - 2 steps - invalid, fails on step 2 (.silent()) | 357,065 (±0.23%) | 2.80 | 0.16 | 0.00 | 269,780 |
+| pipe - returnIndex option - valid (pass) | 39,005,885 (±0.12%) | 0.03 | 0.00 | 0.00 | 29,274,784 |
+| range - number, valid input (pass) | 106,683,726 (±0.65%) | 0.01 | 0.00 | 0.00 | 80,067,357 |
+| range - number, invalid input (throws) | 451,689 (±0.48%) | 2.21 | 0.17 | 0.00 | 340,750 |
+| range - number, invalid input (.silent()) | 14,767,566 (±0.82%) | 0.07 | 0.01 | 0.00 | 11,095,736 |
+| required - defined valid input (pass, delegates to nested rule) | 68,744,421 (±1.00%) | 0.01 | 0.00 | 0.00 | 51,595,264 |
+| required - undefined input (throws immediately) | 454,652 (±0.43%) | 2.20 | 0.15 | 0.00 | 342,720 |
+| required - undefined input with a default (pass) | 68,096,761 (±0.13%) | 0.01 | 0.00 | 0.00 | 51,099,930 |
+| stringReplace - string input (pass) | 22,283,287 (±0.44%) | 0.04 | 0.01 | 0.00 | 16,767,370 |
+| stringReplace - null input (pass through unchanged) | 105,793,844 (±0.32%) | 0.01 | 0.00 | 0.00 | 79,385,052 |
+| stringSplit - string input (pass) | 37,904,316 (±2.70%) | 0.03 | 0.01 | 0.00 | 28,462,980 |
+| stringSplit - null input (pass through unchanged) | 107,354,870 (±0.42%) | 0.01 | 0.00 | 0.00 | 80,560,832 |
+| trim - string input (pass) | 64,717,757 (±0.16%) | 0.02 | 0.00 | 0.00 | 48,582,050 |
+| trim - null input (pass through unchanged) | 106,890,611 (±0.51%) | 0.01 | 0.00 | 0.00 | 80,212,326 |
+| trimEnd - string input (pass) | 67,136,673 (±0.85%) | 0.01 | 0.00 | 0.00 | 50,404,354 |
+| trimStart - string input (pass) | 67,314,384 (±0.24%) | 0.01 | 0.00 | 0.00 | 50,553,360 |
