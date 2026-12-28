@@ -1,6 +1,25 @@
 # Changelog
 
-<!-- rman:documented-up-to 73d0ef8854aed5508eda5365f59b72ca433b1125 -->
+<!-- rman:documented-up-to 171be9a4fe352097383f2a35d382efdcc9844272 -->
+
+## v7.0.20 (2026-12-28)
+
+### ⚡ Performance and Optimizations
+
+- **pipe, required, optional, nullable, lengthMin, lengthMax:** call nested rules directly (659df39)
+- **iif, forwardRef:** do not throw when a check or a rule fails (4bd2de8)
+- **isDate, isDateString, isBoolean, isTuple:** skip work that is not needed (94db29f)
+- **isMobilePhone:** try the likely locales first (5692660)
+
+### 📚 Documentation
+
+- refresh the benchmark results for 7.0.19 (5b2513d)
+
+### 🧹 Chores
+
+- refresh the lockfile (1a6665e)
+
+---
 
 ## v7.0.19 (2026-12-28)
 
