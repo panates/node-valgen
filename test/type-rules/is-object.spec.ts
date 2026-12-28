@@ -405,4 +405,68 @@ describe('isObject', () => {
       expect(() => vg.isString({})(1 as any)).toThrow();
     });
   });
+
+  describe('when the input has every required property', () => {
+    it('should still validate an inherited optional property', () => {
+      class Base {
+        id = 1;
+        get nick(): any {
+          return 5;
+        }
+      }
+      const v = vg.isObject({
+        id: vg.required(isNumber),
+        nick: vg.optional(isString),
+      });
+      const r = v.silent(new Base());
+      expect(r.errors?.map(e => e.location)).toStrictEqual(['nick']);
+    });
+
+    it('should still report a missing one next to an extra key', () => {
+      const v = vg.isObject({
+        a: vg.required(isNumber),
+        b: vg.required(isNumber),
+      });
+      const r = v.silent({ a: 1, c: 2 } as any);
+      expect(r.errors?.map(e => e.location)).toStrictEqual(['b']);
+    });
+
+    it('should not count a key twice when case-insensitive', () => {
+      const v = vg.isObject(
+        { a: vg.required(isNumber), b: vg.required(isNumber) },
+        { caseInSensitive: true },
+      );
+      const r = v.silent({ a: 1, A: 2 } as any);
+      expect(r.errors?.map(e => e.location)).toStrictEqual(['b']);
+    });
+  });
+
+  describe('without a schema', () => {
+    it('should copy the defined own properties', () => {
+      const input = { a: 1, b: undefined, c: { d: 1 } };
+      const out: any = vg.isObject()(input);
+      expect(Object.keys(out)).toStrictEqual(['a', 'c']);
+      expect(out).not.toBe(input);
+      expect(out.c).toBe(input.c);
+    });
+
+    it('should lower-case the keys when case-insensitive', () => {
+      expect(
+        vg.isObject(undefined, { caseInSensitive: true })({ Ab: 1 }),
+      ).toStrictEqual({ ab: 1 });
+    });
+
+    it('should apply ctor and call postValidation', () => {
+      class Model {
+        declare a: number;
+        declare done: boolean;
+        static [postValidation](out: any) {
+          out.done = true;
+        }
+      }
+      const out = vg.isObject(undefined, { ctor: Model })({ a: 1 } as any);
+      expect(out).toBeInstanceOf(Model);
+      expect({ ...out }).toStrictEqual({ a: 1, done: true });
+    });
+  });
 });

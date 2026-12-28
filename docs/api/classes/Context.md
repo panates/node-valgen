@@ -194,28 +194,6 @@ A human-readable label for the current value, used to resolve `{{label}}` in mes
 <tr>
 <td>
 
-<a id="property-location"></a> `location?`
-
-</td>
-<td>
-
-`string`
-
-</td>
-<td>
-
-`undefined`
-
-</td>
-<td>
-
-A dotted/bracketed path to the value currently being validated, e.g. `"user.address"` or `"items[0]"`.
-
-</td>
-</tr>
-<tr>
-<td>
-
 <a id="property-maxerrors"></a> `maxErrors?`
 
 </td>
@@ -325,6 +303,57 @@ The object a nested property/item belongs to - used by rules like `exists` to lo
 </tr>
 </tbody>
 </table>
+
+## Accessors
+
+### location
+
+#### Get Signature
+
+```ts
+get location(): string | undefined;
+```
+
+A dotted/bracketed path to the value currently being validated, e.g. `"user.address"` or `"items[0]"`.
+
+##### Returns
+
+`string` \| `undefined`
+
+#### Set Signature
+
+```ts
+set location(value): void;
+```
+
+##### Parameters
+
+<table>
+<thead>
+<tr>
+<th align="left">Parameter</th>
+<th align="left">Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`value`
+
+</td>
+<td>
+
+`string` \| `undefined`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+##### Returns
+
+`void`
 
 ## Methods
 

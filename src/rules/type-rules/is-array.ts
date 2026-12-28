@@ -65,6 +65,8 @@ export function isArray<T, I>(
       let v: any;
       const l = output.length;
       const out: any[] = [];
+      const locationBase = context.location || '<Array>';
+      itemContext.scope = output;
       // Set directly on the (already reused) context instead of passed as
       // a fresh {onFail} options object on every call - `i` is read at call
       // time (synchronously, before it's incremented), so a single closure
@@ -76,10 +78,9 @@ export function isArray<T, I>(
         `Item at index [${i}] is not valid. ` + issue.message;
       for (i = 0; i < l; i++) {
         v = output[i];
-        itemContext.scope = output;
-        itemContext.location = context.location
-          ? context.location + `[${i}]`
-          : `<Array>[${i}]`;
+        // The two parts of `location`, which joins them when it is read.
+        itemContext.locationBase = locationBase;
+        itemContext.locationKey = i;
         itemContext.index = i;
         v = itemValidator(v, undefined, itemContext) as T;
         out.push(v);

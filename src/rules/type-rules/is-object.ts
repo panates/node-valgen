@@ -179,6 +179,10 @@ export function isObject<T extends object = object, I = object | string>(
   const entriesFor = (proto: object) =>
     schemaEntries.filter(e => !e.optionalNested || e.inputKey in proto);
   const plainObjectEntries = entriesFor(Object.prototype);
+  const requiredCount = schemaEntries.filter(e => !e.optionalNested).length;
+  // No property has a rule to run, so the properties are only copied.
+  const copyOnly =
+    additionalFields === true && !schemaEntries.length && !caseInSensitive;
   const entriesByProto = new WeakMap<object, PropertyEntry[]>();
 
   const _rule = validator<T, object>(
@@ -212,6 +216,18 @@ export function isObject<T extends object = object, I = object | string>(
       }
 
       if (context.root == null) context.root = context.root || ctorName || '';
+
+      if (copyOnly) {
+        const keys = Object.keys(output);
+        for (let i = 0; i < keys.length; i++) {
+          const v = output[keys[i]];
+          if (v !== undefined) out[keys[i]] = v;
+        }
+        if (ctor && ctor[postValidation])
+          ctor[postValidation](out, context, _this);
+        return out;
+      }
+
       const location = context.location || '';
       const locationPrefix = location ? location + '.' : '';
       const parentLabel = context.label;
@@ -233,11 +249,13 @@ export function isObject<T extends object = object, I = object | string>(
 
       // Pass 1: the input's own keys, in input order.
       const ownKeys = Object.keys(output);
+      let requiredFound = 0;
       for (let i = 0; i < ownKeys.length; i++) {
         const inputKey = ownKeys[i];
         const key = caseInSensitive ? inputKey.toLowerCase() : inputKey;
         let v = output[inputKey];
         const entry = properties.get(key);
+        if (entry && !entry.optionalNested) requiredFound++;
         if (entry || additionalRule) {
           if (processed) {
             if (processed[key]) continue;
@@ -282,6 +300,15 @@ export function isObject<T extends object = object, I = object | string>(
           entriesByProto.set(proto, entries);
         }
       }
+      // `entries` always holds every non-optional entry. When it holds no
+      // other and pass 1 found them all, there is nothing left to look at.
+      // Case-insensitive input can match one entry twice, so it is not counted.
+      if (
+        !processed &&
+        requiredFound === requiredCount &&
+        entries.length === requiredCount
+      )
+        entries = NO_ENTRIES;
       for (let i = 0; i < entries.length; i++) {
         const entry = entries[i];
         let v = output[entry.inputKey];
@@ -331,13 +358,17 @@ function runProperty(
   v: any,
 ): any {
   const rule = entry ? entry.rule : additionalRule!;
-  subCtx.location = locationPrefix + key;
+  // The two parts of `location`, which joins them when it is read.
+  subCtx.locationBase = locationPrefix;
+  subCtx.locationKey = key;
   subCtx.property = key;
   // A property without its own label keeps the parent's label.
   subCtx.label = (entry && entry.label) || parentLabel;
   const direct = entry && entry.direct;
   return direct ? direct(v, undefined, subCtx) : rule(v, undefined, subCtx);
 }
+
+const NO_ENTRIES: PropertyEntry[] = [];
 
 interface PropertyEntry {
   /** The key as written in the schema. */

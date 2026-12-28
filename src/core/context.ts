@@ -23,6 +23,8 @@ const CONTEXT_FIELDS = new Set([
   'label',
   'circMap',
   'customKeys',
+  'locationBase',
+  'locationKey',
 ]);
 const OPTIONAL_VAR_PATTERN = /^([^|]+)(?:\|(.*))?$/;
 
@@ -49,8 +51,6 @@ export class Context implements ExecutionOptions {
   coerce?: boolean;
   /** An identifying name for the root value being validated (e.g. a schema's class name), set once and inherited by every nested context. */
   root?: string;
-  /** A dotted/bracketed path to the value currently being validated, e.g. `"user.address"` or `"items[0]"`. */
-  location?: string;
   /** The object a nested property/item belongs to - used by rules like `exists` to look up property descriptors. */
   scope?: object;
   /** A human-readable name for the object/schema the current value belongs to. */
@@ -70,6 +70,17 @@ export class Context implements ExecutionOptions {
    * @internal
    */
   customKeys?: string[];
+  /**
+   * The location, or its first part while `locationKey` is set.
+   * @internal
+   */
+  locationBase?: string;
+  /**
+   * The part of the location not joined to `locationBase` yet: an array
+   * index, or a property name.
+   * @internal
+   */
+  locationKey?: string | number;
 
   [key: string]: any;
 
@@ -83,6 +94,27 @@ export class Context implements ExecutionOptions {
   constructor(options?: ExecutionOptions, parent?: Context) {
     if (parent) copyFields(this, parent);
     else if (options) assignOptions(this, options, false);
+  }
+
+  /** A dotted/bracketed path to the value currently being validated, e.g. `"user.address"` or `"items[0]"`. */
+  get location(): string | undefined {
+    // Joined on the first read: isObject and isArray point the context at
+    // every property and item, but the path is mostly needed for a failure
+    // only. Building it each time took about half of isArray's run time.
+    const key = this.locationKey;
+    if (key !== undefined) {
+      this.locationBase =
+        typeof key === 'number'
+          ? `${this.locationBase}[${key}]`
+          : this.locationBase + key;
+      this.locationKey = undefined;
+    }
+    return this.locationBase;
+  }
+
+  set location(value: string | undefined) {
+    this.locationBase = value;
+    this.locationKey = undefined;
   }
 
   /**
@@ -236,7 +268,8 @@ function copyFields(c: Context, parent: Context): void {
   c.onFail = parent.onFail;
   c.coerce = parent.coerce;
   c.root = parent.root;
-  c.location = parent.location;
+  c.locationBase = parent.locationBase;
+  c.locationKey = parent.locationKey;
   c.scope = parent.scope;
   c.context = parent.context;
   c.property = parent.property;
